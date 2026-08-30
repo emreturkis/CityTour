@@ -1,0 +1,106 @@
+{
+  "v": 1,
+  "lang": "en",
+  "name": "English",
+  "dir": "ltr",
+
+  "_comment": [
+    "Every string the interface can show. Nothing here is secret, so ui.json is",
+    "shipped unsealed — it has to render before the player has answered anything.",
+    "Keep it free of clue text and answers for that reason.",
+    "",
+    "A new language is this file plus stops.json. No code changes."
+  ],
+
+  "welcome": {
+    "title": "Barcino",
+    "subtitle": "A walk through two thousand years of Barcelona",
+    "body": [
+      "<p>This is a walking tour that works like a riddle. You get a short clue, you walk to a place, and somewhere there — carved, cast or painted — is a word or a number. Type what you found and the city tells you what happened there.</p>",
+      "<p>Seventeen stops, in the order history actually happened, from a Roman colony to the anti-aircraft guns above the city. About three and a half hours of walking.</p>",
+      "<p>Everything you need is already downloaded. It works with no signal, so put the phone away between stops.</p>"
+    ],
+    "privacy": "No account, no sign-up, no location tracking. Nothing you do here is tied to you.",
+    "start": "Start walking",
+    "resume": "Resume where I left off",
+    "chooseRegister": "How well do you know Barcelona?",
+    "registers": {
+      "visitor": { "label": "First time", "hint": "Everything explained, Catalan translated." },
+      "local": { "label": "I live here", "hint": "Assumes you know the city. Goes for the detail you don't." }
+    }
+  },
+
+  "answer": {
+    "placeholder": "What did you find?",
+    "submit": "Enter",
+    "checking": "Checking…",
+    "wrong": [
+      "Not that one. Have another look.",
+      "Still not it. Close counts here — check the spelling.",
+      "Not quite. It should be written exactly as you see it."
+    ],
+    "hintOffer": "Want a nudge?"
+  },
+
+  "hints": {
+    "title": "Hints",
+    "open": "I need a hint",
+    "next": "Another hint",
+    "map": "Show me on a map",
+    "spoiler": "This one gives it away",
+    "reveal": "Show the answer",
+    "exhausted": "That's all of them."
+  },
+
+  "payoff": {
+    "correct": "Correct.",
+    "continue": "Next clue",
+    "finish": "Finish the tour"
+  },
+
+  "progress": {
+    "stopOf": "Stop {n}",
+    "act": "{act} · {title}"
+  },
+
+  "resumeLink": {
+    "title": "Come back to this later",
+    "body": "This link remembers how far you got. Send it to yourself — the tour is easily two afternoons.",
+    "copy": "Copy my link",
+    "copied": "Copied",
+    "warning": "Keep it to yourself. It contains your answers."
+  },
+
+  "end": {
+    "title": "You're standing on the guns.",
+    "body": "Two thousand years, on foot, in one afternoon.",
+    "share": "Share that you finished",
+    "shareAlt": "A card showing you completed the Barcino tour",
+    "feedback": "Tell me what worked and what didn't",
+    "feedbackHint": "Completely optional, and it's the only way this gets better.",
+    "contact": "Find me",
+    "again": "Walk it again"
+  },
+
+  "offline": {
+    "ready": "Ready to walk. You can turn your data off.",
+    "installTitle": "Keep this on your home screen",
+    "installBody": "So it survives being closed, and so you can pick it up next weekend.",
+    "install": "Add to home screen",
+    "dismiss": "Not now"
+  },
+
+  "errors": {
+    "insecure": "This tour needs a secure (https) connection to run.",
+    "loadFailed": "Couldn't load the tour. Check your connection and reload — after that you won't need one.",
+    "staleResume": "This link is from an older version of the tour and no longer works. You'll have to start again — sorry.",
+    "unsupported": "This browser is too old to run the tour."
+  },
+
+  "actions": {
+    "close": "Close",
+    "back": "Back",
+    "language": "Language",
+    "register": "Reading as"
+  }
+}
