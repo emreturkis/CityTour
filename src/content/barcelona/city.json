@@ -1,8 +1,8 @@
 {
   "v": 1,
   "id": "barcelona",
-  "title": "Barcino",
-  "subtitle": "A walk through two thousand years of Barcelona",
+  "title": "Barcelona",
+  "subtitle": "Two thousand years, on foot, in order",
 
   "_comment": [
     "Adding a language is two files and no code: create <lang>/stops.json and",

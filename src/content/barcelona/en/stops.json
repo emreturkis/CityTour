@@ -18,7 +18,7 @@
   ],
 
   "eras": {
-    "roman":      { "act": "Act I",   "title": "Barcino",                          "dates": "c. 10 BC — 4th c. AD" },
+    "roman":      { "act": "Act I",   "title": "The Roman city",                   "dates": "c. 10 BC — 4th c. AD" },
     "medieval":   { "act": "Act II",  "title": "The city outgrows its walls",      "dates": "11th — 15th c." },
     "bourbon":    { "act": "Act III", "title": "1714 and what came after",         "dates": "1714 — 1888" },
     "modernisme": { "act": "Act IV",  "title": "The city builds itself a new one", "dates": "1888 — 1926" },

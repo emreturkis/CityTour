@@ -26,7 +26,7 @@
 // accepted answer variant is the difference between a 2MB bundle and a 7MB
 // one; it stays sealed either way, so an image still cannot spoil its stop.
 
-import { readFile, writeFile, readdir, mkdir, rm } from "node:fs/promises";
+import { readFile, writeFile, readdir, mkdir, rm, copyFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -108,6 +108,48 @@ function resolveProse(id, stop, lang, prose, fallback, registers) {
   if (!out.payoff) warn(`stop ${stop.n} (${lang}): no payoff — the unlock screen will be empty`);
   if (mine == null) warn(`stop ${stop.n}: no ${lang} prose, fell back to default language`);
   return out;
+}
+
+// --- spoiler check --------------------------------------------------------
+
+// A clue must never contain its own answer, and nothing that renders before the
+// player has answered — the page title, the welcome screen, stop 1's panel —
+// may contain the answer to stop 1.
+//
+// This is easy to do by accident: naming the tour after the Roman city puts
+// stop 1's answer in the <title>, and no amount of encryption helps once the
+// word is sitting on the welcome screen.
+//
+// The last hint is exempt. Giving away the answer is what it is for.
+const strip = (html) => String(html ?? "").replace(/<[^>]*>/g, " ");
+
+function containsKey(haystack, key) {
+  const words = normalize(strip(haystack)).split(" ");
+  const needle = key.split(" ");
+  for (let i = 0; i + needle.length <= words.length; i++) {
+    if (needle.every((w, j) => words[i + j] === w)) return true;
+  }
+  return false;
+}
+
+function checkSpoilers(stop, prose, keys, registers, era, extra = []) {
+  const visible = [
+    prose.title, prose.where,
+    // The act label sits above the clue on the stop's own screen, so it counts.
+    era?.act, era?.title, era?.dates,
+    ...registers.map((r) => prose[r]?.clue),
+    // Every hint but the last, which is allowed to be the answer.
+    ...(prose.hints ?? []).slice(0, -1).flatMap((h) => [h.l, h.t]),
+    ...extra,
+  ];
+  for (const key of keys) {
+    for (const text of visible) {
+      if (text && containsKey(text, key)) {
+        warn(`stop ${stop.n}: the answer "${key}" appears in text shown before it is answered`);
+        return;
+      }
+    }
+  }
 }
 
 // --- plates ---------------------------------------------------------------
@@ -195,6 +237,15 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       warn(`stop ${entry.stop.n} (${entry.stop.id}): no answer yet — nothing past this stop can be sealed`);
       break;
     }
+
+    // Stop 1 additionally has the whole unsealed shell to worry about: the tour
+    // title, the welcome screen, and anything else on screen before a single
+    // answer has been typed.
+    const alsoVisible = i === 0
+      ? [city.title, city.subtitle, JSON.stringify(ui.welcome ?? {})]
+      : [];
+    checkSpoilers(entry.stop, entry.prose, keys, registers,
+      prose.eras?.[entry.stop.era], alsoVisible);
     // Same payload, one blob per accepted key. This is what buys back the
     // input tolerance that turning the answer into a key costs us.
     const payload = await unlockPanel(entry, next);
@@ -225,6 +276,30 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
     sealedThrough,
     stopsWithProse: resolved.length,
   };
+}
+
+// --- shipping the app code ------------------------------------------------
+
+// The browser can only import from inside the web root, but src/lib is also
+// imported by these tools, so it cannot simply live in public/. Copy it in,
+// preserving the directory shape so relative imports keep resolving.
+//
+// No bundler, no transpile: what runs in the browser is the file on disk.
+async function copyAppCode() {
+  const dest = path.join(ROOT, "public", "js");
+  await rm(dest, { recursive: true, force: true });
+
+  let count = 0;
+  for (const dir of ["lib", "app"]) {
+    const from = path.join(ROOT, "src", dir);
+    await mkdir(path.join(dest, dir), { recursive: true });
+    for (const file of await readdir(from)) {
+      if (!file.endsWith(".js")) continue;
+      await copyFile(path.join(from, file), path.join(dest, dir, file));
+      count++;
+    }
+  }
+  console.log(`\njs/ — ${count} modules copied`);
 }
 
 // --- main -----------------------------------------------------------------
@@ -283,6 +358,8 @@ async function main() {
 
   await writeFile(path.join(OUT, "index.json"), JSON.stringify(manifest, null, 2));
   console.log(`\nindex.json — ${manifest.cities.length} city/cities`);
+
+  await copyAppCode();
   console.log(warnings.length ? `\n${warnings.length} warning(s).` : "\nNo warnings.");
 }
 

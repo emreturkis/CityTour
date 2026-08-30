@@ -12,20 +12,34 @@
     "A new language is this file plus stops.json. No code changes."
   ],
 
+  "_welcomeNote": "PLACEHOLDER COPY — written from docs/architecture.md and docs/route.md so the screen is real and testable. Rewrite freely; it is content, not code. Edit and re-run `npm run build`.",
+
   "welcome": {
-    "title": "Barcino",
-    "subtitle": "A walk through two thousand years of Barcelona",
+    "title": "Barcelona",
+    "subtitle": "Two thousand years, on foot, in order",
     "body": [
-      "<p>This is a walking tour that works like a riddle. You get a short clue, you walk to a place, and somewhere there — carved, cast or painted — is a word or a number. Type what you found and the city tells you what happened there.</p>",
-      "<p>Seventeen stops, in the order history actually happened, from a Roman colony to the anti-aircraft guns above the city. About three and a half hours of walking.</p>",
-      "<p>Everything you need is already downloaded. It works with no signal, so put the phone away between stops.</p>"
+      "<p>Most people see this city as a list of landmarks. They photograph six of them, queue for two, and go home knowing roughly what they knew when they arrived.</p>",
+      "<p>This is the other thing. Seventeen stops, walked in the order history actually happened — from a Roman colony of a few thousand people to the anti-aircraft guns on the hill above the city. By the end the layers are stacked in the right order and Barcelona makes a kind of sense it doesn't from a viewing platform.</p>"
     ],
-    "privacy": "No account, no sign-up, no location tracking. Nothing you do here is tied to you.",
+    "rulesTitle": "How it works",
+    "rules": [
+      { "n": "1", "t": "You get a short clue. It tells you where to walk and what to look for. That is all it tells you." },
+      { "n": "2", "t": "You walk there. Put the phone in your pocket — there is nothing to read on the way." },
+      { "n": "3", "t": "You find it. A word or a number, carved, cast or painted, and readable from the street. No tickets, no opening hours, nothing behind glass." },
+      { "n": "4", "t": "You type what you found. That unlocks the history of the place you are standing in, and the clue that sends you on." }
+    ],
+    "practicalTitle": "Before you start",
+    "practical": [
+      "About three and a half hours of walking, plus however long you sit on the hill at the end. It splits neatly into two halves if you'd rather.",
+      "Everything is already downloaded. It works with no signal at all, which matters in the Gothic Quarter.",
+      "Stuck is fine. Every stop has hints, and the last one just tells you the answer."
+    ],
+    "privacy": "No account, no sign-up, no location tracking, no cookies. Nothing you do here is recorded against you, because nothing here knows who you are.",
     "start": "Start walking",
-    "resume": "Resume where I left off",
+    "resume": "Pick up where I left off",
     "chooseRegister": "How well do you know Barcelona?",
     "registers": {
-      "visitor": { "label": "First time", "hint": "Everything explained, Catalan translated." },
+      "visitor": { "label": "First time here", "hint": "Everything explained, Catalan translated." },
       "local": { "label": "I live here", "hint": "Assumes you know the city. Goes for the detail you don't." }
     }
   },
@@ -75,7 +89,7 @@
     "title": "You're standing on the guns.",
     "body": "Two thousand years, on foot, in one afternoon.",
     "share": "Share that you finished",
-    "shareAlt": "A card showing you completed the Barcino tour",
+    "shareAlt": "A card showing you completed the tour",
     "feedback": "Tell me what worked and what didn't",
     "feedbackHint": "Completely optional, and it's the only way this gets better.",
     "contact": "Find me",

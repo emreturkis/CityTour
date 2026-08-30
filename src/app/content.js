@@ -179,7 +179,12 @@ export class Tour {
   // What they read once they have answered. Null until they have.
   get unlocked() { return this.#unlocked; }
 
-  get resumeToken() { return encodeResume(this.stopNumber, this.#answers); }
+  // `s` is informational — restore replays the answers, which are what actually
+  // unlock anything. Past the last clue there is no current stop, so record the
+  // last one reached rather than writing null into the link.
+  get resumeToken() {
+    return encodeResume(this.stopNumber ?? this.#unlocked?.n ?? this.total, this.#answers);
+  }
 
   resumeUrl(href = globalThis.location?.href ?? "") {
     const url = new URL(href || "https://localhost/");

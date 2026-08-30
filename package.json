@@ -4,9 +4,13 @@
   "private": true,
   "type": "module",
   "description": "A city tour as a chained-riddle web app.",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node tools/seal.mjs",
-    "test": "node tools/selftest.mjs"
+    "test": "node tools/selftest.mjs",
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/seal.mjs && node tools/serve.mjs"
   }
 }
