@@ -1,0 +1,244 @@
+// Content loading, language resolution, and the unlock chain.
+//
+// Everything the UI needs to render a stop comes from here. The UI never sees a
+// key, a salt, or a blob — it asks for the current panel and submits answers.
+//
+// One fetch of the manifest, one fetch of a bundle, and the tour is fully
+// playable with the radio off.
+
+import { normalize } from "../lib/normalize.js";
+import { unsealJSON, unsealBytesWithKey, toB64, fromB64 } from "../lib/seal.js";
+
+const LANG_KEY = "citytour.lang";
+const REGISTER_KEY = "citytour.register";
+const TOKEN_VERSION = 1;
+
+// --- resume token ---------------------------------------------------------
+//
+// A capability, not a claim. It carries the answers because stop 7 cannot be
+// decrypted without stop 6's answer. Unsigned on purpose: a forged token simply
+// fails to decrypt.
+//
+// It lives in the URL fragment, never the query string. Fragments are not sent
+// to the server, which keeps answers out of access logs and Referer headers.
+
+const b64urlEncode = (s) =>
+  toB64(new TextEncoder().encode(s)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+const b64urlDecode = (s) =>
+  new TextDecoder().decode(fromB64(s.replace(/-/g, "+").replace(/_/g, "/")));
+
+export function encodeResume(stopNumber, answers) {
+  return b64urlEncode(JSON.stringify({ v: TOKEN_VERSION, s: stopNumber, a: answers }));
+}
+
+// Returns null for anything malformed, and throws only for a version mismatch —
+// an old link after a stop reorder must fail loudly, not silently misroute.
+export function decodeResume(token) {
+  let parsed;
+  try {
+    parsed = JSON.parse(b64urlDecode(token));
+  } catch {
+    return null;
+  }
+  if (!parsed || typeof parsed !== "object" || !Array.isArray(parsed.a)) return null;
+  if (parsed.v !== TOKEN_VERSION) {
+    const err = new Error("resume token is from an older version of the tour");
+    err.code = "STALE_RESUME";
+    throw err;
+  }
+  return { stop: parsed.s, answers: parsed.a };
+}
+
+export function readResumeFromUrl(hash = globalThis.location?.hash ?? "") {
+  const m = /[#&]r=([A-Za-z0-9\-_]+)/.exec(hash);
+  return m ? m[1] : null;
+}
+
+// --- language -------------------------------------------------------------
+
+// Resolve the language before anything is fetched, so we only ever download
+// one bundle. An explicit choice always wins over a guess.
+//
+//   ?lang=      the player followed a link that named a language
+//   storage     the player chose one here before
+//   navigator   their browser's preferences, best match first
+//   default     the language the tour was written in
+export function pickLanguage(available, opts = {}) {
+  const codes = available.map((l) => (typeof l === "string" ? l : l.lang));
+  const has = (code) => codes.find((c) => c.toLowerCase() === code.toLowerCase());
+  const base = (code) => codes.find((c) => c.toLowerCase().split("-")[0] === code.toLowerCase().split("-")[0]);
+
+  const candidates = [
+    opts.requested,
+    opts.stored,
+    ...(opts.navigator ?? []),
+  ];
+
+  for (const c of candidates) {
+    if (!c) continue;
+    const hit = has(c) ?? base(c);
+    if (hit) return hit;
+  }
+  return has(opts.fallback ?? "") ?? codes[0];
+}
+
+function browserLanguages() {
+  const nav = globalThis.navigator;
+  if (!nav) return [];
+  return nav.languages?.length ? [...nav.languages] : nav.language ? [nav.language] : [];
+}
+
+const storage = {
+  get(key) { try { return globalThis.localStorage?.getItem(key) ?? null; } catch { return null; } },
+  set(key, value) { try { globalThis.localStorage?.setItem(key, value); } catch { /* private mode */ } },
+};
+
+// --- loading --------------------------------------------------------------
+
+export async function loadManifest(base = "/tours") {
+  const res = await fetch(`${base}/index.json`);
+  if (!res.ok) throw new Error(`manifest: ${res.status}`);
+  return res.json();
+}
+
+// Pick the city and language, fetch the one bundle that matches, and hand back
+// a Tour. `lang` overrides everything; otherwise it is resolved as above.
+export async function loadTour({ base = "/tours", city, lang, manifest } = {}) {
+  if (!globalThis.crypto?.subtle) {
+    const err = new Error("crypto.subtle unavailable — the tour needs a secure (https) context");
+    err.code = "INSECURE_CONTEXT";
+    throw err;
+  }
+
+  const m = manifest ?? (await loadManifest(base));
+  const entry = city ? m.cities.find((c) => c.id === city) : m.cities[0];
+  if (!entry) throw new Error(`unknown city: ${city}`);
+
+  const url = new URL(globalThis.location?.href ?? "https://localhost/");
+  const chosen = pickLanguage(entry.languages, {
+    requested: lang ?? url.searchParams.get("lang"),
+    stored: storage.get(LANG_KEY),
+    navigator: browserLanguages(),
+    fallback: entry.defaultLanguage,
+  });
+
+  const file = entry.languages.find((l) => l.lang === chosen).file;
+  const res = await fetch(`${base}/${file}`);
+  if (!res.ok) throw new Error(`bundle: ${res.status}`);
+
+  storage.set(LANG_KEY, chosen);
+  return new Tour(await res.json(), { available: entry.languages });
+}
+
+// --- the tour -------------------------------------------------------------
+
+export class Tour {
+  #answers = [];
+  #panel;
+  #unlocked = null;
+
+  constructor(bundle, { available = [] } = {}) {
+    this.bundle = bundle;
+    this.lang = bundle.lang;
+    this.languages = available;
+    this.total = bundle.total;
+    this.ui = bundle.ui;
+    this.registers = bundle.registers;
+    this.register =
+      storage.get(REGISTER_KEY) && bundle.registers.includes(storage.get(REGISTER_KEY))
+        ? storage.get(REGISTER_KEY)
+        : bundle.defaultRegister;
+    this.#panel = bundle.stop1;
+  }
+
+  setRegister(register) {
+    if (!this.registers.includes(register)) return;
+    this.register = register;
+    storage.set(REGISTER_KEY, register);
+  }
+
+  get answers() { return [...this.#answers]; }
+  get stopNumber() { return this.#panel?.n ?? null; }
+  get era() { return this.bundle.eras.find((e) => e.id === this.#panel?.era) ?? null; }
+
+  // The tour is over. Show the finale.
+  get isFinished() { return this.#panel == null && this.#unlocked?.final === true; }
+
+  // The chain ran out because the remaining stops have not been written yet.
+  // Distinct from finishing on purpose: the UI must not show the closing screen.
+  get isTruncated() { return this.#unlocked?.truncated === true; }
+
+  // What the player reads while walking.
+  get clue() {
+    if (!this.#panel) return null;
+    const { [this.register]: text, ...rest } = this.#panel;
+    return { ...rest, ...text, register: this.register };
+  }
+
+  // What they read once they have answered. Null until they have.
+  get unlocked() { return this.#unlocked; }
+
+  // `s` is informational — restore replays the answers, which are what actually
+  // unlock anything. Past the last clue there is no current stop, so record the
+  // last one reached rather than writing null into the link.
+  get resumeToken() {
+    return encodeResume(this.stopNumber ?? this.#unlocked?.n ?? this.total, this.#answers);
+  }
+
+  resumeUrl(href = globalThis.location?.href ?? "") {
+    const url = new URL(href || "https://localhost/");
+    url.hash = `r=${this.resumeToken}`;
+    return url.toString();
+  }
+
+  // Try an answer against every blob sealed for this stop.
+  //
+  // Decryption succeeding IS the correctness check — there is no stored hash to
+  // compare against. A wrong answer fails the GCM tag on all of them.
+  async submit(input) {
+    if (!this.#panel) return { ok: false, reason: "finished" };
+
+    const candidates = this.bundle.sealed.filter((b) => b.n === this.#panel.n);
+    for (const blob of candidates) {
+      const payload = await unsealJSON(input, blob);
+      if (!payload) continue;
+
+      this.#answers.push(normalize(input));
+      this.#unlocked = payload;
+      this.#panel = payload.next;
+      return {
+        ok: true,
+        unlocked: payload,
+        finished: payload.final === true,
+        truncated: payload.truncated === true,
+      };
+    }
+    return { ok: false, reason: "wrong" };
+  }
+
+  // Replay a resume token. Each answer is checked by actually decrypting with
+  // it, so a forged or stale token gets no further than the stop it lies about.
+  async restore(answers) {
+    this.#answers = [];
+    this.#panel = this.bundle.stop1;
+    this.#unlocked = null;
+
+    for (const answer of answers) {
+      const result = await this.submit(answer);
+      if (!result.ok) return { ok: false, reachedStop: this.stopNumber };
+    }
+    return { ok: true, reachedStop: this.stopNumber ?? this.#unlocked?.n ?? this.total };
+  }
+
+  // Decrypt the plate for the stop just unlocked. Returns a data URL, or null
+  // where no plate has been drawn yet.
+  async plateUrl() {
+    const ref = this.#unlocked?.plate;
+    if (!ref) return null;
+    const asset = this.bundle.assets[ref.id];
+    if (!asset) return null;
+    const bytes = await unsealBytesWithKey(ref.key, asset);
+    return `data:${asset.type};base64,${toB64(bytes)}`;
+  }
+}

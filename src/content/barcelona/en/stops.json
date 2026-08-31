@@ -1,0 +1,84 @@
+{
+  "v": 1,
+  "lang": "en",
+  "city": "barcelona",
+
+  "_comment": [
+    "Translated prose only. The chain — stop order, answers, accepted variants —",
+    "lives in ../route.json and is never repeated here.",
+    "",
+    "Two panels per stop, and they must not be merged:",
+    "  clue   — panel A. Short, one instruction. Read while walking.",
+    "  payoff — panel B. The history. Shown only after the answer is right.",
+    "",
+    "Stops 04-17 are intentionally absent. docs/clues.md flags them as pending a",
+    "restructure: each still opens by paying off the previous stop's answer, and",
+    "that opening has to move onto the previous stop's payoff before it becomes",
+    "JSON. Stops 01-03 have already been through it. The build reports the gap."
+  ],
+
+  "eras": {
+    "roman":      { "act": "Act I",   "title": "The Roman city",                   "dates": "c. 10 BC — 4th c. AD" },
+    "medieval":   { "act": "Act II",  "title": "The city outgrows its walls",      "dates": "11th — 15th c." },
+    "bourbon":    { "act": "Act III", "title": "1714 and what came after",         "dates": "1714 — 1888" },
+    "modernisme": { "act": "Act IV",  "title": "The city builds itself a new one", "dates": "1888 — 1926" },
+    "war":        { "act": "Act V",   "title": "The city at war",                  "dates": "1936 — 1939" },
+    "now":        { "act": "Act VI",  "title": "Now",                              "dates": "2026" }
+  },
+
+  "stops": {
+    "placa-nova": {
+      "title": "Plaça Nova",
+      "where": "Opening clue — delivered when the player starts",
+      "visitor": {
+        "clue": "<p>Somewhere under this city there is a hill so low that nobody notices climbing it. Two thousand years ago a few hundred Roman veterans stood on it, looked at the sea, and decided this would do.</p><p>Go to the square in front of the cathedral. Put the cathedral at your back and find two round towers standing either side of a gap. That gap is the front door of a city that no longer exists.</p><p><strong>A poet left that city's name lying around the square, in letters taller than you are. Type it.</strong></p>"
+      },
+      "local": {
+        "clue": "<p>We start at the front door. Not the cathedral — the thing the cathedral was parked next to.</p><p>Two towers, an aqueduct, and Brossa's letters lying about the square where everyone photographs them without reading them.</p><p><strong>Read them. Type the name.</strong></p>"
+      },
+      "hints": [
+        { "l": "Where to stand", "t": "Plaça Nova, the wide open space at the top of Carrer del Bisbe, where the Gothic Quarter runs into the modern street." },
+        { "l": "What to look at", "t": "The letters are freestanding at ground level, near the towers, in front of the architects' building. Seven of them, scattered as if dropped.", "map": "Plaça Nova, Barcelona" },
+        { "l": "The answer", "t": "Barcino." }
+      ],
+      "payoff": "<p><strong>Barcino.</strong> Probably not a Latin word at all — the Romans most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town of a few thousand.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>The towers aren't the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire got nervous and Barcino thickened its walls to eight metres in places. That paranoia is why anything survived.</p>",
+      "caption": "Plate I · The Porta Praetoria, c. 100 AD"
+    },
+
+    "temple-august": {
+      "title": "Temple d'August",
+      "where": "Carrer del Paradís 10 · free · 5 min from stop 01",
+      "visitor": {
+        "clue": "<p>Romans put their temple on the high ground. The high ground here is a hill called Mont Tàber, about sixteen metres above the sea, and you have already walked over the top of it without noticing.</p><p>Find the street called Paradise. Number 10. The door looks like a bike shed, and it's free.</p><p><strong>Inside the courtyard, columns are standing exactly where they were put down under Augustus. How many?</strong></p>"
+      },
+      "local": {
+        "clue": "<p>Barcino was three hundred metres across and you've walked over the summit of Mont Tàber more times than you've noticed it.</p><p>Carrer del Paradís. You know the door. It's free and it always has been.</p><p><strong>Count what's standing in the courtyard.</strong></p>"
+      },
+      "hints": [
+        { "l": "Where to stand", "t": "Carrer del Paradís, a very short lane off Carrer de la Llibreteria behind the cathedral. Three minutes. Easy to walk past twice." },
+        { "l": "What to look at", "t": "Through the hallway of the hiking club, then left. The columns are floodlit in a room reaching up through the whole building. Look down at the doorstep on the way in — the millstone marks the summit of the hill.", "map": "Carrer del Paradís 10, Barcelona" },
+        { "l": "The answer", "t": "Four." }
+      ],
+      "payoff": "<p>Four — and three of them have never moved. They have been standing there for two thousand years while a medieval apartment block was built around them, and most of the people living in that block had no idea.</p><p>The millstone marks the top of Mont Tàber. Sixteen point nine metres. That is the entire reason this city is where it is: not a mountain, not a harbour, just a bump in the coastal plain big enough to see from and dry enough to build on.</p><p>From here, everything is downhill. That is how you'll know you were on the hill.</p>",
+      "caption": "Plate II · The temple of Augustus on Mont Tàber"
+    },
+
+    "placa-del-rei": {
+      "title": "Plaça del Rei",
+      "where": "Exterior only · 3 min · optional stop",
+      "visitor": {
+        "clue": "<p>Now walk downhill.</p><p>Behind the cathedral you'll find a closed courtyard of grey stone with a fan of arches on one side and a watchtower climbing five storeys on the other. This was the courtyard of the counts of Barcelona, and under the paving — literally under your feet — are the Roman streets, the laundry, and the vats where they made fish sauce.</p><p><strong>A chapel opens off this courtyard, named for a saint. In fifteen minutes you'll see the back of the same chapel from the other side of the block, and it will make a great deal more sense then. Name her.</strong></p>"
+      },
+      "local": {
+        "clue": "<p>Downhill from the temple to the courtyard everyone crosses on the way to somewhere else.</p><p><strong>Name the chapel. You'll meet its other end shortly.</strong></p>"
+      },
+      "hints": [
+        { "l": "Where to stand", "t": "Plaça del Rei, via Baixada de Santa Clara. Two minutes. Stand at the bottom of the big steps and turn around." },
+        { "l": "What to look at", "t": "The tall narrow building on your left as you enter, with a single great window and a bell tower shaped like a spike. Her name is at the door.", "map": "Plaça del Rei, Barcelona" },
+        { "l": "The answer", "t": "Santa Àgata." }
+      ],
+      "payoff": "<p><strong>Santa Àgata.</strong> Keep hold of her — in fifteen minutes you'll walk around this block and see the back of this same chapel from the other side.</p><p>What's under your feet is a whole quarter of Barcino, preserved because the medieval city didn't clear it away; it built on top and kept going. Roman shopfronts, a dyeing works, a laundry that used collected urine as bleach, and the vats for <em>garum</em>, the fermented fish sauce the Romans put on everything, which smelled exactly as bad as it sounds.</p><p>Nothing in this city replaced anything. It was all just stacked.</p>",
+      "caption": "Plate III · The courtyard of the counts, before the excavation"
+    }
+  }
+}

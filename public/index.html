@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<title>Barcelona — a walking tour</title>
+<link rel="stylesheet" href="./app.css">
+</head>
+<body>
+  <!-- The rail. Fills bottom to top and changes colour by era: two thousand
+       years stacking up, rather than "3 of 17". -->
+  <div class="rail" aria-hidden="true"><div class="rail-fill" id="rail"></div></div>
+
+  <main id="app" class="app">
+    <p class="loading">Loading the tour…</p>
+  </main>
+
+  <noscript>
+    <p style="padding:2rem;font:1rem/1.6 Georgia,serif">
+      This tour needs JavaScript — the clues are encrypted and unlocked in your browser.
+    </p>
+  </noscript>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

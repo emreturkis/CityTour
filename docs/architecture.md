@@ -20,44 +20,94 @@ familiarity beats elegance on a project built in evenings.
 Prose stays editable in plain text; only the deploy is opaque.
 
 ```
-src/stops.json  ──┐
-                  ├──►  tools/seal.mjs  ──►  public/tour.json
-src/plates/*.webp ┘
+src/content/<city>/city.json      ──┐
+src/content/<city>/route.json       │
+src/content/<city>/<lang>/stops.json├──► tools/seal.mjs ──► public/tours/index.json
+src/content/<city>/<lang>/ui.json   │                       public/tours/<city>.<lang>.<hash>.json
+src/content/<city>/plates/*.webp  ──┘
 ```
 
-**Source** (`src/stops.json`) — one object per stop:
+Split along two axes on purpose.
+
+**`route.json` is the chain and is language-independent** — stop order, ids, eras,
+answers, accepted variants. The answer is carved into a wall, so it is the same
+string whatever language the player reads in. Keeping it in one file means two
+translations can never drift into disagreeing about an answer, which would break
+the chain silently and be miserable to debug from a street in the Gothic Quarter.
+
+**`<lang>/` is prose only** — titles, clues, payoffs, hints, interface strings. A
+new language is those two files and no code change. Anything a translation has not
+covered falls back to `defaultLanguage` *at build time*, so the bundle a player
+downloads is always complete and no missing string can surface offline.
+
+One bundle per city per language, so a player downloads one language, not three.
+The filename carries a content hash — a new build is a new filename, which is what
+makes the CloudFront objects safely immutable and is why `/*` never needs
+invalidating.
+
+**Source** (`src/content/<city>/route.json`) — one object per stop:
 
 ```json
 {
-  "n": 1,
+  "n": 2,
+  "id": "temple-august",
   "era": "roman",
-  "title": "Plaça Nova",
-  "clue": "<p>Somewhere under this city…</p>",
-  "answers": ["barcino"],
-  "hints": [{ "l": "Where to stand", "t": "…" }],
-  "payoff": "<p><strong>Barcino.</strong> Probably not a Latin word…</p>",
-  "plate": "plates/01-porta-praetoria.webp",
-  "caption": "Plate I · c. 100 AD…"
+  "name": "Temple d'August",
+  "answer": "4",
+  "accept": { "any": ["quatre", "cuatro"], "en": ["four"] }
 }
 ```
 
-**Output** (`public/tour.json`) — stop 1 in the clear, everything after it sealed:
+`accept.any` is valid in every language; `accept.<lang>` is a variant only a
+reader of that language would type. The build seals the union of all of them into
+*every* bundle, so a player who switches language mid-tour can still unlock with
+the answer they already gave.
+
+**Prose** (`src/content/<city>/<lang>/stops.json`) — keyed by that `id`, no answers:
 
 ```json
 {
-  "v": 1,
-  "stop1": { "…plaintext…": true },
-  "sealed": [
-    { "n": 2, "salt": "…", "iv": "…", "data": "…" },
-    { "n": 2, "salt": "…", "iv": "…", "data": "…" },
-    { "n": 3, "salt": "…", "iv": "…", "data": "…" }
-  ]
+  "temple-august": {
+    "title": "Temple d'August",
+    "visitor": { "clue": "<p>Romans put their temple on the high ground…</p>" },
+    "local":   { "clue": "<p>Carrer del Paradís. You know the door…</p>" },
+    "hints": [{ "l": "Where to stand", "t": "…" }],
+    "payoff": "<p>Four — and three of them have never moved…</p>",
+    "caption": "Plate II · …"
+  }
 }
 ```
 
-Two blobs for stop 2 because stop 1 has two accepted answer variants. Same
-payload, different key. A few extra KB each, and it is the only way to keep any
-input tolerance once the answer became a decryption key.
+**Output** (`public/tours/<city>.<lang>.<hash>.json`) — stop 1 in the clear,
+everything after it sealed:
+
+```json
+{
+  "v": 1, "city": "barcelona", "lang": "en",
+  "ui": { "…interface strings, unsealed…": true },
+  "stop1": { "…plaintext clue…": true },
+  "sealed": [
+    { "n": 1, "salt": "…", "iv": "…", "data": "…" },
+    { "n": 2, "salt": "…", "iv": "…", "data": "…" },
+    { "n": 2, "salt": "…", "iv": "…", "data": "…" }
+  ],
+  "assets": { "temple-august": { "type": "image/webp", "iv": "…", "data": "…" } }
+}
+```
+
+The blob keyed by answer *n* carries the payoff for stop *n* **and** the clue for
+stop *n+1*. One typed answer has to unlock both: the history of where they are
+standing, and the instruction that moves them on.
+
+Four blobs for stop 2 because it accepts four distinct answers. Same payload,
+different key — the only way to keep any input tolerance once the answer became a
+decryption key. Variants that collapse under normalization (`honor`, `l'honor`,
+`de l'honor`) are deduped first, so they cost nothing.
+
+**Plates are sealed once**, under a random content key, and that key is carried
+inside the answer-keyed blob. Sealing the image once rather than once per variant
+is the difference between a 2MB bundle and a 7MB one. It stays encrypted either
+way, so an image still cannot spoil its stop.
 
 ---
 
@@ -114,7 +164,7 @@ tells us what the second one already did.
 The tour must work with the radio off. Signal in the Gothic Quarter is poor and
 half the players will be roaming.
 
-- Service worker precaches the shell and `tour.json` on first load.
+- Service worker precaches the shell and the language bundle on first load.
 - Plates inline as base64 WebP inside the sealed payloads. ~100KB each; seventeen
   lands under 2MB, which is one photo's worth of a tourist's data plan.
 - Cache decrypted payloads locally so revisiting stop 4 doesn't re-derive. This
@@ -190,8 +240,9 @@ costs no credibility. Check rights; much of it is old enough to be clear.
 
 - **Distribution.** Deliberately parked. Stickers, a printed card, word of mouth,
   a listing. None of the above changes depending on the answer.
-- **Languages.** Structure `stops.json` per-language now even while only English is
-  filled in. Nearly free today, expensive once seventeen stops exist.
+- **Languages.** Done. Content is split per-language under `src/content/<city>/<lang>/`,
+  with build-time fallback to English. Adding Spanish or Catalan is two files and no
+  code change.
 - **Four answers need confirming on foot**, plus a second question for the Orwell
   square in visitor mode — its answer is a nickname nobody has written down, which
   is fine for a local and unwinnable for a visitor. See `docs/route.md`.
