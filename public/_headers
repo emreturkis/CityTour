@@ -1,5 +1,10 @@
-# Cloudflare Pages headers. Consumed at deploy time, never served.
-# Later rules win for the same header name, so the specific ones come last.
+# Cloudflare static-asset headers. Consumed at deploy time, never served.
+#
+# Every matching rule is APPLIED, and values for the same header are joined
+# rather than overridden — a specific rule does not beat a general one. So no
+# two rules here may match the same path, or you get a header like
+# "max-age=31536000, immutable, max-age=60, must-revalidate" and the first
+# value wins. That is why the bundles sit in their own directory.
 
 /*
   X-Content-Type-Options: nosniff
@@ -28,10 +33,11 @@
 
 # Tour bundles carry a content hash in the filename: a new build is a new
 # filename, so these can be cached forever and never need invalidating.
-/tours/*
+/tours/bundles/*
   Cache-Control: public, max-age=31536000, immutable
 
 # The manifest is the one file with a stable name, so it is what has to change
-# for a new bundle to be discovered. It must not be cached hard.
+# for a new bundle to be discovered. It must not be cached hard — and it must
+# not be matched by the rule above, hence the separate directory.
 /tours/index.json
   Cache-Control: public, max-age=60, must-revalidate

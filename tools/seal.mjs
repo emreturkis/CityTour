@@ -342,7 +342,14 @@ async function main() {
 
       const json = JSON.stringify(bundle);
       const hash = createHash("sha256").update(json).digest("hex").slice(0, 8);
-      const file = `${id}.${lang}.${hash}.json`;
+
+      // Bundles live in their own directory so the cache rules in
+      // public/_headers can target them without also matching index.json.
+      // Cloudflare concatenates every matching rule rather than letting the
+      // most specific one win, so an overlapping glob produced a header with
+      // two max-age values and cached the manifest for a year.
+      const file = `bundles/${id}.${lang}.${hash}.json`;
+      await mkdir(path.join(OUT, "bundles"), { recursive: true });
       await writeFile(path.join(OUT, file), json);
 
       const kb = Math.round(json.length / 1024);
