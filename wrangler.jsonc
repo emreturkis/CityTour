@@ -1,0 +1,22 @@
+{
+  // Cloudflare Workers static assets.
+  //
+  // New Cloudflare projects are Workers rather than Pages, and there is no
+  // "build output directory" field in the dashboard any more — that setting
+  // lives here, as assets.directory.
+  //
+  // There is no Worker script. This is a purely static site: Cloudflare serves
+  // the files in public/ directly, and public/_headers still applies (Workers
+  // static assets parses it the same way Pages did).
+  //
+  // The build that fills public/ is `npm run build`, set as the build command
+  // in the dashboard. public/tours/ and public/js/ are gitignored because they
+  // are generated — the deploy regenerates them.
+
+  "name": "citytour",
+  "compatibility_date": "2026-08-31",
+
+  "assets": {
+    "directory": "./public"
+  }
+}
