@@ -34,8 +34,17 @@
       "name": "Plaça del Rei",
       "answer": "santa agata",
       "accept": {
-        "any": ["agata", "santa agueda"],
-        "en": ["agatha", "saint agatha", "st agatha"]
+        "_note": "The hint says her name is at the door, and the door reads 'Capella de Santa Àgata'. A player doing exactly what they were told types the whole thing, so the capella/chapel/capilla forms are not edge cases — playtested, 2026-08-31.",
+        "any": [
+          "agata", "santa agueda",
+          "capella de santa agata", "capella de santa agueda",
+          "capilla de santa agueda", "capilla de santa agata"
+        ],
+        "en": [
+          "agatha", "saint agatha", "st agatha",
+          "chapel of santa agata", "santa agata chapel",
+          "chapel of saint agatha", "saint agatha chapel"
+        ]
       }
     },
     {

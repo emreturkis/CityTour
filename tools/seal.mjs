@@ -8,8 +8,8 @@
 //   src/content/<city>/plates/<id>.*  artwork, optional
 //                    │
 //                    ▼
-//   public/tours/index.json                  unsealed manifest
-//   public/tours/<city>.<lang>.<hash>.json   one sealed bundle per language
+//   public/tours/index.json                          unsealed manifest
+//   public/tours/bundles/<city>.<lang>.<hash>.json   one sealed bundle per language
 //
 // Output is generated. Never hand-edit it; edit src/content/ and rebuild.
 //
@@ -33,6 +33,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { normalize } from "../src/lib/normalize.js";
+import { acceptVariants } from "./variants.mjs";
 import {
   sealJSON, sealWithKey, randomContentKey, exportKey, toB64,
   PBKDF2_ITERATIONS,
@@ -61,7 +62,7 @@ const readJSON = async (p) => JSON.parse(await readFile(p, "utf8"));
 // or punctuation collapse into one. "honor", "l'honor" and "de l'honor" are all
 // the same key — sealing them three times would just make the bundle bigger.
 function acceptedKeys(stop) {
-  const raw = [stop.answer, ...Object.values(stop.accept ?? {}).flat()];
+  const raw = acceptVariants(stop);
   const seen = new Map();
   const collapsed = [];
 

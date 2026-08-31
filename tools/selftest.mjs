@@ -10,6 +10,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { normalize } from "../src/lib/normalize.js";
+import { acceptVariants } from "./variants.mjs";
 import { Tour, encodeResume, decodeResume, pickLanguage } from "../src/app/content.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -108,7 +109,7 @@ async function testVariants(bundle, route) {
   const sealedStops = [...new Set(bundle.sealed.map((b) => b.n))];
   for (const n of sealedStops) {
     const stop = route.stops.find((s) => s.n === n);
-    const variants = [stop.answer, ...Object.values(stop.accept ?? {}).flat()].filter(Boolean);
+    const variants = acceptVariants(stop);
 
     // Replay to this stop, then try every variant from a fresh copy each time.
     for (const variant of variants) {
@@ -128,7 +129,7 @@ async function testVariants(bundle, route) {
   for (const n of sealedStops) {
     const stop = route.stops.find((s) => s.n === n);
     const keys = new Set(
-      [stop.answer, ...Object.values(stop.accept ?? {}).flat()].filter(Boolean).map(normalize)
+      acceptVariants(stop).map(normalize)
     );
     expected += keys.size;
   }
