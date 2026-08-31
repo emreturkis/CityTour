@@ -97,7 +97,20 @@ const storage = {
 // --- loading --------------------------------------------------------------
 
 export async function loadManifest(base = "/tours") {
-  const res = await fetch(`${base}/index.json`);
+  // Always revalidate the manifest, never trust a cached copy's freshness.
+  //
+  // The manifest is the only file with a stable name; every bundle it points at
+  // is content-hashed and immutable. If a stale manifest is ever cached, the
+  // client is pinned to bundle filenames that no longer exist on the server and
+  // the tour stops loading — and nothing it does afterwards can recover.
+  //
+  // This happened: a misconfigured header briefly served index.json as
+  // immutable for a year. Response headers alone are too fragile to be the only
+  // thing standing between a player and a dead tour, so the client insists too.
+  //
+  // "no-cache" revalidates rather than refetching, so an unchanged manifest is
+  // a cheap 304, and a service worker can still answer from CacheStorage.
+  const res = await fetch(`${base}/index.json`, { cache: "no-cache" });
   if (!res.ok) throw new Error(`manifest: ${res.status}`);
   return res.json();
 }
