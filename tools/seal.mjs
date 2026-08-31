@@ -137,7 +137,12 @@ function checkSpoilers(stop, prose, keys, registers, era, extra = []) {
   const visible = [
     prose.title, prose.where,
     // The act label sits above the clue on the stop's own screen, so it counts.
-    era?.act, era?.title, era?.dates,
+    //
+    // era.dates is deliberately NOT checked: the interface does not render it.
+    // If it ever does, add it back here — several act ranges contain years that
+    // are themselves answers ("1714 — 1888" spans the answers to stops 9 and
+    // 11), so showing dates would spoil two stops at once.
+    era?.act, era?.title,
     ...registers.map((r) => prose[r]?.clue),
     // Every hint but the last, which is allowed to be the answer.
     ...(prose.hints ?? []).slice(0, -1).flatMap((h) => [h.l, h.t]),
@@ -226,18 +231,46 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
     truncated: !next && entry.stop.n !== lastStopNumber,
   });
 
-  const sealed = [];
-  let sealedThrough = resolved[0].stop.n;
+  // Trim to the stops that can actually be answered, *before* deciding what
+  // each unlock screen points at.
+  //
+  // A stop with no answer yet is the end of the playable chain, not merely an
+  // unsealable stop. If it were still handed out as the "next" clue, the player
+  // would walk to it, type the right thing, and be told they were wrong — for
+  // ever, with no way forward and nothing explaining why. Ending the chain at
+  // the last answerable stop makes the truncation notice appear instead.
+  const withKeys = resolved.map((entry) => ({ ...entry, keys: acceptedKeys(entry.stop) }));
 
-  for (let i = 0; i < resolved.length; i++) {
-    const entry = resolved[i];
-    const next = resolved[i + 1] ?? null;
-    const keys = acceptedKeys(entry.stop);
+  // Check every stop that has an answer, including those beyond the sealable
+  // prefix. A spoiler in stop 12 is worth knowing about while stop 12 is being
+  // written, not months later when stop 6 finally gets its answer and the rest
+  // of the chain is sealed for the first time.
+  withKeys.forEach((entry, i) => {
+    if (!entry.keys.length) return;
+    const alsoVisible = i === 0
+      ? [city.title, city.subtitle, JSON.stringify(ui.welcome ?? {})]
+      : [];
+    checkSpoilers(entry.stop, entry.prose, entry.keys, registers,
+      prose.eras?.[entry.stop.era], alsoVisible);
+  });
 
-    if (!keys.length) {
-      warn(`stop ${entry.stop.n} (${entry.stop.id}): no answer yet — nothing past this stop can be sealed`);
+  const sealable = [];
+  for (const entry of withKeys) {
+    if (!entry.keys.length) {
+      warn(`stop ${entry.stop.n} (${entry.stop.id}): no answer yet — the tour ends at stop ${entry.stop.n - 1}`);
       break;
     }
+    sealable.push(entry);
+  }
+  if (!sealable.length) throw new Error(`${lang}: no stop has both prose and an answer`);
+
+  const sealed = [];
+  let sealedThrough = sealable[0].stop.n;
+
+  for (let i = 0; i < sealable.length; i++) {
+    const entry = sealable[i];
+    const next = sealable[i + 1] ?? null;
+    const keys = entry.keys;
 
     // Stop 1 additionally has the whole unsealed shell to worry about: the tour
     // title, the welcome screen, and anything else on screen before a single

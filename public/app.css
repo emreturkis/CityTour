@@ -129,6 +129,11 @@ h3 {
 .prose strong { font-weight: 600; }
 .prose em { font-style: italic; }
 
+/* The final stop's payoff is a list of things to pick out of the view. */
+.prose ul { margin: 0 0 1.1rem; padding-left: 1.15rem; }
+.prose li { margin: 0 0 .6rem; }
+.prose li::marker { color: var(--accent); }
+
 /* --- the eyebrow above each stop ---------------------------------------- */
 
 .eyebrow {

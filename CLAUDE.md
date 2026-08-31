@@ -108,8 +108,10 @@ Four events, no identifiers: `start`, `attempt {stop, input, ok}`, `hint {stop, 
   that and nothing enforces it, so it is the one thing to keep in mind before changing
   repository visibility.
 - **`src/content/<city>/route.json` holds every answer in plaintext.** All the
-  encryption is pointless if it is ever published. It is the only file with answers in
-  it; the per-language prose files have none, so only this one is dangerous.
+  encryption is pointless if it is ever published. It holds the canonical answers and
+  every accepted variant. `<lang>/stops.json` is also dangerous, though less so: the
+  final rung of each hint ladder is the answer in prose ("Santa Àgata."), so a
+  translation file gives away one answer per stop.
 - Same for `docs/clues.md`, `docs/route.md` and the source plates.
 - **If this ever has to become public**, the move is: `route.json`, those two docs and
   the source plates go to a private content repo, the build reads them from there, and
