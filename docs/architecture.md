@@ -243,6 +243,11 @@ costs no credibility. Check rights; much of it is old enough to be clear.
 - **Languages.** Done. Content is split per-language under `src/content/<city>/<lang>/`,
   with build-time fallback to English. Adding Spanish or Catalan is two files and no
   code change.
+- **Repo layout.** Done — one private repo, code and content together. The alternative
+  was a public code repo plus a private content repo, which buys the ability to show
+  the code off and costs a build that has to reach into a second repo for its answers.
+  Not worth it for a project nobody is asking to read the source of. The consequence is
+  that repository visibility is now a security control: see `/CLAUDE.md`.
 - **Four answers need confirming on foot**, plus a second question for the Orwell
   square in visitor mode — its answer is a nickname nobody has written down, which
   is fine for a local and unwinnable for a visitor. See `docs/route.md`.

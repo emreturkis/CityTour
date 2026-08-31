@@ -1,0 +1,37 @@
+# Cloudflare Pages headers. Consumed at deploy time, never served.
+# Later rules win for the same header name, so the specific ones come last.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  # The resume token rides in the URL fragment and is never sent to a server,
+  # but no-referrer means it cannot leak even if that ever changes.
+
+  # The tour does not use geolocation, and this is what makes that checkable
+  # rather than merely claimed. See the non-negotiables in /CLAUDE.md.
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
+
+  # data: is for the plates, which arrive as decrypted data URLs.
+  # connect-src will need the telemetry endpoint added when Phase 5 lands.
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+
+# The shell is not content-hashed, so it must be revalidated every load.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/app.css
+  Cache-Control: public, max-age=0, must-revalidate
+/app.js
+  Cache-Control: public, max-age=0, must-revalidate
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Tour bundles carry a content hash in the filename: a new build is a new
+# filename, so these can be cached forever and never need invalidating.
+/tours/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# The manifest is the one file with a stable name, so it is what has to change
+# for a new bundle to be discovered. It must not be cached hard.
+/tours/index.json
+  Cache-Control: public, max-age=60, must-revalidate
