@@ -473,3 +473,54 @@ a.btn { text-decoration: none; }
   color: var(--ink-soft);
   margin: .25rem 0 0;
 }
+
+/* --- feedback ------------------------------------------------------------ */
+
+.feedback { text-align: center; }
+.feedback-title { margin: 0 0 .3rem; }
+.feedback-prompt { font-size: .9rem; color: var(--ink-faint); margin: 0 0 1rem; }
+
+.stars { display: flex; justify-content: center; gap: .35rem; }
+
+.star {
+  background: none;
+  border: 0;
+  padding: .2rem .25rem;
+  font-size: 2.1rem;
+  line-height: 1;
+  color: var(--rule);
+  cursor: pointer;
+  transition: color .15s, transform .1s;
+}
+
+.star:hover { transform: translateY(-2px); }
+.star.is-lit { color: var(--accent); }
+
+.star-label {
+  min-height: 1.4rem;
+  margin: .4rem 0 1rem;
+  font: 600 .85rem/1.4 var(--sans);
+  color: var(--accent);
+}
+
+.feedback-text {
+  width: 100%;
+  padding: .8rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1rem/1.5 var(--serif);
+  resize: vertical;
+  margin-bottom: .8rem;
+}
+
+.feedback-text:focus {
+  outline: 0;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.feedback-done { padding: 1rem 0; }
+.feedback-thanks { font: 400 1.3rem/1.35 var(--serif); margin: 0 0 .4rem; }
+.feedback-thanks-body { font-size: .92rem; color: var(--ink-soft); margin: 0; }

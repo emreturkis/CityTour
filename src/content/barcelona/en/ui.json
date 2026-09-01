@@ -140,9 +140,30 @@
     "register": "Reading as"
   },
   "score": {
-    "earned": "+{n}",
+    "earned": "+{n} points",
     "outOf": "out of 100",
     "detail": "{first} of {total} stops found first time.",
-    "multiplier": "Local mode, ×{x}."
+    "multiplier": "Local mode, ×{x}.",
+    "earnedOne": "+1 point"
+  },
+  "truncated": {
+    "title": "That's as far as the tour goes for now.",
+    "body": "Stops {from}–{to} are still being written. Everything up to here works, and your progress is saved."
+  },
+  "feedback": {
+    "title": "Was it any good?",
+    "prompt": "Tap a star. The words are optional.",
+    "stars": [
+      "Not great",
+      "Alright",
+      "Good",
+      "Really good",
+      "Loved it"
+    ],
+    "placeholder": "Anything you want to tell me — a clue that did not work, a stop that did, somewhere I should have sent you.",
+    "submit": "Send it",
+    "thanks": "Thank you — that genuinely helps.",
+    "thanksBody": "This is the only way the tour gets better.",
+    "queued": "Saved. It will send next time you are online."
   }
 }

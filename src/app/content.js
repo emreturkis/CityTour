@@ -137,6 +137,66 @@ export function clearProgress() {
   } catch { /* private mode */ }
 }
 
+// --- feedback --------------------------------------------------------------
+//
+// Queued on the device and flushed when an endpoint exists, which is the same
+// shape the telemetry design uses. Nothing identifying is attached and nothing
+// is asked for: no name, no email, no id. A rating and, if they want, some
+// words. That keeps the promise made on the welcome screen intact.
+//
+// It is best-effort by design. A failed send must never be shown to somebody
+// who has just walked for three hours.
+
+const FEEDBACK_KEY = "citytour.feedback";
+const FEEDBACK_MAX = 5;
+export const FEEDBACK_TEXT_LIMIT = 1000;
+
+export function queueFeedback(entry) {
+  let queue = [];
+  try {
+    queue = JSON.parse(storage.get(FEEDBACK_KEY) ?? "[]");
+    if (!Array.isArray(queue)) queue = [];
+  } catch { queue = []; }
+
+  queue.push({
+    v: TOKEN_VERSION,
+    rating: entry.rating,
+    text: String(entry.text ?? "").slice(0, FEEDBACK_TEXT_LIMIT),
+    city: entry.city ?? null,
+    lang: entry.lang ?? null,
+    score: entry.score ?? null,
+  });
+
+  storage.set(FEEDBACK_KEY, JSON.stringify(queue.slice(-FEEDBACK_MAX)));
+  return queue.length;
+}
+
+export function pendingFeedback() {
+  try {
+    const queue = JSON.parse(storage.get(FEEDBACK_KEY) ?? "[]");
+    return Array.isArray(queue) ? queue : [];
+  } catch { return []; }
+}
+
+// Send anything queued. Silent either way: this is never allowed to surface an
+// error to the player, and it clears the queue only on a send it believes went.
+export async function flushFeedback(endpoint) {
+  const queue = pendingFeedback();
+  if (!endpoint || !queue.length) return false;
+  try {
+    const body = JSON.stringify({ feedback: queue });
+    const sent = navigator.sendBeacon?.(endpoint, new Blob([body], { type: "application/json" }));
+    if (!sent) {
+      await fetch(endpoint, { method: "POST", body, keepalive: true,
+        headers: { "content-type": "application/json" } });
+    }
+    storage.set(FEEDBACK_KEY, "[]");
+    return true;
+  } catch {
+    return false;   // stays queued for next time
+  }
+}
+
 // --- loading --------------------------------------------------------------
 
 export async function loadManifest(base = "/tours") {

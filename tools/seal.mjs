@@ -328,6 +328,7 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       registers,
       defaultRegister: city.defaultRegister ?? registers[0],
       scoring: city.scoring ?? null,
+      feedbackEndpoint: city.feedbackEndpoint ?? null,
       total: route.stops.length,
       ui,
       stop1: cluePanel(resolved[0]),

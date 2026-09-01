@@ -8,6 +8,7 @@
 
 import {
   loadTour, readResumeFromUrl, decodeResume, readProgress, clearProgress,
+  queueFeedback, flushFeedback,
 } from "./js/app/content.js";
 
 const app = document.getElementById("app");
@@ -376,7 +377,11 @@ async function unlockScreen(result) {
 
   const head = el("p", "correct", ui.payoff?.correct ?? "Correct.");
   if (result.earned != null && ui.score?.earned) {
-    head.append(el("span", "earned", ui.score.earned.replace("{n}", result.earned)));
+    // "+5" on its own means nothing the first time you see it.
+    const label = result.earned === 1 && ui.score.earnedOne
+      ? ui.score.earnedOne
+      : ui.score.earned.replace("{n}", result.earned);
+    head.append(el("span", "earned", label));
   }
   nodes.push(head);
   if (payload.payoff) nodes.push(el("div", "prose", payload.payoff));
@@ -423,14 +428,15 @@ async function unlockScreen(result) {
     nodes.push(...endNodes());
   } else if (result.truncated) {
     // The written stops ran out. This is not the end of the tour and must not
-    // look like it.
+    // look like it. Copy lives in ui.json like everything else the player reads.
+    const t = ui.truncated ?? {};
     const notice = el("div", "notice");
-    notice.append(
-      el("strong", null, "That's as far as the tour is written."),
-      text(" Stops "),
-      text(`${payload.n + 1}–${tour.total}`),
-      text(" are still being written. Everything up to here works.")
-    );
+    notice.append(el("strong", null, t.title ?? "That's as far as the tour goes for now."));
+    if (t.body) {
+      notice.append(text(" " + t.body
+        .replace("{from}", payload.n + 1)
+        .replace("{to}", tour.total)));
+    }
     nodes.push(notice);
   } else {
     const next = el("button", "btn", ui.payoff?.continue ?? "Next clue");
@@ -471,13 +477,85 @@ function endNodes() {
   }
   nodes.push(card);
 
-  // Share, feedback and contact are Phase 5 — the copy is here so the screen
-  // is complete, but nothing is wired to a destination yet.
-  const notice = el("div", "notice");
-  notice.append(el("strong", null, "Not built yet:"),
-    text(` ${end.share ?? "share"}, ${end.feedback ?? "feedback"}, ${end.contact ?? "contact"}.`));
-  nodes.push(notice);
+  const fb = feedbackForm();
+  if (fb) nodes.push(fb);
+
+  // Share and contact are not built yet. Nothing is said about that here: a
+  // player who has just walked for three hours should not be handed a to-do
+  // list. When they exist they render here.
   return nodes;
+}
+
+// Five stars, mandatory; words, optional. Nothing is asked that could identify
+// anyone — no name, no email — which is what lets the welcome screen keep
+// promising that nothing here knows who you are.
+function feedbackForm() {
+  const f = tour.ui.feedback;
+  if (!f?.title) return null;
+
+  const wrap = el("div", "card feedback");
+  wrap.append(el("h3", "feedback-title", f.title));
+  if (f.prompt) wrap.append(el("p", "feedback-prompt", f.prompt));
+
+  let rating = 0;
+  const starRow = el("div", "stars");
+  starRow.setAttribute("role", "radiogroup");
+  starRow.setAttribute("aria-label", f.title);
+  const stars = [];
+
+  const paint = () => {
+    stars.forEach((s, i) => {
+      s.textContent = i < rating ? "★" : "☆";
+      s.setAttribute("aria-checked", String(i + 1 === rating));
+      s.classList.toggle("is-lit", i < rating);
+    });
+    label.textContent = rating ? (f.stars?.[rating - 1] ?? "") : "";
+    submit.disabled = rating === 0;
+  };
+
+  for (let i = 0; i < 5; i++) {
+    const star = el("button", "star", "☆");
+    star.type = "button";
+    star.setAttribute("role", "radio");
+    star.setAttribute("aria-label", f.stars?.[i] ?? `${i + 1}`);
+    star.addEventListener("click", () => { rating = i + 1; paint(); });
+    stars.push(star);
+    starRow.append(star);
+  }
+  const label = el("p", "star-label", "");
+  wrap.append(starRow, label);
+
+  const box = el("textarea", "feedback-text");
+  box.rows = 4;
+  box.maxLength = 1000;
+  box.placeholder = f.placeholder ?? "";
+  wrap.append(box);
+
+  const submit = el("button", "btn", f.submit ?? "Send it");
+  submit.type = "button";
+  submit.disabled = true;
+  wrap.append(submit);
+
+  submit.addEventListener("click", async () => {
+    submit.disabled = true;
+    queueFeedback({
+      rating,
+      text: box.value,
+      city: tour.bundle.city,
+      lang: tour.lang,
+      score: tour.score.outOf100,
+    });
+    // Best-effort. Whether it reaches anywhere or waits on the device, the
+    // player is thanked and never shown a failure.
+    flushFeedback(tour.bundle.feedbackEndpoint).catch(() => {});
+
+    const done = el("div", "feedback-done");
+    done.append(el("p", "feedback-thanks", f.thanks ?? "Thank you."));
+    if (f.thanksBody) done.append(el("p", "feedback-thanks-body", f.thanksBody));
+    wrap.replaceChildren(done);
+  });
+
+  return wrap;
 }
 
 // --- resume link ----------------------------------------------------------
