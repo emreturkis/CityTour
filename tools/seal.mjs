@@ -99,6 +99,9 @@ function resolveProse(id, stop, lang, prose, fallback, registers) {
     hints: pick((s) => s?.hints) ?? [],
     payoff: pick((s) => s?.payoff) ?? null,
     caption: pick((s) => s?.caption) ?? null,
+    // Recommendations fall back to the default language like everything else,
+    // so a translation only has to restate them if it wants different ones.
+    nearby: pick((s) => s?.nearby) ?? [],
   };
 
   for (const r of registers) {
@@ -145,7 +148,11 @@ function checkSpoilers(stop, prose, keys, registers, era, extra = []) {
     era?.act, era?.title,
     ...registers.map((r) => prose[r]?.clue),
     // Every hint but the last, which is allowed to be the answer.
-    ...(prose.hints ?? []).slice(0, -1).flatMap((h) => [h.l, h.t]),
+    //
+    // The map query counts too: it is not on screen, but tapping it opens Maps
+    // showing whatever it names. A hint pointing at "Plaça del Rei" gives away
+    // a stop whose answer is Plaça del Rei.
+    ...(prose.hints ?? []).slice(0, -1).flatMap((h) => [h.l, h.t, h.map]),
     ...extra,
   ];
   for (const key of keys) {
@@ -221,10 +228,14 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
   // of material. While stops are still being written the chain stops early, and
   // that has to read as "more to come" rather than as the finale — otherwise a
   // playtester gets the closing screen three stops in.
+  // Recommendations ride inside the sealed payload, not alongside it. A café
+  // named next to stop 12 tells you where stop 12 is; leaving them in the clear
+  // would hand over the route without anyone answering anything.
   const unlockPanel = async (entry, next) => ({
     n: entry.stop.n,
     payoff: entry.prose.payoff,
     caption: entry.prose.caption,
+    nearby: entry.prose.nearby ?? [],
     plate: await sealPlate(entry.stop.id),
     next: next ? cluePanel(next) : null,
     final: entry.stop.n === lastStopNumber,
@@ -252,6 +263,21 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       : [];
     checkSpoilers(entry.stop, entry.prose, entry.keys, registers,
       prose.eras?.[entry.stop.era], alsoVisible);
+
+    // Stop n's unlock screen shows its recommendations AND stop n+1's clue, at
+    // the same moment, before n+1 has been answered. So a recommendation must
+    // not name the next stop's answer — the bar called Bastaix is a fine thing
+    // to suggest once the bastaixos have been named, and a spoiler before.
+    const next = withKeys[i + 1];
+    if (!next?.keys.length) return;
+    for (const place of entry.prose.nearby ?? []) {
+      const text = [place.name, place.note, place.kind].filter(Boolean).join(" ");
+      for (const key of next.keys) {
+        if (containsKey(text, key)) {
+          warn(`stop ${entry.stop.n}: recommendation ${JSON.stringify(place.name)} gives away stop ${next.stop.n}'s answer "${key}"`);
+        }
+      }
+    }
   });
 
   const sealable = [];
@@ -301,6 +327,7 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       eras: city.eras.map((e) => ({ ...e, ...(prose.eras?.[e.id] ?? {}) })),
       registers,
       defaultRegister: city.defaultRegister ?? registers[0],
+      scoring: city.scoring ?? null,
       total: route.stops.length,
       ui,
       stop1: cluePanel(resolved[0]),

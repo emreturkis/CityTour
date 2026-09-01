@@ -1,8 +1,8 @@
 {
   "v": 1,
   "id": "barcelona",
-  "title": "Barcelona",
-  "subtitle": "Two thousand years, on foot, in order",
+  "title": "Barcelona on foot, one clue at a time",
+  "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
 
   "_comment": [
     "Adding a language is two files and no code: create <lang>/stops.json and",
@@ -15,6 +15,26 @@
   "defaultLanguage": "en",
   "registers": ["visitor", "local"],
   "defaultRegister": "visitor",
+
+  "_scoringNote": [
+    "Five points for a stop answered first time, one less per wrong answer, and",
+    "one less per hint the player CHOSE to open. Hints the app opens by itself",
+    "after three wrong answers are free — the ladder exists so nobody has to ask,",
+    "and charging for it would punish a player for something the app did.",
+    "",
+    "Never below 1: they still walked there.",
+    "",
+    "The multiplier is per register and deliberately mild. 'local' is harder",
+    "because the clues are terser, but 'visitor' exists to translate Catalan for",
+    "people who need it, not as easy mode — make the gap too wide and you push",
+    "visitors into a register that will lose them. Set to 1 to switch it off."
+  ],
+  "scoring": {
+    "perStop": 5,
+    "floor": 1,
+    "hintCost": 1,
+    "multiplier": { "visitor": 1, "local": 1.15 }
+  },
 
   "eras": [
     { "id": "roman",      "act": 1, "colour": "#8a6f4e" },

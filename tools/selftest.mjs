@@ -174,6 +174,109 @@ async function testResume(bundle, route) {
   check("the token rides in the fragment", tour.resumeUrl("https://x.test/").includes("#r="));
 }
 
+// --- progress on the device -----------------------------------------------
+
+async function testProgress(bundle, route) {
+  console.log("\nsaved progress");
+
+  // Node has no localStorage; stand one up so the real code path is exercised.
+  const store = new Map();
+  globalThis.localStorage = {
+    getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => store.set(k, String(v)),
+    removeItem: (k) => store.delete(k),
+  };
+
+  const { readProgress, clearProgress } = await import("../src/app/content.js");
+  const answerFor = (n) => route.stops.find((s) => s.n === n)?.answer;
+
+  store.clear();
+  check("nothing saved before anything is answered", readProgress("barcelona") === null);
+
+  const tour = load(bundle);
+  await tour.submit(answerFor(1));
+  await tour.submit(answerFor(2));
+  check("progress is written as each stop is unlocked",
+    readProgress("barcelona")?.answers.length === 2);
+
+  // The crash we are actually defending against: the page is discarded.
+  const reopened = load(bundle);
+  const result = await reopened.restore(readProgress("barcelona").answers);
+  check("a discarded page comes back to the same stop",
+    result.ok && reopened.stopNumber === tour.stopNumber,
+    `came back to ${reopened.stopNumber}, was on ${tour.stopNumber}`);
+
+  check("another city's progress is ignored", readProgress("madrid") === null);
+
+  // Content drift: an answer is rewritten under a saved game.
+  const drifted = load(bundle);
+  const partial = await drifted.restore([answerFor(1), "no-longer-the-answer", answerFor(3)]);
+  check("a rewritten answer keeps everything before it, not nothing",
+    !partial.ok && partial.replayed === 1 && drifted.stopNumber === 2,
+    `replayed ${partial.replayed}, landed on ${drifted.stopNumber}`);
+
+  clearProgress();
+  check("starting over clears it", readProgress("barcelona") === null);
+
+  delete globalThis.localStorage;
+}
+
+// --- scoring ---------------------------------------------------------------
+
+async function testScoring(bundle, route) {
+  console.log("\nscoring");
+  const answerFor = (n) => route.stops.find((s) => s.n === n)?.answer;
+
+  const clean = load(bundle);
+  await clean.submit(answerFor(1));
+  check("five points for a stop found first time", clean.score.perStop[1] === 5,
+    `got ${clean.score.perStop[1]}`);
+
+  const fumbled = load(bundle);
+  await fumbled.submit("nope");
+  await fumbled.submit("still nope");
+  await fumbled.submit(answerFor(1));
+  check("one point lost per wrong answer", fumbled.score.perStop[1] === 3,
+    `got ${fumbled.score.perStop[1]}`);
+
+  // The distinction that matters: a hint the app opened is not a hint you took.
+  const helped = load(bundle);
+  helped.takeHint();
+  await helped.submit(answerFor(1));
+  check("a hint you chose costs a point", helped.score.perStop[1] === 4,
+    `got ${helped.score.perStop[1]}`);
+
+  const rescued = load(bundle);
+  await rescued.submit("a"); await rescued.submit("b"); await rescued.submit("c");
+  await rescued.submit(answerFor(1));
+  check("the self-opening ladder after three wrong answers is free",
+    rescued.score.perStop[1] === 2, `got ${rescued.score.perStop[1]}`);
+
+  const struggled = load(bundle);
+  for (const g of ["a", "b", "c", "d", "e", "f"]) await struggled.submit(g);
+  struggled.takeHint(); struggled.takeHint(); struggled.takeHint();
+  await struggled.submit(answerFor(1));
+  check("never below one — they still walked there",
+    struggled.score.perStop[1] === 1, `got ${struggled.score.perStop[1]}`);
+
+  // A full clean run is 100.
+  const perfect = load(bundle);
+  for (const s of route.stops) {
+    const r = await perfect.submit(s.answer);
+    if (!r.ok || r.finished || r.truncated) break;
+  }
+  check("a flawless walk scores 100", perfect.score.outOf100 === 100,
+    `got ${perfect.score.outOf100}`);
+
+  check("counters reset between stops", perfect.score.perStop[2] === 5);
+
+  // Score survives the page being thrown away.
+  const carried = load(bundle);
+  carried.setScores(perfect.score.perStop);
+  check("a restored score is reinstated, not recomputed",
+    carried.score.outOf100 === 100, `got ${carried.score.outOf100}`);
+}
+
 // --- language resolution --------------------------------------------------
 
 function testLanguage() {
@@ -206,6 +309,8 @@ async function main() {
     await testChain(bundle, route);
     await testVariants(bundle, route);
     await testResume(bundle, route);
+    await testProgress(bundle, route);
+    await testScoring(bundle, route);
   }
 
   console.log(`\n${passed} passed, ${failed} failed`);

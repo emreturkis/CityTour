@@ -1,7 +1,6 @@
 {
   "v": 1,
   "city": "barcelona",
-
   "_comment": [
     "The chain. Language-independent on purpose: the answer is carved into a",
     "wall, so it is the same string whatever language the player is reading in.",
@@ -15,131 +14,259 @@
     "",
     "Prose lives in <lang>/stops.json, keyed by the 'id' below."
   ],
-
   "stops": [
     {
-      "n": 1, "id": "placa-nova", "era": "roman",
+      "n": 1,
+      "id": "placa-nova",
+      "era": "roman",
       "name": "Plaça Nova",
       "answer": "barcino",
-      "accept": { "any": [] }
-    },
-    {
-      "n": 2, "id": "temple-august", "era": "roman",
-      "name": "Temple d'August",
-      "answer": "4",
-      "accept": { "any": ["quatre", "cuatro"], "en": ["four"] }
-    },
-    {
-      "n": 3, "id": "placa-del-rei", "era": "roman",
-      "name": "Plaça del Rei",
-      "answer": "santa agata",
       "accept": {
-        "_note": "The hint says her name is at the door, and the door reads 'Capella de Santa Àgata'. A player doing exactly what they were told types the whole thing, so the capella/chapel/capilla forms are not edge cases — playtested, 2026-08-31.",
+        "any": []
+      }
+    },
+    {
+      "n": 2,
+      "id": "temple-august",
+      "era": "roman",
+      "name": "Temple d'August",
+      "answer": "paradís",
+      "accept": {
+        "_note": "PROVISIONAL, replaces the column count. The street sign is outdoors, legible at any hour and free, which the temple courtyard is not (MUHBA hours Mon 10-14, Tue-Sat 10-19). The temple becomes an optional detour in the payoff instead of a locked gate in the chain. Confirm on site that the tiled sign is legible from the corner.",
         "any": [
-          "agata", "santa agueda",
-          "capella de santa agata", "capella de santa agueda",
-          "capilla de santa agueda", "capilla de santa agata"
+          "carrer del paradís",
+          "paradis",
+          "carrer del paradis"
         ],
         "en": [
-          "agatha", "saint agatha", "st agatha",
-          "chapel of santa agata", "santa agata chapel",
-          "chapel of saint agatha", "saint agatha chapel"
+          "paradise",
+          "the street of paradise"
+        ]
+      },
+      "verifyOnSite": true,
+      "note": "Provisional answer set 2026-09-01. Verify the street sign on foot; the old column-count answer depended on opening hours and could strand a player permanently."
+    },
+    {
+      "n": 3,
+      "id": "placa-del-rei",
+      "era": "roman",
+      "name": "Plaça del Rei",
+      "answer": "plaça del rei",
+      "accept": {
+        "_note": "The square itself is the answer, not the chapel on it. Its name is on the tiled sign at first-floor height, which is readable from the street the way every other answer is; Santa Àgata's name is on a door but she is now the payoff and the hook into stop 4. Changed 2026-09-01.",
+        "any": [
+          "placa del rei",
+          "plaza del rey",
+          "el rei",
+          "rei"
+        ],
+        "en": [
+          "king's square",
+          "the king's square",
+          "square of the king"
         ]
       }
     },
     {
-      "n": 4, "id": "ramon-berenguer", "era": "medieval",
+      "n": 4,
+      "id": "ramon-berenguer",
+      "era": "medieval",
       "name": "Plaça de Ramon Berenguer el Gran",
       "answer": "ramon berenguer",
-      "accept": { "any": ["ramon berenguer iii", "berenguer"] }
+      "accept": {
+        "any": [
+          "ramon berenguer iii",
+          "berenguer"
+        ]
+      }
     },
     {
-      "n": 5, "id": "carrer-montcada", "era": "medieval",
+      "n": 5,
+      "id": "carrer-montcada",
+      "era": "medieval",
       "name": "Carrer de Montcada",
       "answer": "sombrerers",
-      "accept": { "any": ["carrer dels sombrerers", "sombrereres"] }
+      "accept": {
+        "any": [
+          "carrer dels sombrerers",
+          "sombrereres"
+        ]
+      }
     },
     {
-      "n": 6, "id": "passeig-del-born", "era": "medieval",
+      "n": 6,
+      "id": "passeig-del-born",
+      "era": "medieval",
       "name": "Passeig del Born",
-      "answer": null,
-      "accept": { "any": [] },
+      "answer": "12",
+      "accept": {
+        "_note": "Twelve lamps along the Passeig: two old ones and ten newer. The clue names the church-to-market stretch so the boundary is not a guess. A count of physical objects is the most fragile answer in the tour — if lamps are added, removed or the stretch is redefined, this breaks silently and the fallback in docs/clues.md (the year cast into the old market's ironwork) is the durable replacement.",
+        "any": [
+          "dotze",
+          "doce"
+        ],
+        "en": [
+          "twelve"
+        ]
+      },
       "verifyOnSite": true,
-      "note": "Answer not yet chosen. Must be confirmed on foot. The chain cannot be sealed past this stop until it is."
+      "note": "Count supplied 2026-09-01: 2 old + 10 new = 12. Recheck on foot before the tour is shared widely."
     },
     {
-      "n": 7, "id": "santa-maria-del-mar", "era": "medieval",
+      "n": 7,
+      "id": "santa-maria-del-mar",
+      "era": "medieval",
       "name": "Santa Maria del Mar",
       "answer": "bastaixos",
-      "accept": { "any": ["bastaix", "els bastaixos", "bastaixes"] }
+      "accept": {
+        "any": [
+          "bastaix",
+          "els bastaixos",
+          "bastaixes"
+        ]
+      }
     },
     {
-      "n": 8, "id": "fossar-de-les-moreres", "era": "bourbon",
+      "n": 8,
+      "id": "fossar-de-les-moreres",
+      "era": "bourbon",
       "name": "Fossar de les Moreres",
       "answer": "honor",
-      "accept": { "any": ["l'honor", "de l'honor"], "en": ["honour"] }
+      "accept": {
+        "any": [
+          "l'honor",
+          "de l'honor"
+        ],
+        "en": [
+          "honour"
+        ]
+      }
     },
     {
-      "n": 9, "id": "el-born-ccm", "era": "bourbon",
+      "n": 9,
+      "id": "el-born-ccm",
+      "era": "bourbon",
       "name": "El Born CCM",
       "answer": "1714",
-      "accept": { "any": ["1716"] }
+      "accept": {
+        "any": [
+          "1716"
+        ]
+      },
+      "verifyOnSite": true,
+      "note": "NEEDS A DECISION. Two problems. (1) The answer is not written anywhere a player can read: nothing on the excavation says \"1714\". It is inferable only because stop 8 just taught it, which makes this a memory puzzle rather than the read-it-off-the-stone kind the rest of the tour uses. (2) El Born CCM has opening hours and closes Mondays, so seeing through the glass at all is not guaranteed. Proposed fix, from docs/clues.md: use the year cast into the old market ironwork instead — outdoors, permanent, legible at any hour. The 1714 material stays in the payoff either way. Need the cast year from on site."
     },
     {
-      "n": 10, "id": "parc-de-la-ciutadella", "era": "bourbon",
+      "n": 10,
+      "id": "parc-de-la-ciutadella",
+      "era": "bourbon",
       "name": "Parc de la Ciutadella",
       "answer": "arsenal",
       "accept": {
-        "any": ["l'arsenal", "arsenal de la ciutadella"],
-        "en": ["the arsenal", "armoury"]
+        "any": [
+          "l'arsenal",
+          "arsenal de la ciutadella"
+        ],
+        "en": [
+          "the arsenal",
+          "armoury"
+        ]
       }
     },
     {
-      "n": 11, "id": "arc-de-triomf", "era": "modernisme",
+      "n": 11,
+      "id": "arc-de-triomf",
+      "era": "modernisme",
       "name": "Arc de Triomf",
       "answer": "1888",
-      "accept": { "any": [] }
+      "accept": {
+        "any": []
+      }
     },
     {
-      "n": 12, "id": "hotel-continental", "era": "modernisme",
+      "n": 12,
+      "id": "hotel-continental",
+      "era": "modernisme",
       "name": "Hotel Continental",
       "answer": "continental",
-      "accept": { "any": ["hotel continental", "continental barcelona"] }
+      "accept": {
+        "any": [
+          "hotel continental",
+          "continental barcelona"
+        ]
+      }
     },
     {
-      "n": 13, "id": "teatre-poliorama", "era": "war",
+      "n": 13,
+      "id": "teatre-poliorama",
+      "era": "war",
       "name": "Teatre Poliorama",
       "answer": "homage to catalonia",
       "accept": {
-        "any": ["homenatge a catalunya", "homenaje a cataluña"],
-        "en": ["homage catalonia"]
+        "any": [
+          "homenatge a catalunya",
+          "homenaje a cataluña"
+        ],
+        "en": [
+          "homage catalonia"
+        ]
       }
     },
     {
-      "n": 14, "id": "placa-george-orwell", "era": "war",
+      "n": 14,
+      "id": "placa-george-orwell",
+      "era": "war",
       "name": "Plaça de George Orwell",
       "answer": "tripi",
-      "accept": { "any": ["plaça del tripi", "placa del tripi", "el tripi"] }
+      "accept": {
+        "any": [
+          "plaça del tripi",
+          "placa del tripi",
+          "el tripi"
+        ]
+      }
     },
     {
-      "n": 15, "id": "placa-sant-felip-neri", "era": "war",
+      "n": 15,
+      "id": "placa-sant-felip-neri",
+      "era": "war",
       "name": "Plaça de Sant Felip Neri",
       "answer": "42",
-      "accept": { "any": ["quaranta-dos"], "en": ["forty-two"] },
+      "accept": {
+        "any": [
+          "quaranta-dos"
+        ],
+        "en": [
+          "forty-two"
+        ]
+      },
       "verifyOnSite": true,
       "note": "Check the exact number and wording on the memorial marker before this is final."
     },
     {
-      "n": 16, "id": "sagrada-familia", "era": "now",
+      "n": 16,
+      "id": "sagrada-familia",
+      "era": "now",
       "name": "Sagrada Família",
       "answer": "33",
-      "accept": { "any": ["trenta-tres"] }
+      "accept": {
+        "any": [
+          "trenta-tres"
+        ]
+      }
     },
     {
-      "n": 17, "id": "bunkers-del-carmel", "era": "now",
+      "n": 17,
+      "id": "bunkers-del-carmel",
+      "era": "now",
       "name": "Bunkers del Carmel",
       "answer": "els canons",
-      "accept": { "any": ["canons", "los cañones"] },
+      "accept": {
+        "any": [
+          "canons",
+          "los cañones"
+        ]
+      },
       "verifyOnSite": true,
       "note": "Check the museum signage names Els Canons in a form a player can read and type."
     }

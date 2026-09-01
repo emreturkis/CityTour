@@ -246,6 +246,20 @@ h3 {
 
 .btn:hover { opacity: .88; }
 .btn:disabled { opacity: .4; cursor: default; }
+a.btn { text-decoration: none; }
+
+/* --- where the walk starts ---------------------------------------------- */
+
+.start-place {
+  font: 400 1.15rem/1.4 var(--serif);
+  margin: 0 0 .6rem;
+}
+
+.start-note {
+  font-size: .92rem;
+  color: var(--ink-soft);
+  margin: 0 0 1.1rem;
+}
 
 .btn-quiet {
   background: none;
@@ -352,6 +366,45 @@ h3 {
   margin: 0 0 2rem;
 }
 
+/* --- recommendations ---------------------------------------------------- */
+
+.place {
+  padding: .85rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.place:first-child { border-top: 0; padding-top: 0; }
+
+.place-name {
+  display: inline;
+  font: 600 1rem/1.4 var(--sans);
+  margin: 0;
+}
+
+.place-kind {
+  margin-left: .5rem;
+  font: 400 .72rem/1 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.place-note {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  color: var(--ink-soft);
+  margin: .35rem 0 0;
+}
+
+.place-disclaimer {
+  margin: 1rem 0 0;
+  padding-top: .8rem;
+  border-top: 1px solid var(--rule);
+  font: 400 .82rem/1.5 var(--sans);
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
 /* --- notices ------------------------------------------------------------ */
 
 .notice {
@@ -390,3 +443,33 @@ h3 {
 }
 
 .footer button { font-size: .85rem; padding: 0; }
+
+/* --- score --------------------------------------------------------------- */
+
+.earned {
+  margin-left: .6rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.scorecard { text-align: center; }
+
+.score-total {
+  font: 400 3.6rem/1 var(--serif);
+  color: var(--accent);
+  margin: .3rem 0 0;
+}
+
+.score-outof {
+  font: 600 .72rem/1 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: .5rem 0 1rem;
+}
+
+.score-detail {
+  font-size: .92rem;
+  color: var(--ink-soft);
+  margin: .25rem 0 0;
+}

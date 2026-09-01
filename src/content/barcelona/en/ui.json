@@ -3,7 +3,6 @@
   "lang": "en",
   "name": "English",
   "dir": "ltr",
-
   "_comment": [
     "Every string the interface can show. Nothing here is secret, so ui.json is",
     "shipped unsealed — it has to render before the player has answered anything.",
@@ -11,39 +10,65 @@
     "",
     "A new language is this file plus stops.json. No code changes."
   ],
-
   "_welcomeNote": "PLACEHOLDER COPY — written from docs/architecture.md and docs/route.md so the screen is real and testable. Rewrite freely; it is content, not code. Edit and re-run `npm run build`.",
-
   "welcome": {
-    "title": "Barcelona",
-    "subtitle": "Two thousand years, on foot, in order",
+    "title": "Barcelona on foot, one clue at a time",
+    "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
     "body": [
-      "<p>Most people see this city as a list of landmarks. They photograph six of them, queue for two, and go home knowing roughly what they knew when they arrived.</p>",
-      "<p>This is the other thing. Seventeen stops, walked in the order history actually happened — from a Roman colony of a few thousand people to the anti-aircraft guns on the hill above the city. By the end the layers are stacked in the right order and Barcelona makes a kind of sense it doesn't from a viewing platform.</p>"
+      "<p>Most people come to this city for a few days, photograph six things, and leave knowing roughly what they knew when they arrived. Not because they don't care. Because nothing tells them. The history is under their feet and nobody points at it.</p>",
+      "<p>So this walk points at it. Seventeen places where something actually happened, in the order it happened — from a Roman town of a few thousand people to the anti-aircraft guns on the hill above the city. Real events, real people, and the streets they happened in, most of which you would otherwise walk straight past.</p>",
+      "<p>Three years ago this city and the people in it accepted me. This is my way of saying thank you.</p>"
     ],
     "rulesTitle": "How it works",
     "rules": [
-      { "n": "1", "t": "You get a short clue. It tells you where to walk and what to look for. That is all it tells you." },
-      { "n": "2", "t": "You walk there. Put the phone in your pocket — there is nothing to read on the way." },
-      { "n": "3", "t": "You find it. A word or a number, carved, cast or painted, and readable from the street. No tickets, no opening hours, nothing behind glass." },
-      { "n": "4", "t": "You type what you found. That unlocks the history of the place you are standing in, and the clue that sends you on." }
+      {
+        "n": "1",
+        "t": "You get a short clue — the first one the moment you arrive. It tells you where to walk and what to look for, and nothing else."
+      },
+      {
+        "n": "2",
+        "t": "You walk there. Put the phone in your pocket — there is nothing to read on the way."
+      },
+      {
+        "n": "3",
+        "t": "You find it. A word or a number, carved, cast or painted, and readable from the street. No tickets, no opening hours, nothing behind glass."
+      },
+      {
+        "n": "4",
+        "t": "You type what you found. That unlocks the history of the place you are standing in, and the clue that sends you on."
+      }
     ],
+    "startingPoint": {
+      "title": "Where it starts",
+      "place": "Plaça Nova — the open square in front of the cathedral",
+      "note": "Get yourself there and you're ready; the first clue takes over from the moment you arrive. It ends about three and a half hours later on a hill above the city, so set off earlier in the day than you think you need to.",
+      "_mapNote": "Coordinates, not a maps.app.goo.gl share link: a share link carries session tracking parameters, can expire, and hides where it goes. These are the exact coordinates that link pointed at, and the app builds a directions URL from them so the player gets a route from wherever they are.",
+      "map": "41.384445,2.175645",
+      "mapLabel": "Get directions"
+    },
     "practicalTitle": "Before you start",
     "practical": [
       "About three and a half hours of walking, plus however long you sit on the hill at the end. It splits neatly into two halves if you'd rather.",
       "Everything is already downloaded. It works with no signal at all, which matters in the Gothic Quarter.",
       "Stuck is fine. Every stop has hints, and the last one just tells you the answer."
     ],
-    "privacy": "No account, no sign-up, no location tracking, no cookies. Nothing you do here is recorded against you, because nothing here knows who you are.",
+    "privacy": "It's free. Nothing to buy, no ads, nobody to sign up to. No account, no location tracking, no cookies — nothing you do here is recorded against you, because nothing here knows who you are.",
     "start": "Start walking",
     "resume": "Pick up where I left off",
+    "resumeAt": "Carry on from stop {n}",
+    "startOver": "Start again from the beginning",
     "chooseRegister": "How well do you know Barcelona?",
     "registers": {
-      "visitor": { "label": "First time here", "hint": "Everything explained, Catalan translated." },
-      "local": { "label": "I live here", "hint": "Assumes you know the city. Goes for the detail you don't." }
+      "visitor": {
+        "label": "First time here",
+        "hint": "Everything explained, Catalan translated."
+      },
+      "local": {
+        "label": "I live here",
+        "hint": "Assumes you know the city. Goes for the detail you don't."
+      }
     }
   },
-
   "answer": {
     "placeholder": "What did you find?",
     "submit": "Enter",
@@ -55,7 +80,6 @@
     ],
     "hintOffer": "Want a nudge?"
   },
-
   "hints": {
     "title": "Hints",
     "open": "I need a hint",
@@ -65,18 +89,20 @@
     "reveal": "Show the answer",
     "exhausted": "That's all of them."
   },
-
   "payoff": {
     "correct": "Correct.",
     "continue": "Next clue",
     "finish": "Finish the tour"
   },
-
+  "nearby": {
+    "title": "While you're here",
+    "note": "Places I actually like, within a couple of minutes of where you're standing. Nobody paid to be on this list.",
+    "map": "Google Maps"
+  },
   "progress": {
     "stopOf": "Stop {n}",
     "act": "{act} · {title}"
   },
-
   "resumeLink": {
     "title": "Come back to this later",
     "body": "This link remembers how far you got. Send it to yourself — the tour is easily two afternoons.",
@@ -84,7 +110,6 @@
     "copied": "Copied",
     "warning": "Keep it to yourself. It contains your answers."
   },
-
   "end": {
     "title": "You're standing on the guns.",
     "body": "Two thousand years, on foot, in one afternoon.",
@@ -95,7 +120,6 @@
     "contact": "Find me",
     "again": "Walk it again"
   },
-
   "offline": {
     "ready": "Ready to walk. You can turn your data off.",
     "installTitle": "Keep this on your home screen",
@@ -103,18 +127,22 @@
     "install": "Add to home screen",
     "dismiss": "Not now"
   },
-
   "errors": {
     "insecure": "This tour needs a secure (https) connection to run.",
     "loadFailed": "Couldn't load the tour. Check your connection and reload — after that you won't need one.",
     "staleResume": "This link is from an older version of the tour and no longer works. You'll have to start again — sorry.",
     "unsupported": "This browser is too old to run the tour."
   },
-
   "actions": {
     "close": "Close",
     "back": "Back",
     "language": "Language",
     "register": "Reading as"
+  },
+  "score": {
+    "earned": "+{n}",
+    "outOf": "out of 100",
+    "detail": "{first} of {total} stops found first time.",
+    "multiplier": "Local mode, ×{x}."
   }
 }

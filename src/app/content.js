@@ -11,6 +11,7 @@ import { unsealJSON, unsealBytesWithKey, toB64, fromB64 } from "../lib/seal.js";
 
 const LANG_KEY = "citytour.lang";
 const REGISTER_KEY = "citytour.register";
+const PROGRESS_KEY = "citytour.progress";
 const TOKEN_VERSION = 1;
 
 // --- resume token ---------------------------------------------------------
@@ -94,6 +95,48 @@ const storage = {
   set(key, value) { try { globalThis.localStorage?.setItem(key, value); } catch { /* private mode */ } },
 };
 
+// --- progress on this device ----------------------------------------------
+//
+// The same answers the resume link carries, kept on the device so a reload does
+// not cost somebody an afternoon. Without this, progress lives only in memory:
+// iOS discards backgrounded pages under memory pressure, and three hours of
+// walking with the camera open is exactly that pressure. A player who tapped a
+// map link and came back would find themselves at stop 1 with no way back.
+//
+// This exposes nothing new. It is the answers the player has already earned,
+// on their own device, and it never leaves it.
+//
+// Deliberately NOT keyed by language: the answers are carved into walls, so
+// they are the same in every language, and switching language mid-tour must not
+// throw progress away.
+
+export function saveProgress(city, answers, scores) {
+  if (!answers?.length) return;
+  storage.set(PROGRESS_KEY, JSON.stringify({
+    v: TOKEN_VERSION, city, a: answers, p: scores ?? {},
+  }));
+}
+
+export function readProgress(city) {
+  try {
+    const raw = storage.get(PROGRESS_KEY);
+    if (!raw) return null;
+    const saved = JSON.parse(raw);
+    if (saved?.v !== TOKEN_VERSION) return null;      // old version, start clean
+    if (!Array.isArray(saved.a) || !saved.a.length) return null;
+    if (city && saved.city !== city) return null;     // a different city's tour
+    return { answers: saved.a, scores: saved.p ?? {} };
+  } catch {
+    return null;
+  }
+}
+
+export function clearProgress() {
+  try {
+    globalThis.localStorage?.removeItem(PROGRESS_KEY);
+  } catch { /* private mode */ }
+}
+
 // --- loading --------------------------------------------------------------
 
 export async function loadManifest(base = "/tours") {
@@ -146,10 +189,19 @@ export async function loadTour({ base = "/tours", city, lang, manifest } = {}) {
 
 // --- the tour -------------------------------------------------------------
 
+const DEFAULT_SCORING = { perStop: 5, floor: 1, hintCost: 1, multiplier: {} };
+
 export class Tour {
   #answers = [];
   #panel;
   #unlocked = null;
+
+  // Scoring state. Wrong answers and *chosen* hints are counted per stop while
+  // the player is on it; when they get it, that becomes a fixed score for the
+  // stop and the counters reset.
+  #wrong = 0;
+  #hintsTaken = 0;
+  #scores = new Map();
 
   constructor(bundle, { available = [] } = {}) {
     this.bundle = bundle;
@@ -169,6 +221,46 @@ export class Tour {
     if (!this.registers.includes(register)) return;
     this.register = register;
     storage.set(REGISTER_KEY, register);
+  }
+
+  // --- score --------------------------------------------------------------
+
+  get #rules() { return { ...DEFAULT_SCORING, ...(this.bundle.scoring ?? {}) }; }
+
+  // Called by the UI only when the player chose to open a hint. Hints the
+  // ladder opens by itself after three wrong answers must not come through
+  // here — see the note in city.json.
+  takeHint() { this.#hintsTaken++; }
+
+  #scoreThisStop() {
+    const { perStop, floor, hintCost } = this.#rules;
+    const earned = perStop - this.#wrong - (this.#hintsTaken * hintCost);
+    return Math.max(floor, earned);
+  }
+
+  // Points so far, what was possible, and the same normalised to 100 — which is
+  // what the finish screen shows and what a share card can carry.
+  get score() {
+    const { perStop, multiplier } = this.#rules;
+    const factor = multiplier?.[this.register] ?? 1;
+    const raw = [...this.#scores.values()].reduce((a, b) => a + b, 0);
+    const best = this.total * perStop;
+    return {
+      points: Math.round(raw * factor),
+      best: Math.round(best * factor),
+      outOf100: best ? Math.round((raw / best) * 100) : 0,
+      perStop: Object.fromEntries(this.#scores),
+      stopsScored: this.#scores.size,
+      multiplier: factor,
+    };
+  }
+
+  // Reinstate a saved score. Replaying answers cannot rediscover how many tries
+  // each stop took, so the numbers have to be carried, not recomputed.
+  setScores(perStop) {
+    this.#scores = new Map(
+      Object.entries(perStop ?? {}).map(([n, p]) => [Number(n), Number(p)])
+    );
   }
 
   get answers() { return [...this.#answers]; }
@@ -217,31 +309,56 @@ export class Tour {
       const payload = await unsealJSON(input, blob);
       if (!payload) continue;
 
+      const earned = this.#scoreThisStop();
+      this.#scores.set(this.#panel.n, earned);
+      this.#wrong = 0;
+      this.#hintsTaken = 0;
+
       this.#answers.push(normalize(input));
       this.#unlocked = payload;
       this.#panel = payload.next;
+      // Written the instant it is earned, not on unload: a page that is
+      // discarded by the OS never gets an unload event.
+      saveProgress(this.bundle.city, this.#answers, Object.fromEntries(this.#scores));
       return {
         ok: true,
         unlocked: payload,
+        earned,
         finished: payload.final === true,
         truncated: payload.truncated === true,
       };
     }
+    this.#wrong++;
     return { ok: false, reason: "wrong" };
   }
 
-  // Replay a resume token. Each answer is checked by actually decrypting with
-  // it, so a forged or stale token gets no further than the stop it lies about.
+  // Replay a resume token or saved progress. Each answer is checked by actually
+  // decrypting with it, so a forged or stale set gets no further than the first
+  // one that lies — and the player is left standing at the last stop that did
+  // work, rather than being thrown back to the beginning.
+  //
+  // That tolerance matters when the content changes under a saved game: if a
+  // stop's answer is rewritten, replay stops there and keeps everything before
+  // it, instead of discarding the whole afternoon.
   async restore(answers) {
     this.#answers = [];
     this.#panel = this.bundle.stop1;
     this.#unlocked = null;
 
+    let replayed = 0;
     for (const answer of answers) {
       const result = await this.submit(answer);
-      if (!result.ok) return { ok: false, reachedStop: this.stopNumber };
+      if (!result.ok) {
+        return { ok: false, replayed, reachedStop: this.stopNumber };
+      }
+      replayed++;
+      if (this.isFinished || this.isTruncated) break;
     }
-    return { ok: true, reachedStop: this.stopNumber ?? this.#unlocked?.n ?? this.total };
+    return {
+      ok: true,
+      replayed,
+      reachedStop: this.stopNumber ?? this.#unlocked?.n ?? this.total,
+    };
   }
 
   // Decrypt the plate for the stop just unlocked. Returns a data URL, or null

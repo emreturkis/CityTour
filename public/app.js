@@ -6,7 +6,9 @@
 //
 // This file only decides what is on screen and when.
 
-import { loadTour, readResumeFromUrl, decodeResume } from "./js/app/content.js";
+import {
+  loadTour, readResumeFromUrl, decodeResume, readProgress, clearProgress,
+} from "./js/app/content.js";
 
 const app = document.getElementById("app");
 const rail = document.getElementById("rail");
@@ -34,6 +36,23 @@ const show = (...nodes) => {
 };
 
 const text = (s) => document.createTextNode(s);
+
+// A map value is either a link the author pasted in, used exactly as given, or
+// a plain place name we turn into a Maps search. Anything that is not http(s)
+// is dropped rather than rendered — an href is not somewhere to be relaxed.
+function mapHref(value) {
+  const raw = String(value ?? "").trim();
+  if (!raw) return null;
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const url = new URL(raw);
+      return url.protocol === "http:" || url.protocol === "https:" ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(raw)}`;
+}
 
 // Fill the rail to how far through the tour they are, in the era's colour.
 function paintRail() {
@@ -63,6 +82,38 @@ function welcomeScreen(resumeToken) {
   for (const para of w.body ?? []) body.insertAdjacentHTML("beforeend", para);
   nodes.push(body);
 
+  // Where to physically be, before how the loop works.
+  //
+  // Someone can open this from a post in another country, and the first rule
+  // ("you get a short clue") silently assumes they are already standing in the
+  // Gothic Quarter. Going to the start is not part of the loop — it happens
+  // once, and the four rules repeat seventeen times — so it is stated here
+  // rather than bolted on as a fifth step that would break the cycle.
+  if (w.startingPoint?.place) {
+    const sp = w.startingPoint;
+    nodes.push(el("h3", null, sp.title ?? "Where it starts"));
+    const card = el("div", "card");
+    card.append(el("p", "start-place", sp.place));
+    if (sp.note) card.append(el("p", "start-note", sp.note));
+    // Directions rather than a pin: the player is asking "how do I get there
+    // from where I am", which is a route. A pasted link is used as given; a
+    // bare place or coordinate becomes a /maps/dir/ URL that opens navigation
+    // from wherever they happen to be standing.
+    const startHref = /^https?:\/\//i.test(String(sp.map ?? "").trim())
+      ? mapHref(sp.map)
+      : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(sp.map ?? "")}`;
+    if (sp.map && startHref) {
+      const link = el("a", "btn btn-quiet", sp.mapLabel ?? "Get directions");
+      link.href = startHref;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.append(link);
+    }
+    nodes.push(card);
+  }
+
+  // The loop. Four steps that describe all seventeen stops, which is why
+  // getting to the start is deliberately not one of them.
   if (w.rules?.length) {
     nodes.push(el("h3", null, w.rulesTitle ?? "How it works"));
     const card = el("div", "card");
@@ -109,21 +160,62 @@ function welcomeScreen(resumeToken) {
 
   const actions = el("div", "stack");
 
-  if (resumeToken) {
-    const resume = el("button", "btn", w.resume ?? "Pick up where I left off");
+  // A resume link in the URL is an explicit instruction and wins. Otherwise
+  // fall back to whatever this device has saved.
+  const saved = resumeToken ? null : readProgress(tour.bundle.city);
+  const canResume = Boolean(resumeToken || saved);
+
+  if (canResume) {
+    // We know how many stops were answered without replaying anything, so the
+    // button can say where they are — reassurance before a 250k-iteration
+    // key derivation per answer makes them wait.
+    const at = saved ? saved.answers.length + 1 : null;
+    const label = at && w.resumeAt
+      ? w.resumeAt.replace("{n}", at)
+      : (w.resume ?? "Pick up where I left off");
+
+    const resume = el("button", "btn", label);
     resume.type = "button";
-    resume.addEventListener("click", () => doResume(resumeToken, resume));
+    resume.addEventListener("click", () =>
+      resumeToken ? doResume(resumeToken, resume) : doResumeSaved(saved, resume));
     actions.append(resume);
   }
 
-  const start = el("button", resumeToken ? "btn btn-quiet" : "btn", w.start ?? "Start walking");
+  const start = el("button", canResume ? "btn btn-quiet" : "btn",
+    canResume ? (w.startOver ?? "Start again from the beginning") : (w.start ?? "Start walking"));
   start.type = "button";
-  start.addEventListener("click", () => clueScreen());
+  start.addEventListener("click", () => {
+    // Only discard saved progress when they deliberately choose to restart.
+    if (canResume) clearProgress();
+    clueScreen();
+  });
   actions.append(start);
 
   nodes.push(actions);
   show(...nodes);
   paintRail();
+}
+
+// Saved progress is replayed tolerantly: if the content changed under it, land
+// the player at the furthest stop that still works rather than losing the lot.
+async function doResumeSaved(saved, button) {
+  button.disabled = true;
+  button.textContent = tour.ui.answer?.checking ?? "…";
+
+  const result = await tour.restore(saved.answers);
+  // Replaying answers cannot rediscover how many tries each stop took, so the
+  // score has to be carried across rather than recomputed.
+  tour.setScores(saved.scores);
+  if (!result.replayed) { clearProgress(); return welcomeScreen(null); }
+
+  if (tour.isFinished || tour.isTruncated) {
+    return unlockScreen({
+      unlocked: tour.unlocked,
+      finished: tour.isFinished,
+      truncated: tour.isTruncated,
+    });
+  }
+  clueScreen();
 }
 
 async function doResume(token, button) {
@@ -199,7 +291,7 @@ function clueScreen() {
   const hintBox = el("div", "hints");
   const hintBtn = el("button", "btn-link", ui.hints?.open ?? "I need a hint");
   hintBtn.type = "button";
-  hintBtn.addEventListener("click", () => revealHint(clue, hintBox, hintBtn));
+  hintBtn.addEventListener("click", () => { tour.takeHint(); revealHint(clue, hintBox, hintBtn); });
   if (clue.hints?.length) hintBox.append(hintBtn);
 
   form.addEventListener("submit", async (event) => {
@@ -254,9 +346,10 @@ function revealHint(clue, box, button) {
   const node = el("div", `ladder${isLast && hints.length > 1 ? " is-spoiler" : ""}`);
   node.append(el("span", "label", hint.l), el("div", "text", hint.t));
 
-  if (hint.map) {
+  const hintHref = mapHref(hint.map);
+  if (hintHref) {
     const link = el("a", "map-link", ui.hints?.map ?? "Show me on a map");
-    link.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(hint.map)}`;
+    link.href = hintHref;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     node.append(link);
@@ -281,7 +374,11 @@ async function unlockScreen(result) {
   const payload = result.unlocked;
   const nodes = [];
 
-  nodes.push(el("p", "correct", ui.payoff?.correct ?? "Correct."));
+  const head = el("p", "correct", ui.payoff?.correct ?? "Correct.");
+  if (result.earned != null && ui.score?.earned) {
+    head.append(el("span", "earned", ui.score.earned.replace("{n}", result.earned)));
+  }
+  nodes.push(head);
   if (payload.payoff) nodes.push(el("div", "prose", payload.payoff));
 
   // The caption belongs to the plate. Until the artwork exists there is nothing
@@ -295,6 +392,31 @@ async function unlockScreen(result) {
     figure.append(img);
     nodes.push(figure);
     if (payload.caption) nodes.push(el("p", "caption", payload.caption));
+  }
+
+  // Recommendations sit between the history and the next clue: read while
+  // standing still, and still above the button that sends them walking.
+  if (payload.nearby?.length) {
+    const nb = ui.nearby ?? {};
+    nodes.push(el("h3", null, nb.title ?? "While you're here"));
+    const card = el("div", "card");
+    for (const place of payload.nearby) {
+      const item = el("div", "place");
+      item.append(el("p", "place-name", place.name));
+      if (place.kind) item.append(el("span", "place-kind", place.kind));
+      if (place.note) item.append(el("p", "place-note", place.note));
+      const href = mapHref(place.map);
+      if (href) {
+        const link = el("a", "map-link", nb.map ?? "Show me");
+        link.href = href;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        item.append(link);
+      }
+      card.append(item);
+    }
+    if (nb.note) card.append(el("p", "place-disclaimer", nb.note));
+    nodes.push(card);
   }
 
   if (result.finished) {
@@ -328,8 +450,26 @@ async function unlockScreen(result) {
 
 function endNodes() {
   const end = tour.ui.end ?? {};
+  const s = tour.ui.score ?? {};
   const nodes = [el("h2", null, end.title ?? "You're standing on the guns.")];
   if (end.body) nodes.push(el("p", "subtitle", end.body));
+
+  // The score, and enough detail that it means something: a bare number tells
+  // you nothing about whether you did well.
+  const score = tour.score;
+  const card = el("div", "card scorecard");
+  card.append(el("p", "score-total", `${score.outOf100}`));
+  card.append(el("p", "score-outof", s.outOf ?? "out of 100"));
+  const perfect = Object.values(score.perStop).filter((p) => p === 5).length;
+  if (s.detail) {
+    card.append(el("p", "score-detail",
+      s.detail.replace("{first}", perfect).replace("{total}", tour.total)));
+  }
+  if (score.multiplier !== 1 && s.multiplier) {
+    card.append(el("p", "score-detail",
+      s.multiplier.replace("{x}", score.multiplier)));
+  }
+  nodes.push(card);
 
   // Share, feedback and contact are Phase 5 — the copy is here so the screen
   // is complete, but nothing is wired to a destination yet.
