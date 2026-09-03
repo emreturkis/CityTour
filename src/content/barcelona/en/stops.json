@@ -60,7 +60,7 @@
     "roman": {
       "act": "Act I",
       "title": "What's left of the Romans",
-      "dates": "c. 10 BC — 4th c. AD"
+      "dates": "c. 15 BC — 4th c. AD"
     },
     "medieval": {
       "act": "Act II",
@@ -113,7 +113,7 @@
           "t": "Barcino."
         }
       ],
-      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 10 BC, under the emperor Augustus, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire got nervous and Barcino thickened its walls to eight metres in places. That paranoia is why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
+      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 15 BC, under the emperor Augustus, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire was fortifying its cities and Barcino thickened its walls to eight metres in places. Those walls are why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
       "nearby": [
         {
           "name": "L'Àtic",
@@ -136,10 +136,10 @@
       "title": "The top of the hill",
       "where": "3 min · outdoors · free",
       "visitor": {
-        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Go down Carrer del Bisbe, through the square where the two government palaces stand facing each other, and then look for a very short lane off to your left. It is easy to miss and easy to walk past twice.</p><p><strong>The lane is named for where you go if you die as a good person. Find it, and type the name.</strong></p>"
+        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Go down Carrer del Bisbe until it opens into the square where the two government palaces stand facing each other. Do not cross it. Turn left the moment you arrive, and look for a very short lane. It is easy to miss and easy to walk past twice.</p><p><strong>The lane is named for where you go if you die as a good person. Find it, and type the name.</strong></p>"
       },
       "local": {
-        "clue": "<p>Down Bisbe, through Sant Jaume, then the little lane you have walked past a hundred times.</p><p><strong>Named for where the good ones end up. Type it.</strong></p>"
+        "clue": "<p>Down Bisbe to Sant Jaume, left as you arrive, then the little lane you have walked past a hundred times.</p><p><strong>Named for where the good ones end up. Type it.</strong></p>"
       },
       "hints": [
         {

@@ -1,0 +1,29 @@
+# Link rot alarm.
+#
+# Runs the outbound-link check on a schedule and on every push to main. When a
+# link in the tour stops answering, this job fails, and GitHub emails the repo
+# owner about the failed run — that email is the alert. Nothing else needs to
+# exist for it to work: no server, no monitoring service, no cost.
+#
+# It is separate from the Cloudflare deploy on purpose. A restaurant's website
+# being down for an afternoon should never stop the tour from shipping.
+
+name: Check links
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"      # every Monday, 07:00 UTC
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm run check-links
