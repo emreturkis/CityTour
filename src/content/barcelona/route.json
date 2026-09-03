@@ -101,19 +101,31 @@
       "id": "passeig-del-born",
       "era": "medieval",
       "name": "Passeig del Born",
-      "answer": "12",
+      "answer": "jousting",
       "accept": {
-        "_note": "Twelve lamps along the Passeig: two old ones and ten newer. The clue names the church-to-market stretch so the boundary is not a guess. A count of physical objects is the most fragile answer in the tour — if lamps are added, removed or the stretch is redefined, this breaks silently and the fallback in docs/clues.md (the year cast into the old market's ironwork) is the durable replacement.",
+        "_note": "Replaces the lamp count (a fragile number with nothing of the city in it). The player is told this is El Born and that the street is the wrong shape for a street; the puzzle is working out what it was built for. Deliberately hard. Changed 2026-09-04.",
         "any": [
-          "dotze",
-          "doce"
+          "joust",
+          "jousts",
+          "tournament",
+          "tournaments",
+          "tourney",
+          "justes",
+          "torneig",
+          "tornejos",
+          "justas",
+          "torneos",
+          "justa",
+          "torneo"
         ],
         "en": [
-          "twelve"
+          "jousting tournaments",
+          "jousting tournament",
+          "a joust",
+          "tilting",
+          "knights jousting"
         ]
-      },
-      "verifyOnSite": true,
-      "note": "Count supplied 2026-09-01: 2 old + 10 new = 12. Recheck on foot before the tour is shared widely."
+      }
     },
     {
       "n": 7,

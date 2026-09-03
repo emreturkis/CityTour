@@ -293,27 +293,43 @@
       "title": "Passeig del Born",
       "where": "2 min · outdoors",
       "visitor": {
-        "clue": "<p>Step into the wide street just east of the big church. This is El Born, one of the busiest few hundred metres in Barcelona.</p><p><strong>Lamps line the whole stretch, from the church end down to the old market hall. Count every one of them — the old and the new alike.</strong></p>"
+        "clue": "<p>Step into the wide street just east of the big church. This is El Born, one of the busiest few hundred metres in Barcelona.</p><p>Look at the shape of it. It is not a regular street: long, dead straight, and far wider than a street needs to be, with room for a crowd down both sides where the terraces are now. Nobody lays out a street like this for walking. It was built for something else.</p><p><strong>For which <span class=\"key\">sport</span> was this place built? Type it.</strong></p>"
       },
       "local": {
-        "clue": "<p>East of the church, into the tournament ground. Same crowd on both sides, different sport.</p><p><strong>Church end to the market hall. Count the lamps — all of them.</strong></p>"
+        "clue": "<p>East of the church, into El Born. Same crowd on both sides, different sport.</p><p><strong>Which sport was it built for? Type it.</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "The wide pedestrian street running east from behind the big church to the old iron market hall. One minute."
+          "t": "The wide pedestrian street running east from behind Santa Maria del Mar to the old iron market hall. Stand in the middle of it and look down its length."
         },
         {
           "l": "What to look at",
-          "t": "Count the lamp posts along the whole stretch, both sides, church end to market hall. Two of them are much older and more ornate than the rest — they count too.",
+          "t": "The shape is the clue: a long straight run with space for spectators on both sides. Think of the medieval sport that needs exactly that — two riders, a straight line, and a crowd.",
           "map": "Passeig del Born, Barcelona"
         },
         {
           "l": "The answer",
-          "t": "Twelve."
+          "t": "Jousting. This was the tournament ground."
         }
       ],
-      "payoff": "<p>Twelve — and two of them are a great deal older than the other ten.</p><p>The street is shaped the way it is for a reason: it was a jousting ground. Look past the cocktail bars and the queues and put knights in it, at full gallop, with a crowd on both sides where the terraces are now.</p><p>In medieval Catalan a <em>born</em> was exactly that — a tournament ground, a jousting arena. The whole neighbourhood is named after the sport that was held here.</p>"
+      "payoff": "<p><strong>Jousting.</strong> The street is shaped the way it is for a reason: it was a tournament ground. Look past the cocktail bars and the queues and put knights in it, at full gallop, with a crowd on both sides where the terraces are now.</p><p>In medieval Catalan a <em>born</em> was exactly that — a tournament ground, a jousting arena. The whole neighbourhood is named after the sport that was held here.</p><p class=\"more\">For more on the street and what it was for: <a href=\"https://thisisbarcelona.com/architecture/urban-spaces-and-elements/passeig-del-born\">Passeig del Born, at This is Barcelona</a>.</p>",
+      "images": [
+        {
+          "file": "06-jousting.webp",
+          "after": 1,
+          "label": "The tournament ground",
+          "caption": "The Passeig as it was built to be used: a straight run, two riders, and the crowd where the café terraces are now."
+        }
+      ],
+      "nearby": [
+        {
+          "name": "Aldea Cocktail Bar",
+          "kind": "Cocktail bar",
+          "note": "A great place run by people who love what they do, with warm hospitality and cocktails you will not find anywhere else.",
+          "map": "https://maps.app.goo.gl/TDi6rHDr3j9XcANr7"
+        }
+      ]
     },
     "santa-maria-del-mar": {
       "title": "Santa Maria del Mar",
@@ -357,7 +373,7 @@
         },
         {
           "l": "What to look at",
-          "t": "The open brick-red square with the steel arch and the flame burning at the top of it. The inscription is set into the ground. Read it to the end — you want the very last word.",
+          "t": "The open brick-red square, and the red steel sculpture with the flame burning at the top of it. The inscription is on the sculpture itself. Read it to the end — you want the very last word.",
           "map": "Fossar de les Moreres, Barcelona"
         },
         {
@@ -365,7 +381,7 @@
           "t": "Honor."
         }
       ],
-      "payoff": "<p><strong>Honor.</strong> The words are Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even losing our flags, it will be the urn of honour.</p><p>In September 1714, after thirteen months of siege, Barcelona fell to the Bourbon army. The city had been told for a year that it could not win, and went on anyway. When the walls came down the defenders were buried here, under the mulberry trees, in a mass grave. The date was the eleventh.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered and the laws, the institutions and the language began to be dismantled. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p><p>The people under that paving lived two hundred metres from where you are standing, in a neighbourhood that is not there any more.</p>"
+      "payoff": "<p><strong>Honor.</strong> The words are Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even losing our flags, it will be the urn of honour.</p><p>In September 1714, after thirteen months of siege, Barcelona fell to the Bourbon army. The city had been told for a year that it could not win, and went on anyway. When the walls came down the defenders were buried here, under the mulberry trees, in a mass grave. The date was the eleventh.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered and the laws, the institutions and the language began to be dismantled. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p>"
     },
     "el-born-ccm": {
       "title": "El Born CCM",
