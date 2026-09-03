@@ -251,7 +251,7 @@
       "title": "Carrer de Montcada",
       "where": "7 min · a street to walk down rather than stand in",
       "visitor": {
-        "clue": "<p>Cross the avenue. On the far side the streets stop being Roman and start being medieval, which means they are named after whatever was made in them: silversmiths, blanket-makers, hatters.</p><p>Walk down Carrer de Montcada — the palaces on both sides belonged to the merchants who got rich on the sea — and come out at the bottom.</p><p><strong>Down there, find the street named for the men who made hats. Type its name.</strong></p>"
+        "clue": "<p>Cross the avenue. On the far side the streets stop being Roman and start being medieval, which means they are named after whatever was made in them: silversmiths, blanket-makers, hatters.</p><p>Walk down Carrer de Montcada. The palaces on both sides belonged to merchants who made their fortunes at sea. Keep going until the street ends.</p><p><strong>Down there, find the street named for the men who made hats. Type its name.</strong></p>"
       },
       "local": {
         "clue": "<p>Cross Laietana — the 1908 scar. Remember it, it comes back.</p><p>Down Montcada, past the palaces, out at the bottom.</p><p><strong>The street named for the hatters. Type it.</strong></p>"
@@ -271,13 +271,21 @@
           "t": "Carrer dels Sombrerers — the hatters."
         }
       ],
-      "payoff": "<p>Hatters, silversmiths, blanket-makers. You have walked out of the Roman city and into the one that paid for itself — a quarter where a street is named for whatever was made along it, and where the palaces on Montcada belonged to the families who took the profit off the sea.</p><p>You walked past the Picasso Museum on the way down, though it does not look like one. It is five of those merchant palaces knocked into a single building. He was not from here — born in Málaga, arrived at thirteen — but Barcelona is the city he trained in, and what hangs there is mostly the early work, which is the part nobody pictures when they hear the name.</p><p>Fourteenth-century houses built on trade, holding a twentieth-century painter. The same trick as the chapel sitting on the Roman wall: nothing here was cleared away to make room. It was handed on.</p><p>Just east of the big church ahead of you is a wide street that is not shaped like the others. It was not built for walking down.</p>",
+      "payoff": "<p>Hatters, silversmiths, blanket-makers. You have walked out of the Roman city and into the one that paid for itself.</p><p>Medieval Barcelona made its money at sea. Ships went out of the port here to trade across the Mediterranean, and the families who owned the ships and the cargoes became very rich. Those are the families whose palaces line Carrer de Montcada. The people who made things for them — the hats, the silver, the blankets — gave the streets around it their names.</p><p>You walked past the Picasso Museum on the way down, though it does not look like one. It is five of those merchant palaces knocked into a single building. He was not from here — born in Málaga, arrived at thirteen — but Barcelona is the city he trained in. On the first Sunday of every month most of the museums in Barcelona are free, the Picasso Museum included — but you have to reserve a €0 ticket on its website first.</p><p>Fourteenth-century houses built on trade, holding a twentieth-century painter. The same trick as the chapel sitting on the Roman wall: nothing here was cleared away to make room. It was handed on.</p><p>Just east of the big church ahead of you is a wide street that is not shaped like the others. It was not built for walking down.</p>",
       "nearby": [
         {
           "name": "El Chigre 1769",
           "kind": "Tapas restaurant",
           "note": "One of the best restaurants in Barcelona, in my opinion, and the first place I became a regular when I lived in El Born.",
           "map": "https://maps.app.goo.gl/hgtCYWburmHaQGc2A"
+        }
+      ],
+      "images": [
+        {
+          "file": "05-picasso-museum.webp",
+          "after": 3,
+          "label": "Museu Picasso",
+          "caption": "The courtyard of one of the five palaces — a merchant's house from the fourteenth century, now the exit of the museum."
         }
       ]
     },
