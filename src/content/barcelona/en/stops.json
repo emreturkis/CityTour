@@ -35,6 +35,22 @@
     "stop's answer: the unlock screen shows the recommendations and the next clue",
     "together, so a place name can spoil the stop after it.",
     "",
+    "IMAGES. Any stop may carry an \"images\" array, shown on the unlock screen",
+    "after the history. Files live in ../plates/ and are shared by every",
+    "language; labels and captions are prose. Shape:",
+    "",
+    "  \"images\": [",
+    "    { \"file\": \"01-gate-1900.webp\", \"label\": \"Then\", \"caption\": \"...\" },",
+    "    { \"file\": \"01-gate-now.webp\",  \"label\": \"Now\",  \"caption\": \"...\" },",
+    "    { \"file\": \"01-barcino-plan.svg\", \"label\": \"Where it sits\", \"caption\": \"...\" }",
+    "  ]",
+    "",
+    "Optional \"after\": N puts the image after paragraph N of the history, so it",
+    "sits beside the sentence it illustrates. Omit it to show it after the text.",
+    "",
+    "Sealed with the stop, once per file. Keep each under ~150 KB (phone width,",
+    "WebP q75) — everything downloads on first load. SVG is welcome for maps.",
+    "",
     "HINTS FOR STOPS 04-17 ARE DRAFTS. They were written from docs/route.md",
     "walking directions, not from standing in the places. Directions, timings",
     "and above all the \"what to look at\" rung need checking on foot — that rung",
@@ -77,10 +93,10 @@
       "title": "Plaça Nova",
       "where": "The starting point",
       "visitor": {
-        "clue": "<p>Somewhere under this city there is a hill so low that nobody notices climbing it. Two thousand years ago a few hundred Roman veterans stood on it, looked at the sea, and decided this would do.</p><p>Go to the square in front of the cathedral. Put the cathedral at your back and find two round towers standing either side of a gap. That gap is the front door of a city that no longer exists.</p><p><strong>A poet left that city's name lying around the square, in letters taller than you are. Type it.</strong></p>"
+        "clue": "<p>Go to the square in front of the cathedral, and turn your back on it.</p><p>Over on your left, lying about on the ground, are seven big letters, about waist height. A poet put them there. They spell the name of a city that is not here any more.</p><p><strong>Read them, and type the name.</strong></p>"
       },
       "local": {
-        "clue": "<p>We start at the front door. Not the cathedral — the thing the cathedral was parked next to.</p><p>Two towers, an aqueduct, and Brossa's letters lying about the square where everyone photographs them without reading them.</p><p><strong>Read them. Type the name.</strong></p>"
+        "clue": "<p>We start at the front door. Not the cathedral — the thing the cathedral was parked next to.</p><p>Back to the cathedral, look left: Brossa's letters, lying about the square where everyone photographs them without reading them.</p><p><strong>Read them. Type the name.</strong></p>"
       },
       "hints": [
         {
@@ -97,14 +113,22 @@
           "t": "Barcino."
         }
       ],
-      "payoff": "<p><strong>Barcino.</strong> Probably not a Latin word at all — the Romans most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town of a few thousand.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>The towers aren't the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire got nervous and Barcino thickened its walls to eight metres in places. That paranoia is why anything survived.</p>",
-      "caption": "Plate I · The Porta Praetoria, c. 100 AD",
+      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 10 BC, under the emperor Augustus, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire got nervous and Barcino thickened its walls to eight metres in places. That paranoia is why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
       "nearby": [
         {
           "name": "L'Àtic",
           "kind": "Terrace bar",
           "note": "A great terrace bar looking out over the cathedral. It was the terrace of the Hotel Colón until recently — both the hotel and the bar have changed names since.",
           "map": "https://maps.app.goo.gl/B3bp874qB2iW6KAS7"
+        }
+      ],
+      "images": [
+        {
+          "file": "01-barcino-on-the-plan.webp",
+          "after": 2,
+          "label": "Where it sits",
+          "caption": "The old city's borders are drawn in yellow.",
+          "link": "http://cartaarqueologica.bcn.cat/736"
         }
       ]
     },
@@ -133,7 +157,6 @@
         }
       ],
       "payoff": "<p><strong>Carrer del Paradís.</strong> At number 10, behind a door that looks like a bike shed, four columns of the temple of Augustus are standing exactly where they were set down two thousand years ago. Three of them have never moved. It is free, and if the door is open you should go in — but the tour does not need you to, so if it is shut you have lost nothing but a detour.</p><p>Look down at the doorstep either way. The millstone set into the threshold marks the summit of Mont Tàber: sixteen point nine metres. That is the entire reason this city is where it is — not a mountain, not a harbour, just a bump in the coastal plain big enough to see from and dry enough to build on.</p><p>From here, everything is downhill. That is how you will know you were on the hill.</p>",
-      "caption": "Plate II · The temple of Augustus on Mont Tàber",
       "nearby": [
         {
           "name": "Craft Barcelona",
@@ -167,8 +190,7 @@
           "t": "Plaça del Rei."
         }
       ],
-      "payoff": "<p><strong>Plaça del Rei.</strong> The king's square — though the men who used it were counts of Barcelona first and kings of Aragon later, and everything you are looking at is fourteenth-century.</p><p>The hall behind those six arches is the Saló del Tinell, built between 1359 and 1370 as the great hall of the crown of Aragon. In April 1493 Ferdinand and Isabella received Columbus somewhere in this complex, back from the first crossing, with gold, parrots and captive Taíno people paraded in front of the court. Tradition puts that scene in this room; historians are not convinced it was these particular stones. In the century after, the palace stopped being a royal residence at all and was carved up between the royal administration and the Tribunal of the Inquisition, which took a large part of it.</p><p>What is under your feet is a whole quarter of Barcino, preserved because the medieval city did not clear it away; it built on top and kept going. Roman shopfronts, a dyeing works, a laundry that used collected urine as bleach, and the vats for <em>garum</em>, the fermented fish sauce the Romans put on everything, which smelled exactly as bad as it sounds.</p><p>Nothing in this city replaced anything. It was all just stacked.</p><p>The tall narrow building on your left as you came in, with the single great window and the bell tower shaped like a spike, is the chapel of Santa Àgata. Keep hold of her — in a few minutes you will walk around this block and see the back of her from the other side.</p>",
-      "caption": "Plate III · The courtyard of the counts, before the excavation"
+      "payoff": "<p><strong>Plaça del Rei.</strong> The king's square — though the men who used it were counts of Barcelona first and kings of Aragon later, and everything you are looking at is fourteenth-century.</p><p>The hall behind those six arches is the Saló del Tinell, built between 1359 and 1370 as the great hall of the crown of Aragon. In April 1493 Ferdinand and Isabella received Columbus somewhere in this complex, back from the first crossing, with gold, parrots and captive Taíno people paraded in front of the court. Tradition puts that scene in this room; historians are not convinced it was these particular stones. In the century after, the palace stopped being a royal residence at all and was carved up between the royal administration and the Tribunal of the Inquisition, which took a large part of it.</p><p>What is under your feet is a whole quarter of Barcino, preserved because the medieval city did not clear it away; it built on top and kept going. Roman shopfronts, a dyeing works, a laundry that used collected urine as bleach, and the vats for <em>garum</em>, the fermented fish sauce the Romans put on everything, which smelled exactly as bad as it sounds.</p><p>Nothing in this city replaced anything. It was all just stacked.</p><p>The tall narrow building on your left as you came in, with the single great window and the bell tower shaped like a spike, is the chapel of Santa Àgata. Keep hold of her — in a few minutes you will walk around this block and see the back of her from the other side.</p>"
     },
     "ramon-berenguer": {
       "title": "The wall with the chapel on it",
@@ -194,8 +216,7 @@
           "t": "Ramon Berenguer III, count of Barcelona."
         }
       ],
-      "payoff": "<p><strong>Ramon Berenguer III</strong>, count of Barcelona — the square below the wall carries his name.</p><p>What he is sitting in front of is the Roman wall — not the modest one Augustus's veterans built, but the enormous one thrown up around the fourth century when the empire started getting nervous. Eight metres thick in places. When medieval Barcelona wanted a royal chapel it didn't clear the wall away. It built on its shoulders, which is the single most useful thing to understand about this city: nothing here replaced anything. It was all just stacked.</p><p>The avenue you are about to cross is younger than your great-grandmother. In 1908 the city drove Via Laietana straight through the medieval quarter to connect the new districts to the port, and several hundred buildings came down for it. Remember that you crossed it. It comes back at the end.</p>",
-      "caption": "Plate IV · The chapel on the wall"
+      "payoff": "<p><strong>Ramon Berenguer III</strong>, count of Barcelona — the square below the wall carries his name.</p><p>What he is sitting in front of is the Roman wall — not the modest one Augustus's veterans built, but the enormous one thrown up around the fourth century when the empire started getting nervous. Eight metres thick in places. When medieval Barcelona wanted a royal chapel it didn't clear the wall away. It built on its shoulders, which is the single most useful thing to understand about this city: nothing here replaced anything. It was all just stacked.</p><p>The avenue you are about to cross is younger than your great-grandmother. In 1908 the city drove Via Laietana straight through the medieval quarter to connect the new districts to the port, and several hundred buildings came down for it. Remember that you crossed it. It comes back at the end.</p>"
     },
     "carrer-montcada": {
       "title": "Carrer de Montcada",
@@ -222,7 +243,6 @@
         }
       ],
       "payoff": "<p>Hatters, silversmiths, blanket-makers. You have walked out of the Roman city and into the one that paid for itself — a quarter where a street is named for whatever was made along it, and where the palaces on Montcada belonged to the families who took the profit off the sea.</p><p>You walked past the Picasso Museum on the way down, though it does not look like one. It is five of those merchant palaces knocked into a single building. He was not from here — born in Málaga, arrived at thirteen — but Barcelona is the city he trained in, and what hangs there is mostly the early work, which is the part nobody pictures when they hear the name.</p><p>Fourteenth-century houses built on trade, holding a twentieth-century painter. The same trick as the chapel sitting on the Roman wall: nothing here was cleared away to make room. It was handed on.</p><p>Just east of the big church ahead of you is a wide street that is not shaped like the others. It was not built for walking down.</p>",
-      "caption": "Plate V · Carrer de Montcada, merchants' palaces",
       "nearby": [
         {
           "name": "El Chigre 1769",
@@ -256,8 +276,7 @@
           "t": "Twelve."
         }
       ],
-      "payoff": "<p>Twelve — and two of them are a great deal older than the other ten.</p><p>The street is shaped the way it is for a reason: it was a jousting ground. Look past the cocktail bars and the queues and put knights in it, at full gallop, with a crowd on both sides where the terraces are now.</p><p>In medieval Catalan a <em>born</em> was exactly that — a tournament ground, a jousting arena. The whole neighbourhood is named after the sport that was held here.</p>",
-      "caption": "Plate VI · A tournament on the Born"
+      "payoff": "<p>Twelve — and two of them are a great deal older than the other ten.</p><p>The street is shaped the way it is for a reason: it was a jousting ground. Look past the cocktail bars and the queues and put knights in it, at full gallop, with a crowd on both sides where the terraces are now.</p><p>In medieval Catalan a <em>born</em> was exactly that — a tournament ground, a jousting arena. The whole neighbourhood is named after the sport that was held here.</p>"
     },
     "santa-maria-del-mar": {
       "title": "Santa Maria del Mar",
@@ -283,8 +302,7 @@
           "t": "Els bastaixos."
         }
       ],
-      "payoff": "<p><strong>Els bastaixos.</strong> The porters of the port — men whose living was carrying other people's cargo on their backs, and who then carried this.</p><p>The church went up in fifty-five years in the fourteenth century, which for a Gothic building is indecently fast, and it was not built by a king or a bishop with a treasury. The parish built it. Fishermen, sailors and the bastaixos paid for it and hauled it, and every block of stone came from the quarry on Montjuïc, across the whole city and in through these streets, on human backs.</p><p>That is why they are on the doors. Not a donor's coat of arms, not a bishop, not the king — the men who carried the stone, cast in bronze at the entrance of the building they made. They put themselves at the front door and nobody has moved them since.</p><p>Their name is still on a bar around the corner from the church.</p>",
-      "caption": "Plate VII · The bastaixos carrying stone from Montjuïc"
+      "payoff": "<p><strong>Els bastaixos.</strong> The porters of the port — men whose living was carrying other people's cargo on their backs, and who then carried this.</p><p>The church went up in fifty-five years in the fourteenth century, which for a Gothic building is indecently fast, and it was not built by a king or a bishop with a treasury. The parish built it. Fishermen, sailors and the bastaixos paid for it and hauled it, and every block of stone came from the quarry on Montjuïc, across the whole city and in through these streets, on human backs.</p><p>That is why they are on the doors. Not a donor's coat of arms, not a bishop, not the king — the men who carried the stone, cast in bronze at the entrance of the building they made. They put themselves at the front door and nobody has moved them since.</p><p>Their name is still on a bar around the corner from the church.</p>"
     },
     "fossar-de-les-moreres": {
       "title": "Fossar de les Moreres",
@@ -310,8 +328,7 @@
           "t": "Honor."
         }
       ],
-      "payoff": "<p><strong>Honor.</strong> The words are Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even losing our flags, it will be the urn of honour.</p><p>In September 1714, after thirteen months of siege, Barcelona fell to the Bourbon army. The city had been told for a year that it could not win, and went on anyway. When the walls came down the defenders were buried here, under the mulberry trees, in a mass grave. The date was the eleventh.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered and the laws, the institutions and the language began to be dismantled. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p><p>The people under that paving lived two hundred metres from where you are standing, in a neighbourhood that is not there any more.</p>",
-      "caption": "Plate VIII · The mulberry trees, before the square"
+      "payoff": "<p><strong>Honor.</strong> The words are Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even losing our flags, it will be the urn of honour.</p><p>In September 1714, after thirteen months of siege, Barcelona fell to the Bourbon army. The city had been told for a year that it could not win, and went on anyway. When the walls came down the defenders were buried here, under the mulberry trees, in a mass grave. The date was the eleventh.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered and the laws, the institutions and the language began to be dismantled. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p><p>The people under that paving lived two hundred metres from where you are standing, in a neighbourhood that is not there any more.</p>"
     },
     "el-born-ccm": {
       "title": "El Born CCM",
@@ -338,7 +355,6 @@
         }
       ],
       "payoff": "<p>It was built as a market in the 1870s, and when they dug it out to make a library they found the neighbourhood underneath — the streets, the doorsteps, the drains, the houses, all of it preserved because it was buried rather than rebuilt.</p><p>It was buried because the winners flattened it. A thousand houses came down so the new fortress would have a clear field of fire, and the people who lived in them were given nothing. The siege ended in 1714; the demolitions ran from 1716.</p>",
-      "caption": "Plate IX · La Ribera before the demolitions",
       "nearby": [
         {
           "name": "Puertecillo Born",
@@ -372,8 +388,7 @@
           "t": "The Arsenal."
         }
       ],
-      "payoff": "<p>The important thing about it is not that it was a fortress. It is that it was a fortress <em>facing the wrong way</em>.</p><p>Philip V handed the job to a military engineer called Verboom, and what went up between 1714 and the 1720s was, at the time, the largest fortress in Europe: a five-pointed star with barracks for eight thousand soldiers. Eight thousand. Barcelona had about thirty-five thousand people. One armed man for every four civilians, quartered permanently inside the city, in a building designed so that its guns covered the streets rather than the sea.</p><p>And they cleared the ground in front of it — the <em>glacis</em>, a bare killing field where nothing was allowed to be built — so that the fort would be visible from everywhere in the neighbourhood and there would be no approach to it under cover. That was the point. It was not there to repel an invasion. It was there to be looked at every single day by people who had just lost a war, from houses that had been taken from them, so that they would understand precisely what their situation was. It was architecture as a boot on a neck, and it worked for a hundred and fifty years.</p><p>The city was not allowed to touch it until 1869. It demolished it with enthusiasm, made the ground a park, and in 1888 threw a World's Fair on top of it.</p>",
-      "caption": "Plate X · The citadel, before demolition"
+      "payoff": "<p>The important thing about it is not that it was a fortress. It is that it was a fortress <em>facing the wrong way</em>.</p><p>Philip V handed the job to a military engineer called Verboom, and what went up between 1714 and the 1720s was, at the time, the largest fortress in Europe: a five-pointed star with barracks for eight thousand soldiers. Eight thousand. Barcelona had about thirty-five thousand people. One armed man for every four civilians, quartered permanently inside the city, in a building designed so that its guns covered the streets rather than the sea.</p><p>And they cleared the ground in front of it — the <em>glacis</em>, a bare killing field where nothing was allowed to be built — so that the fort would be visible from everywhere in the neighbourhood and there would be no approach to it under cover. That was the point. It was not there to repel an invasion. It was there to be looked at every single day by people who had just lost a war, from houses that had been taken from them, so that they would understand precisely what their situation was. It was architecture as a boot on a neck, and it worked for a hundred and fifty years.</p><p>The city was not allowed to touch it until 1869. It demolished it with enthusiasm, made the ground a park, and in 1888 threw a World's Fair on top of it.</p>"
     },
     "arc-de-triomf": {
       "title": "Arc de Triomf",
@@ -399,8 +414,7 @@
           "t": "1888."
         }
       ],
-      "payoff": "<p>Lluís Companys, whose name you just walked the length of, was the president of Catalonia. He was arrested in France, handed to Franco, and shot at Montjuïc castle in 1940.</p><p>The arch was the front door of the World's Fair: the moment this city stopped being a garrison town and started selling itself. The frieze shows Barcelona receiving the nations.</p><p>Everything the fair promised got built in the forty years after it, in the grid north of the old city — straight streets with their corners cut off at forty-five degrees, drawn by Cerdà in 1859 for a traffic that had not been invented yet. New money, new district, new architecture, and a bourgeoisie competing facade by facade.</p><p>Walk down Passeig de Gràcia and look right at number 43 as you pass. A house with almost no straight lines in it: the roof is the scaled back of a dragon and the turret is the lance driven into it, the balconies are masks or skulls depending who you ask, and everyone calls it the house of bones. Its neighbours hired rival architects to out-do it, which is why the block is called the block of discord. Don't stop. You'll meet the man who built it again at the end of the day.</p>",
-      "caption": "Plate XI · The Universal Exposition gate, 1888"
+      "payoff": "<p>Lluís Companys, whose name you just walked the length of, was the president of Catalonia. He was arrested in France, handed to Franco, and shot at Montjuïc castle in 1940.</p><p>The arch was the front door of the World's Fair: the moment this city stopped being a garrison town and started selling itself. The frieze shows Barcelona receiving the nations.</p><p>Everything the fair promised got built in the forty years after it, in the grid north of the old city — straight streets with their corners cut off at forty-five degrees, drawn by Cerdà in 1859 for a traffic that had not been invented yet. New money, new district, new architecture, and a bourgeoisie competing facade by facade.</p><p>Walk down Passeig de Gràcia and look right at number 43 as you pass. A house with almost no straight lines in it: the roof is the scaled back of a dragon and the turret is the lance driven into it, the balconies are masks or skulls depending who you ask, and everyone calls it the house of bones. Its neighbours hired rival architects to out-do it, which is why the block is called the block of discord. Don't stop. You'll meet the man who built it again at the end of the day.</p>"
     },
     "hotel-continental": {
       "title": "A hotel on the Rambla",
@@ -426,8 +440,7 @@
           "t": "The Hotel Continental."
         }
       ],
-      "payoff": "<p>Catalonia had lost its institutions in 1714 and spent two centuries clawing them back. Then Europe turned towards a second great war, and Barcelona fought fascism ahead of everybody else — Franco's coup was beaten in these streets in July 1936 by workers with pistols, and for the better part of a year the city ran itself.</p><p>He joined the POUM militia, fought on the Aragon front, and was shot through the throat. The bullet missed his carotid artery by about a millimetre, which is a wound almost nobody survives. He did.</p><p>The Hotel Continental, at La Rambla 138. Eileen Blair stayed here while her husband was in the trenches.</p>",
-      "caption": "Plate XII · La Rambla, 1937"
+      "payoff": "<p>Catalonia had lost its institutions in 1714 and spent two centuries clawing them back. Then Europe turned towards a second great war, and Barcelona fought fascism ahead of everybody else — Franco's coup was beaten in these streets in July 1936 by workers with pistols, and for the better part of a year the city ran itself.</p><p>He joined the POUM militia, fought on the Aragon front, and was shot through the throat. The bullet missed his carotid artery by about a millimetre, which is a wound almost nobody survives. He did.</p><p>The Hotel Continental, at La Rambla 138. Eileen Blair stayed here while her husband was in the trenches.</p>"
     },
     "teatre-poliorama": {
       "title": "Teatre Poliorama",
@@ -453,8 +466,7 @@
           "t": "Homage to Catalonia."
         }
       ],
-      "payoff": "<p>In May 1937 the government sent the police to take that exchange back from the anarchist union that had been running it since the revolution. The city went to war with itself for five days over a switchboard. Communists, anarchists and the POUM shot at each other in these streets while the actual war was going on eighty kilometres away.</p><p>Within weeks of those five days his militia was declared illegal, its leader died in a cell, and he and his wife left Spain with warrants out for them. He had come to fight fascism and had nearly been shot by his own side for it, which is more or less the engine of everything he wrote afterwards.</p>",
-      "caption": "Plate XIII · The Rambla from the observatory roof, May 1937"
+      "payoff": "<p>In May 1937 the government sent the police to take that exchange back from the anarchist union that had been running it since the revolution. The city went to war with itself for five days over a switchboard. Communists, anarchists and the POUM shot at each other in these streets while the actual war was going on eighty kilometres away.</p><p>Within weeks of those five days his militia was declared illegal, its leader died in a cell, and he and his wife left Spain with warrants out for them. He had come to fight fascism and had nearly been shot by his own side for it, which is more or less the engine of everything he wrote afterwards.</p>"
     },
     "placa-george-orwell": {
       "title": "Plaça de George Orwell",
@@ -480,8 +492,7 @@
           "t": "El Tripi."
         }
       ],
-      "payoff": "<p>They'll tell you it was the first square in the city fitted with round-the-clock cameras. Whether that's exactly true or just what the neighbourhood says, the man who wrote about the telescreen has a small scruffy plaça watched twenty-four hours a day, and fate, it seems, is not without a sense of irony.</p><p>The cameras arrived about sixty years too late to see the thing this city actually needed watching for.</p>",
-      "caption": "Plate XIV · Escudellers, before the square was cut"
+      "payoff": "<p>They'll tell you it was the first square in the city fitted with round-the-clock cameras. Whether that's exactly true or just what the neighbourhood says, the man who wrote about the telescreen has a small scruffy plaça watched twenty-four hours a day, and fate, it seems, is not without a sense of irony.</p><p>The cameras arrived about sixty years too late to see the thing this city actually needed watching for.</p>"
     },
     "placa-sant-felip-neri": {
       "title": "Plaça de Sant Felip Neri",
@@ -507,8 +518,7 @@
           "t": "Forty-two."
         }
       ],
-      "payoff": "<p>In January 1938 Italian aircraft flying for Franco bombed the city for three days. One bomb fell here. People ran out to help, and a second bomb fell on the people helping. Barcelona has been offered the chance to repair that wall many times and has refused every time.</p><p>Barcelona chose to leave that wall broken. Now go and look at the thing it has spent a hundred and forty-four years choosing to finish.</p><p><strong>Before you go on:</strong> the tour ends on a hilltop whose gates close at 19:30 in summer and 17:30 in winter. If you are anywhere near that, stop here and do the last two stops another day — the link at the bottom of this screen will bring you back to exactly this point.</p>",
-      "caption": "Plate XV · Sant Felip Neri, January 1938"
+      "payoff": "<p>In January 1938 Italian aircraft flying for Franco bombed the city for three days. One bomb fell here. People ran out to help, and a second bomb fell on the people helping. Barcelona has been offered the chance to repair that wall many times and has refused every time.</p><p>Barcelona chose to leave that wall broken. Now go and look at the thing it has spent a hundred and forty-four years choosing to finish.</p><p><strong>Before you go on:</strong> the tour ends on a hilltop whose gates close at 19:30 in summer and 17:30 in winter. If you are anywhere near that, stop here and do the last two stops another day — the link at the bottom of this screen will bring you back to exactly this point.</p>"
     },
     "sagrada-familia": {
       "title": "Sagrada Família",
@@ -534,8 +544,7 @@
           "t": "33."
         }
       ],
-      "payoff": "<p>He took this job on in 1883, moved onto the site, and by the end was living in the workshop as a shabby recluse who had stopped taking other commissions. He was hit by a tram on the Gran Via in 1926 and not recognised for two days, because he was dressed like a beggar.</p><p>Ten years after that, in July 1936 — the same month, in the same wave of burnings that gutted the church you stood in front of earlier — a mob broke into the crypt here and destroyed his workshop. The models, the drawings, the plans, all of it. Every single stone laid since has been somebody's argument about what a dead man would have wanted.</p><p>In February this year the cross went up on the central tower: a hundred and seventy-two metres, the tallest church on earth, topped out in the centenary year of his death.</p><p>Thirty-three. The age they say he was.</p>",
-      "caption": "Plate XVI · The Passion facade under construction"
+      "payoff": "<p>He took this job on in 1883, moved onto the site, and by the end was living in the workshop as a shabby recluse who had stopped taking other commissions. He was hit by a tram on the Gran Via in 1926 and not recognised for two days, because he was dressed like a beggar.</p><p>Ten years after that, in July 1936 — the same month, in the same wave of burnings that gutted the church you stood in front of earlier — a mob broke into the crypt here and destroyed his workshop. The models, the drawings, the plans, all of it. Every single stone laid since has been somebody's argument about what a dead man would have wanted.</p><p>In February this year the cross went up on the central tower: a hundred and seventy-two metres, the tallest church on earth, topped out in the centenary year of his death.</p><p>Thirty-three. The age they say he was.</p>"
     },
     "bunkers-del-carmel": {
       "title": "Bunkers del Carmel",
@@ -561,8 +570,7 @@
           "t": "Els Canons."
         }
       ],
-      "payoff": "<p>Building that staircase means taking those homes. The figures argued over run into the thousands.</p><p>You have watched this happen twice already today. In 1716 they cleared a thousand houses in La Ribera to build a fortress. In 1908 they cut Via Laietana through the medieval city and took several hundred more. The argument doesn't change; only what's being built at the end of it.</p><p>You're standing on the guns. Everything you walked through today is in front of you, flattened into one view, so find it:</p><ul><li>The two square towers of Santa Maria del Mar, down and to your right, in the dense brown part with no straight streets. The stone in them came up from the hill on the far side of the port, on men's backs.</li><li>The green rectangle beside them. That was the fortress.</li><li>The grid — everything with cut corners. 1859, drawn for traffic that didn't exist.</li><li>The tower you were standing under an hour ago, with a cross on top of it since February.</li><li>The port. In 1985 there were no beaches there; the city had its back to the sea for a thousand years and turned round in seven.</li><li>And under all of it, three hundred metres across and sixteen metres up, the hill you couldn't feel yourself climbing at ten o'clock this morning.</li></ul><p>Two thousand years, and the argument is still the one you heard at the Fossar: who the city belongs to, and who has to move.</p>",
-      "caption": "Plate XVII · The anti-aircraft battery, 1938"
+      "payoff": "<p>Building that staircase means taking those homes. The figures argued over run into the thousands.</p><p>You have watched this happen twice already today. In 1716 they cleared a thousand houses in La Ribera to build a fortress. In 1908 they cut Via Laietana through the medieval city and took several hundred more. The argument doesn't change; only what's being built at the end of it.</p><p>You're standing on the guns. Everything you walked through today is in front of you, flattened into one view, so find it:</p><ul><li>The two square towers of Santa Maria del Mar, down and to your right, in the dense brown part with no straight streets. The stone in them came up from the hill on the far side of the port, on men's backs.</li><li>The green rectangle beside them. That was the fortress.</li><li>The grid — everything with cut corners. 1859, drawn for traffic that didn't exist.</li><li>The tower you were standing under an hour ago, with a cross on top of it since February.</li><li>The port. In 1985 there were no beaches there; the city had its back to the sea for a thousand years and turned round in seven.</li><li>And under all of it, three hundred metres across and sixteen metres up, the hill you couldn't feel yourself climbing at ten o'clock this morning.</li></ul><p>Two thousand years, and the argument is still the one you heard at the Fossar: who the city belongs to, and who has to move.</p>"
     }
   }
 }

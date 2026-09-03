@@ -48,8 +48,8 @@ Four answers are marked **verify on site**.
 > two round towers standing either side of a gap. That gap is the front door of a city
 > that no longer exists.
 >
-> **A poet left that city's name lying around the square, in letters taller than you
-> are. Type it.**
+> **A poet left that city's name lying around the square, in seven big letters at about
+> waist height. Type it.**
 
 **Local**
 

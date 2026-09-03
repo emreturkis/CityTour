@@ -421,14 +421,27 @@ export class Tour {
     };
   }
 
-  // Decrypt the plate for the stop just unlocked. Returns a data URL, or null
-  // where no plate has been drawn yet.
-  async plateUrl() {
-    const ref = this.#unlocked?.plate;
-    if (!ref) return null;
-    const asset = this.bundle.assets[ref.id];
-    if (!asset) return null;
-    const bytes = await unsealBytesWithKey(ref.key, asset);
-    return `data:${asset.type};base64,${toB64(bytes)}`;
+  // Decrypt the images for the stop just unlocked, in the order the author
+  // listed them. Empty where none exist yet. Each comes back as a data URL so
+  // it renders with the radio off.
+  async plateUrls() {
+    const out = [];
+    for (const ref of this.#unlocked?.images ?? []) {
+      const asset = this.bundle.assets[ref.id];
+      if (!asset) continue;
+      try {
+        const bytes = await unsealBytesWithKey(ref.key, asset);
+        out.push({
+          url: `data:${asset.type};base64,${toB64(bytes)}`,
+          label: ref.label ?? null,
+          caption: ref.caption ?? null,
+          after: ref.after ?? null,
+          link: ref.link ?? null,
+        });
+      } catch {
+        // A single bad asset must not take the payoff down with it.
+      }
+    }
+    return out;
   }
 }

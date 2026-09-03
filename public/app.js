@@ -245,6 +245,20 @@ async function doResume(token, button) {
   clueScreen();
 }
 
+// The "Stop 4 · Act II · …" line and the stop's name. Shared by the clue and
+// the unlock screen so a player always knows where they are, on both sides of
+// the answer.
+function stopHeader(n, eraId, title) {
+  const ui = tour.ui;
+  const era = tour.bundle.eras.find((e) => e.id === eraId);
+  const eyebrow = el("div", "eyebrow");
+  eyebrow.append(el("span", "n", (ui.progress?.stopOf ?? "Stop {n}").replace("{n}", n)));
+  if (era?.act) {
+    eyebrow.append(el("span", "dot", "·"), el("span", null, `${era.act} · ${era.title ?? ""}`));
+  }
+  return [eyebrow, el("h2", null, title)];
+}
+
 // --- clue -----------------------------------------------------------------
 
 function clueScreen() {
@@ -253,17 +267,9 @@ function clueScreen() {
 
   const clue = tour.clue;
   const ui = tour.ui;
-  const era = tour.era;
   const nodes = [];
 
-  const eyebrow = el("div", "eyebrow");
-  eyebrow.append(el("span", "n", (ui.progress?.stopOf ?? "Stop {n}").replace("{n}", clue.n)));
-  if (era?.act) {
-    eyebrow.append(el("span", "dot", "·"), el("span", null, `${era.act} · ${era.title ?? ""}`));
-  }
-  nodes.push(eyebrow);
-
-  nodes.push(el("h2", null, clue.title));
+  nodes.push(...stopHeader(clue.n, clue.era, clue.title));
   if (clue.where) nodes.push(el("p", "where", clue.where));
   nodes.push(el("div", "prose", clue.clue));
 
@@ -375,6 +381,9 @@ async function unlockScreen(result) {
   const payload = result.unlocked;
   const nodes = [];
 
+  // Same header as the clue screen, for the stop just answered.
+  if (payload.title) nodes.push(...stopHeader(payload.n, payload.era, payload.title));
+
   const head = el("p", "correct", ui.payoff?.correct ?? "Correct.");
   if (result.earned != null && ui.score?.earned) {
     // "+5" on its own means nothing the first time you see it.
@@ -384,19 +393,59 @@ async function unlockScreen(result) {
     head.append(el("span", "earned", label));
   }
   nodes.push(head);
-  if (payload.payoff) nodes.push(el("div", "prose", payload.payoff));
-
-  // The caption belongs to the plate. Until the artwork exists there is nothing
-  // for it to caption, so it stays hidden rather than describing a blank space.
-  const plate = await tour.plateUrl();
-  if (plate) {
-    const figure = el("div", "plate");
+  // Pictures: then-and-now pairs, and the old city drawn onto today's plan.
+  // An image can sit after a particular paragraph of the history ("after": 2)
+  // so it lands beside the sentence it illustrates; otherwise it follows the
+  // whole text. Stacked, never side by side — at phone width a pair side by
+  // side is two postage stamps.
+  const images = await tour.plateUrls();
+  const figureFor = (image) => {
+    const figure = el("figure", "plate");
+    if (image.label) figure.append(el("span", "plate-label", image.label));
     const img = el("img");
-    img.src = plate;
-    img.alt = payload.caption ?? "";
+    img.src = image.url;
+    img.alt = image.caption ?? image.label ?? "";
+    img.loading = "lazy";
     figure.append(img);
-    nodes.push(figure);
-    if (payload.caption) nodes.push(el("p", "caption", payload.caption));
+    if (image.caption || image.link) {
+      const cap = el("figcaption", "caption", image.caption ?? "");
+      // A real URL only — never a bare name turned into a Maps search.
+      let href = null;
+      try {
+        const u = new URL(String(image.link ?? ""));
+        if (u.protocol === "http:" || u.protocol === "https:") href = u.href;
+      } catch { /* no link */ }
+      if (href) {
+        const a = el("a", "caption-link", tour.ui.images?.moreInfo ?? "For more info");
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        cap.append(text(" "), a);
+      }
+      figure.append(cap);
+    }
+    return figure;
+  };
+
+  if (payload.payoff) {
+    const prose = el("div", "prose", payload.payoff);
+    // Authors write plain <a href> in the history; make every one of them
+    // leave the tour in a new tab, so progress is never navigated away from.
+    for (const a of prose.querySelectorAll("a[href]")) {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+    const paras = [...prose.children];
+    // Walk backwards so earlier insertions do not shift later indices.
+    for (const image of [...images].reverse()) {
+      const at = Number(image.after);
+      if (at >= 1 && at <= paras.length) paras[at - 1].after(figureFor(image));
+    }
+    nodes.push(prose);
+  }
+  for (const image of images) {
+    const at = Number(image.after);
+    if (!(at >= 1)) nodes.push(figureFor(image));
   }
 
   // Recommendations sit between the history and the next clue: read while
@@ -600,6 +649,30 @@ function errorScreen(message) {
   nodes.push(stack);
   show(...nodes);
 }
+
+// --- outbound links -------------------------------------------------------
+//
+// Every link out of the tour is target="_blank" so the walk is never navigated
+// away from. But some browsers refuse to open a new tab from a tap — in-app
+// browsers inside Instagram and Facebook, which is exactly how people arrive
+// here — and then the link simply does nothing. If the new tab is refused,
+// go there in this one instead. Progress is saved the moment each stop is
+// answered, so coming back lands on "Carry on from stop N", not the start.
+app.addEventListener("click", (event) => {
+  const a = event.target.closest?.('a[target="_blank"][href]');
+  if (!a) return;
+  event.preventDefault();
+  // Deliberately no "noopener" in the features string: with it, window.open
+  // returns null by specification even when the tab opened fine, which reads
+  // as "blocked" and sends the current tab there too. Open plainly, then cut
+  // the opener link on the handle we get back.
+  const opened = window.open(a.href, "_blank");
+  if (opened) {
+    try { opened.opener = null; } catch { /* cross-origin already */ }
+  } else {
+    location.href = a.href;
+  }
+});
 
 // --- boot -----------------------------------------------------------------
 

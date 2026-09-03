@@ -43,7 +43,18 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SRC = path.join(ROOT, "src", "content");
 const OUT = path.join(ROOT, "public", "tours");
 
-const PLATE_TYPES = { ".webp": "image/webp", ".jpg": "image/jpeg", ".png": "image/png" };
+// SVG is here for the maps: "where the Roman city sits on today's plan" is a
+// drawing, and a vector one is a few KB, sharp at any zoom, and carries no
+// photographer's rights with it.
+const PLATE_TYPES = {
+  ".webp": "image/webp", ".jpg": "image/jpeg", ".jpeg": "image/jpeg",
+  ".png": "image/png", ".svg": "image/svg+xml",
+};
+
+// Everything downloads on first load so the tour works offline. The docs budget
+// ~100 KB a stop; a then/now pair plus a map can triple that, so say so.
+const IMAGE_WARN_BYTES = 150 * 1024;
+const BUNDLE_WARN_BYTES = 2 * 1024 * 1024;
 
 const warnings = [];
 const warn = (m) => { warnings.push(m); console.warn(`  ! ${m}`); };
@@ -98,7 +109,9 @@ function resolveProse(id, stop, lang, prose, fallback, registers) {
     where: pick((s) => s?.where) ?? null,
     hints: pick((s) => s?.hints) ?? [],
     payoff: pick((s) => s?.payoff) ?? null,
-    caption: pick((s) => s?.caption) ?? null,
+    // Images and their captions fall back to the default language too; the
+    // files themselves are shared, only the captions are prose.
+    images: pick((s) => s?.images) ?? [],
     // Recommendations fall back to the default language like everything else,
     // so a translation only has to restate them if it wants different ones.
     nearby: pick((s) => s?.nearby) ?? [],
@@ -170,14 +183,17 @@ function checkSpoilers(stop, prose, keys, registers, era, extra = []) {
 async function loadPlates(cityDir) {
   const dir = path.join(cityDir, "plates");
   if (!existsSync(dir)) return {};
+  // Keyed by full filename: a stop refers to its images by name in stops.json.
   const plates = {};
   for (const file of await readdir(dir)) {
     const ext = path.extname(file).toLowerCase();
     const type = PLATE_TYPES[ext];
     if (!type) continue;
-    plates[path.basename(file, ext)] = {
-      type, bytes: new Uint8Array(await readFile(path.join(dir, file))),
-    };
+    const bytes = new Uint8Array(await readFile(path.join(dir, file)));
+    if (bytes.length > IMAGE_WARN_BYTES) {
+      warn(`plates/${file} is ${Math.round(bytes.length / 1024)} KB — resize for a phone screen (~750px wide, WebP q75) before this ships`);
+    }
+    plates[file] = { type, bytes };
   }
   return plates;
 }
@@ -199,14 +215,44 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
   }
   if (!resolved.length) throw new Error(`${lang}: no stops have prose`);
 
+  // Each image is sealed once, under its own random key, and the key rides
+  // inside the answer-keyed payload. So a picture costs its size once, not once
+  // per accepted answer variant, and it still cannot spoil its stop.
   const assets = {};
-  const sealPlate = async (id) => {
-    const plate = plates[id];
-    if (!plate) return null;
-    const key = await randomContentKey();
-    const blob = await sealWithKey(key, plate.bytes);
-    assets[id] = { type: plate.type, ...blob };
-    return { id, key: await exportKey(key) };
+  const imageKeys = new Map();
+  const sealImage = async (stop, image) => {
+    const plate = plates[image.file];
+    if (!plate) {
+      warn(`stop ${stop.n}: image "${image.file}" is listed but not in plates/ — skipped`);
+      return null;
+    }
+    // Keys are kept apart from the assets map: assets ship in the clear, and
+    // a key sitting next to its ciphertext would undo the whole point.
+    if (!imageKeys.has(image.file)) {
+      const key = await randomContentKey();
+      const blob = await sealWithKey(key, plate.bytes);
+      assets[image.file] = { type: plate.type, ...blob };
+      imageKeys.set(image.file, await exportKey(key));
+    }
+    return {
+      id: image.file,
+      key: imageKeys.get(image.file),
+      label: image.label ?? null,
+      caption: image.caption ?? null,
+      // Which paragraph of the history it follows; absent = after all of it.
+      after: image.after ?? null,
+      // Somewhere to read more — a source, ideally. Rendered as a link under
+      // the caption, opening in a new tab like every other outbound link.
+      link: image.link ?? null,
+    };
+  };
+  const sealImages = async (entry) => {
+    const refs = [];
+    for (const image of entry.prose.images ?? []) {
+      const ref = await sealImage(entry.stop, image);
+      if (ref) refs.push(ref);
+    }
+    return refs;
   };
 
   // The panel the player reads while walking.
@@ -233,10 +279,13 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
   // would hand over the route without anyone answering anything.
   const unlockPanel = async (entry, next) => ({
     n: entry.stop.n,
+    // The answered stop's own header, so the unlock screen can say where the
+    // player is — the Tour has already moved on to the next stop by then.
+    title: entry.prose.title,
+    era: entry.stop.era,
     payoff: entry.prose.payoff,
-    caption: entry.prose.caption,
     nearby: entry.prose.nearby ?? [],
-    plate: await sealPlate(entry.stop.id),
+    images: await sealImages(entry),
     next: next ? cluePanel(next) : null,
     final: entry.stop.n === lastStopNumber,
     truncated: !next && entry.stop.n !== lastStopNumber,
@@ -403,6 +452,9 @@ async function main() {
         await buildLanguage(city, route, lang, cityDir, plates, fallbackProse);
 
       const json = JSON.stringify(bundle);
+      if (json.length > BUNDLE_WARN_BYTES) {
+        warn(`${lang} bundle is ${(json.length / 1024 / 1024).toFixed(1)} MB — over the ~2 MB offline budget; shrink the images`);
+      }
       const hash = createHash("sha256").update(json).digest("hex").slice(0, 8);
 
       // Bundles live in their own directory so the cache rules in

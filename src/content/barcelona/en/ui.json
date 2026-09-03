@@ -23,7 +23,7 @@
     "rules": [
       {
         "n": "1",
-        "t": "You get a short clue — the first one the moment you arrive. It tells you where to walk and what to look for, and nothing else."
+        "t": "You get a short clue. It tells you where to walk and what to look for, and nothing else."
       },
       {
         "n": "2",
@@ -41,14 +41,14 @@
     "startingPoint": {
       "title": "Where it starts",
       "place": "Plaça Nova — the open square in front of the cathedral",
-      "note": "Get yourself there and you're ready; the first clue takes over from the moment you arrive. It ends about three and a half hours later on a hill above the city, so set off earlier in the day than you think you need to.",
+      "note": "Get yourself there and you are ready; the first clue takes over from the moment you arrive. It runs about three and a half hours, and the last stop closes in the evening, so set off earlier in the day than you think you need to.",
       "_mapNote": "Coordinates, not a maps.app.goo.gl share link: a share link carries session tracking parameters, can expire, and hides where it goes. These are the exact coordinates that link pointed at, and the app builds a directions URL from them so the player gets a route from wherever they are.",
       "map": "41.384445,2.175645",
       "mapLabel": "Get directions"
     },
     "practicalTitle": "Before you start",
     "practical": [
-      "About three and a half hours of walking, plus however long you sit on the hill at the end. It splits neatly into two halves if you'd rather.",
+      "About three and a half hours of walking. It splits neatly into two halves if you would rather do it over two days.",
       "Everything is already downloaded. It works with no signal at all, which matters in the Gothic Quarter.",
       "Stuck is fine. Every stop has hints, and the last one just tells you the answer."
     ],
@@ -165,5 +165,8 @@
     "thanks": "Thank you — that genuinely helps.",
     "thanksBody": "This is the only way the tour gets better.",
     "queued": "Saved. It will send next time you are online."
+  },
+  "images": {
+    "moreInfo": "For more info"
   }
 }
