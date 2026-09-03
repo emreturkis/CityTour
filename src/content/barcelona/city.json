@@ -3,19 +3,21 @@
   "id": "barcelona",
   "title": "Barcelona on foot, one clue at a time",
   "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
-
   "_comment": [
     "Adding a language is two files and no code: create <lang>/stops.json and",
     "<lang>/ui.json, then add the code here. Anything a translation has not",
     "covered yet falls back to defaultLanguage at build time, so a partly",
     "translated bundle is still complete and still playable offline."
   ],
-
-  "languages": ["en"],
+  "languages": [
+    "en"
+  ],
   "defaultLanguage": "en",
-  "registers": ["visitor", "local"],
+  "registers": [
+    "visitor",
+    "local"
+  ],
   "defaultRegister": "visitor",
-
   "_scoringNote": [
     "Five points for a stop answered first time, one less per wrong answer, and",
     "one less per hint the player CHOSE to open. Hints the app opens by itself",
@@ -33,15 +35,45 @@
     "perStop": 5,
     "floor": 1,
     "hintCost": 1,
-    "multiplier": { "visitor": 1, "local": 1.15 }
+    "multiplier": {
+      "visitor": 1,
+      "local": 1.15
+    }
   },
-
   "eras": [
-    { "id": "roman",      "act": 1, "colour": "#8a6f4e" },
-    { "id": "medieval",   "act": 2, "colour": "#6b7a5a" },
-    { "id": "bourbon",    "act": 3, "colour": "#7a4f4f" },
-    { "id": "modernisme", "act": 4, "colour": "#5f6b8a" },
-    { "id": "war",        "act": 5, "colour": "#55585c" },
-    { "id": "now",        "act": 6, "colour": "#3f6d6a" }
-  ]
+    {
+      "id": "roman",
+      "act": 1,
+      "colour": "#8a6f4e"
+    },
+    {
+      "id": "medieval",
+      "act": 2,
+      "colour": "#6b7a5a"
+    },
+    {
+      "id": "bourbon",
+      "act": 3,
+      "colour": "#7a4f4f"
+    },
+    {
+      "id": "modernisme",
+      "act": 4,
+      "colour": "#5f6b8a"
+    },
+    {
+      "id": "war",
+      "act": 5,
+      "colour": "#55585c"
+    },
+    {
+      "id": "now",
+      "act": 6,
+      "colour": "#3f6d6a"
+    }
+  ],
+  "author": {
+    "instagram": "https://www.instagram.com/emreturkis/",
+    "handle": "@emreturkis"
+  }
 }

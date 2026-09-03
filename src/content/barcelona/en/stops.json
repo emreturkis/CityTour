@@ -113,7 +113,7 @@
           "t": "Barcino."
         }
       ],
-      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 15 BC, under the emperor Augustus, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. Augustus's veterans built something modest. This is the rebuild, around the fourth century, when the empire was fortifying its cities and Barcino thickened its walls to eight metres in places. Those walls are why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
+      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 15 BC, under the first emperor, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. The first veterans built something modest. This is the rebuild, around the fourth century, when the empire was fortifying its cities and Barcino thickened its walls to eight metres in places. Those walls are why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
       "nearby": [
         {
           "name": "L'Àtic",
@@ -136,27 +136,27 @@
       "title": "The top of the hill",
       "where": "3 min · outdoors · free",
       "visitor": {
-        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Go down Carrer del Bisbe until it opens into the square where the two government palaces stand facing each other. Do not cross it. Turn left the moment you arrive, and look for a very short lane. It is easy to miss and easy to walk past twice.</p><p><strong>The lane is named for where you go if you die as a good person. Find it, and type the name.</strong></p>"
+        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Go down Carrer del Bisbe until it opens into the square where the two government palaces stand facing each other. Do not cross it. Turn left the moment you arrive, and look for a very short lane. It is easy to miss and easy to walk past twice.</p><p><strong>At number 10, on the very top of the hill, a <span class=\"key\">temple</span> was built for one man: an <span class=\"key\">emperor</span> the city believed had gone to <span class=\"key\">paradise</span>, and was worth worshipping on the summit. His name is on the wall by the door. Type it.</strong></p>"
       },
       "local": {
-        "clue": "<p>Down Bisbe to Sant Jaume, left as you arrive, then the little lane you have walked past a hundred times.</p><p><strong>Named for where the good ones end up. Type it.</strong></p>"
+        "clue": "<p>Down Bisbe to Sant Jaume, left as you arrive, then the little lane you have walked past a hundred times.</p><p><strong>Number 10. The <span class=\"key\">temple</span> on the summit was for an <span class=\"key\">emperor</span> who had gone to <span class=\"key\">paradise</span>. Name on the wall. Type it.</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "A lane off Carrer de la Llibreteria, behind the cathedral. Three minutes from Plaça Nova, and barely wide enough for two people to pass."
+          "t": "Carrer del Paradís — the lane that opens off Plaça Sant Jaume on your left as you arrive down Carrer del Bisbe. Three minutes from Plaça Nova, and barely wide enough for two people to pass."
         },
         {
           "l": "What to look at",
-          "t": "The ordinary tiled street sign on the corner, at about first-floor height. One word, and it is not a saint for once.",
-          "map": "Carrer de la Llibreteria, Barcelona"
+          "t": "The sign beside the door at number 10 — the city history museum's own plaque. It names the temple after him. One word is enough.",
+          "map": "Carrer del Paradís, Barcelona"
         },
         {
           "l": "The answer",
-          "t": "Paradís — Carrer del Paradís."
+          "t": "August — the emperor Augustus."
         }
       ],
-      "payoff": "<p><strong>Carrer del Paradís.</strong> At number 10, behind a door that looks like a bike shed, four columns of the temple of Augustus are standing exactly where they were set down two thousand years ago. Three of them have never moved. It is free, and if the door is open you should go in — but the tour does not need you to, so if it is shut you have lost nothing but a detour.</p><p>Look down at the doorstep either way. The millstone set into the threshold marks the summit of Mont Tàber: sixteen point nine metres. That is the entire reason this city is where it is — not a mountain, not a harbour, just a bump in the coastal plain big enough to see from and dry enough to build on.</p><p>From here, everything is downhill. That is how you will know you were on the hill.</p>",
+      "payoff": "<p><strong>August.</strong> Augustus — the first emperor, and the man who founded the colony you are standing in. And no, the Romans were not Christians, so he did not go to paradise. He did rather better: when he died, Rome declared him a god. So when Barcino built a temple on the highest point of its hill, it built it to him: the founder, worshipped as a god, on the summit of the city he founded.</p><p>Behind that door, four columns of his temple are standing exactly where they were set down two thousand years ago. Three of them have never moved. It is free, and if the door is open you should go in — but the tour does not need you to, so if it is shut you have lost nothing but a detour.</p><p>Either way, look to the right of the door, at head height. The plaque there marks the summit of Mont Tàber: sixteen point nine metres above the sea. That is the entire reason this city is where it is — not a mountain, not a harbour, just a bump in the coastal plain big enough to see from and dry enough to build on.</p><p>From here, everything is downhill. That is how you will know you were on the hill.</p>",
       "nearby": [
         {
           "name": "Craft Barcelona",
@@ -170,7 +170,7 @@
       "title": "The courtyard behind the cathedral",
       "where": "3 min · from the street, no ticket",
       "visitor": {
-        "clue": "<p>Now walk downhill, round behind the cathedral, until you come into a closed courtyard of grey stone — a fan of arches down one side, a watchtower climbing five storeys on the other, and no way out except the way you came in.</p><p>This was the courtyard of the counts of Barcelona. Under the paving, literally under your feet, are Roman streets, a laundry, and the vats where they made fish sauce.</p><p><strong>The square has a name, and it is on the wall. Type it.</strong></p>"
+        "clue": "<p>Now exit Paradise towards the cathedral and turn right and walk until you come into a closed courtyard of grey stone — a fan of arches down one side, a watchtower climbing five storeys on the other, and no way out except the way you came in.</p><p>This was the courtyard of the counts of Barcelona. Under the paving, literally under your feet, are Roman streets, a laundry, and the vats where they made fish sauce.</p><p><strong>The square has a name, and it is on the wall. Type it.</strong></p>"
       },
       "local": {
         "clue": "<p>Downhill from the temple to the courtyard everyone crosses on the way to somewhere else.</p><p><strong>Name the square.</strong></p>"
@@ -190,7 +190,21 @@
           "t": "Plaça del Rei."
         }
       ],
-      "payoff": "<p><strong>Plaça del Rei.</strong> The king's square — though the men who used it were counts of Barcelona first and kings of Aragon later, and everything you are looking at is fourteenth-century.</p><p>The hall behind those six arches is the Saló del Tinell, built between 1359 and 1370 as the great hall of the crown of Aragon. In April 1493 Ferdinand and Isabella received Columbus somewhere in this complex, back from the first crossing, with gold, parrots and captive Taíno people paraded in front of the court. Tradition puts that scene in this room; historians are not convinced it was these particular stones. In the century after, the palace stopped being a royal residence at all and was carved up between the royal administration and the Tribunal of the Inquisition, which took a large part of it.</p><p>What is under your feet is a whole quarter of Barcino, preserved because the medieval city did not clear it away; it built on top and kept going. Roman shopfronts, a dyeing works, a laundry that used collected urine as bleach, and the vats for <em>garum</em>, the fermented fish sauce the Romans put on everything, which smelled exactly as bad as it sounds.</p><p>Nothing in this city replaced anything. It was all just stacked.</p><p>The tall narrow building on your left as you came in, with the single great window and the bell tower shaped like a spike, is the chapel of Santa Àgata. Keep hold of her — in a few minutes you will walk around this block and see the back of her from the other side.</p>"
+      "payoff": "<p><strong>Plaça del Rei.</strong> The king's square — though the men who used it were counts of Barcelona first and kings of Aragon later, and everything you are looking at is fourteenth-century.</p><p>The hall behind those six arches is the Saló del Tinell, built between 1359 and 1370 as the great hall of the crown of Aragon.</p><p>In April 1493 Ferdinand and Isabella received Columbus somewhere in this complex, back from the first crossing, with gold, parrots and captive Taíno people paraded in front of the court. Tradition puts that scene in this room; historians are not convinced it was these particular stones. In the century after, the palace stopped being a royal residence at all and was carved up between the royal administration and the Tribunal of the Inquisition, which took a large part of it.</p><p>What is under your feet is a whole quarter of Barcino, preserved because the medieval city did not clear it away; it built on top and kept going. Roman shopfronts, a dyeing works, a laundry that used collected urine as bleach, and the vats for <em>garum</em>, the fermented fish sauce the Romans put on everything, which smelled exactly as bad as it sounds.</p><p>Nothing in this city replaced anything. It was all just stacked.</p><p>The tall narrow building on the right of the square — ahead of you as you walked in, then on your right — with the single great window and the bell tower shaped like a spike, is the chapel of Santa Àgata. Keep hold of her — in a few minutes you will walk around this block and see the back of her from the other side.</p><p class=\"more\">For more on the square, the city has a page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/pics/la-plaza-del-rei-97198134904\">Plaça del Rei, at barcelona.cat</a>.</p>",
+      "images": [
+        {
+          "file": "03-salo-del-tinell.webp",
+          "after": 2,
+          "label": "Saló del Tinell",
+          "caption": "The great hall of the crown of Aragon, built between 1359 and 1370. Six arches, and nothing holding the roof up but them."
+        },
+        {
+          "file": "03-placa-del-rei-before.webp",
+          "label": "Then",
+          "caption": "The square before the twentieth-century excavations — houses still built into the front of the great hall, and the steps being cleared.",
+          "after": 6
+        }
+      ]
     },
     "ramon-berenguer": {
       "title": "The wall with the chapel on it",

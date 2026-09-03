@@ -557,3 +557,31 @@ figure.plate .caption { margin: .5rem 0 0; }
   text-underline-offset: 3px;
 }
 .prose p.more { font-size: 1rem; color: var(--ink-soft); margin-top: 1.4rem; }
+
+/* Words the player should hang on to inside a clue — set apart by colour,
+   since the question they sit in is already bold. */
+.prose .key { color: var(--accent); }
+
+/* --- author link, every screen ----------------------------------------- */
+
+.author {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem calc(2rem + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.author a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--ink-faint);
+  font: 500 .85rem/1 var(--sans);
+  text-decoration: none;
+  padding: .5rem .75rem;
+  border-radius: 999px;
+  transition: color .15s;
+}
+
+.author a:hover { color: var(--accent); }
+.author svg { width: 1.15rem; height: 1.15rem; }

@@ -111,7 +111,7 @@ Four answers are marked **verify on site**.
 
 **Hints**
 1. *Where to stand* — Carrer del Paradís, a very short lane off Carrer de la Llibreteria behind the cathedral. Three minutes. Easy to walk past twice.
-2. *What to look at* — Through the hallway of the hiking club, then left. The columns are floodlit in a room reaching up through the whole building. Look down at the doorstep on the way in — the millstone marks the summit of the hill.
+2. *What to look at* — Through the hallway of the hiking club, then left. The columns are floodlit in a room reaching up through the whole building. Look to the right of the door, at head height — the plaque there marks the summit of the hill.
 3. *The answer* — Four.
 
 **Payoff**
@@ -120,7 +120,7 @@ Four answers are marked **verify on site**.
 > thousand years while a medieval apartment block was built around them, and most of the
 > people living in that block had no idea.
 >
-> The millstone marks the top of Mont Tàber. Sixteen point nine metres. That is the entire
+> The plaque to the right of the door marks the top of Mont Tàber. Sixteen point nine metres. That is the entire
 > reason this city is where it is: not a mountain, not a harbour, just a bump in the
 > coastal plain big enough to see from and dry enough to build on.
 >

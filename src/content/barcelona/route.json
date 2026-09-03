@@ -30,21 +30,23 @@
       "id": "temple-august",
       "era": "roman",
       "name": "Temple d'August",
-      "answer": "paradís",
+      "answer": "august",
       "accept": {
-        "_note": "PROVISIONAL, replaces the column count. The street sign is outdoors, legible at any hour and free, which the temple courtyard is not (MUHBA hours Mon 10-14, Tue-Sat 10-19). The temple becomes an optional detour in the payoff instead of a locked gate in the chain. Confirm on site that the tiled sign is legible from the corner.",
+        "_note": "The MUHBA sign outside Carrer del Paradís 10 reads \"Temple d'August · Museu d'Història de Barcelona\" — outdoors, legible at any hour. Confirmed on site 2026-09-03. Replaces the Paradís street-name riddle, which was a pun with nothing of the city in it.",
         "any": [
-          "carrer del paradís",
-          "paradis",
-          "carrer del paradis"
+          "temple d'august",
+          "augusto",
+          "templo de augusto"
         ],
         "en": [
-          "paradise",
-          "the street of paradise"
+          "augustus",
+          "temple of augustus",
+          "emperor augustus",
+          "the emperor augustus",
+          "caesar augustus"
         ]
       },
-      "verifyOnSite": true,
-      "note": "Provisional answer set 2026-09-01. Verify the street sign on foot; the old column-count answer depended on opening hours and could strand a player permanently."
+      "verifyOnSite": false
     },
     {
       "n": 3,

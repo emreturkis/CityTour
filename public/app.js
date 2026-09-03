@@ -689,6 +689,33 @@ async function boot() {
   }
 
   document.documentElement.lang = tour.lang;
+
+  // The author's Instagram, on every screen, outside the part that re-renders.
+  // The icon is inline SVG so it needs no file and works with the radio off;
+  // the link goes through the same new-tab-or-fallback handling as the rest.
+  const author = tour.bundle.author;
+  const footer = document.getElementById("author");
+  if (author?.instagram && footer) {
+    const a = el("a", null);
+    a.href = author.instagram;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.setAttribute("aria-label", tour.ui.author?.instagram ?? "Instagram");
+    a.innerHTML =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>';
+    a.append(text(author.handle ?? tour.ui.author?.instagram ?? "Instagram"));
+    footer.replaceChildren(a);
+    footer.hidden = false;
+    // The delegated new-tab handler listens on #app; the footer sits outside
+    // it, so give it the same treatment directly.
+    a.addEventListener("click", (event) => {
+      event.preventDefault();
+      const opened = window.open(a.href, "_blank");
+      if (opened) { try { opened.opener = null; } catch { /* cross-origin */ } }
+      else location.href = a.href;
+    });
+  }
   document.title = `${tour.bundle.title} — ${tour.bundle.subtitle ?? ""}`.trim();
   welcomeScreen(readResumeFromUrl());
 }
