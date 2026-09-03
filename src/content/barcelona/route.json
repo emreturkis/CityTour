@@ -72,7 +72,7 @@
     {
       "n": 4,
       "id": "ramon-berenguer",
-      "era": "medieval",
+      "era": "roman",
       "name": "Plaça de Ramon Berenguer el Gran",
       "answer": "ramon berenguer",
       "accept": {
@@ -80,7 +80,8 @@
           "ramon berenguer iii",
           "berenguer"
         ]
-      }
+      },
+      "eraNote": "Roman on purpose: the subject is the fourth-century wall the chapel sits on. The act break to the medieval city comes after this stop, not before it."
     },
     {
       "n": 5,

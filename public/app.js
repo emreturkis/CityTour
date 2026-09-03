@@ -259,6 +259,31 @@ function stopHeader(n, eraId, title) {
   return [eyebrow, el("h2", null, title)];
 }
 
+// --- act break ------------------------------------------------------------
+
+// Shown once, between the last stop of one era and the first clue of the next,
+// so the chronology has a visible seam. Dates are deliberately not rendered:
+// several act ranges contain years that are themselves answers.
+function actBreakScreen(era) {
+  const ui = tour.ui.actBreak ?? {};
+  const nodes = [];
+  nodes.push(el("p", "act-kicker", ui.kicker ?? "A new act"));
+  if (era.act) nodes.push(el("p", "act-number", era.act));
+  nodes.push(el("h2", "act-title", era.title ?? ""));
+  nodes.push(el("div", "prose", era.intro));
+
+  const go = el("button", "btn", ui.continue ?? "Continue");
+  go.type = "button";
+  go.addEventListener("click", () => clueScreen());
+  const stack = el("div", "stack");
+  stack.append(go);
+  nodes.push(stack);
+
+  const screen = show(...nodes);
+  screen.classList.add("act-break");
+  paintRail();   // the rail takes the new era's colour here, before the clue
+}
+
 // --- clue -----------------------------------------------------------------
 
 function clueScreen() {
@@ -490,7 +515,13 @@ async function unlockScreen(result) {
   } else {
     const next = el("button", "btn", ui.payoff?.continue ?? "Next clue");
     next.type = "button";
-    next.addEventListener("click", () => clueScreen());
+    // When the next stop belongs to a new era, mark the jump before the clue:
+    // a thousand years should not pass inside a single tap.
+    next.addEventListener("click", () => {
+      const nextEra = tour.era;                 // the Tour has already moved on
+      if (nextEra && nextEra.id !== payload.era && nextEra.intro) actBreakScreen(nextEra);
+      else clueScreen();
+    });
     const stack = el("div", "stack");
     stack.append(next);
     nodes.push(stack);

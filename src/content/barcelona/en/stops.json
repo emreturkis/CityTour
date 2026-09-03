@@ -64,8 +64,9 @@
     },
     "medieval": {
       "act": "Act II",
-      "title": "The city outgrows its walls",
-      "dates": "11th — 15th c."
+      "title": "The medieval city",
+      "dates": "11th — 15th c.",
+      "intro": "<p>That is the last of the Romans. Barcino outlived the empire that built it — the walls you have been walking beside stayed the edge of the city for the better part of a thousand years, through the Visigoths who ruled from it and the Frankish counts who took it from the Moors.</p><p>From here the tour jumps forward roughly a thousand years, to the eleventh century. By then the little Roman town has become the seat of a count, and it is about to outgrow its walls.</p>"
     },
     "bourbon": {
       "act": "Act III",
@@ -204,16 +205,30 @@
           "caption": "The square before the twentieth-century excavations — houses still built into the front of the great hall, and the steps being cleared.",
           "after": 6
         }
+      ],
+      "nearby": [
+        {
+          "name": "La Colmena",
+          "kind": "Pastry shop",
+          "note": "A lovely pastry shop with tons of delicious cakes and croissants.",
+          "map": "https://maps.app.goo.gl/EYBXKFyWBCTuPu12A"
+        },
+        {
+          "name": "Cereria Subirà",
+          "kind": "Candle shop",
+          "note": "An old candle shop that still bears the name of the family who have run it since 1939.",
+          "map": "https://maps.app.goo.gl/2ihry2a2hQr1u11y5"
+        }
       ]
     },
     "ramon-berenguer": {
       "title": "The wall with the chapel on it",
       "where": "3 min · outdoors",
       "visitor": {
-        "clue": "<p>Walk around the block and look at what she is standing on.</p><p><strong>In the square below the wall, a man sits on a horse. He is the reason this square has the name it has. Give me his name.</strong></p>"
+        "clue": "<p>Walk around the Capella de Santa Àgata — the chapel on the right of the courtyard you were just standing in — and look at what she is standing on.</p><p><strong>In the square below the wall, a man sits on a horse. He is the reason this square has the name it has. Give me his name.</strong></p>"
       },
       "local": {
-        "clue": "<p>Round the block, and there she is on top of eight metres of fourth-century wall.</p><p><strong>The man on the horse. Name.</strong></p>"
+        "clue": "<p>Round the Capella de Santa Àgata, and there she is on top of eight metres of fourth-century wall.</p><p><strong>The man on the horse. Name.</strong></p>"
       },
       "hints": [
         {

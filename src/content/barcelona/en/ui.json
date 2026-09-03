@@ -171,5 +171,9 @@
   },
   "author": {
     "instagram": "Find me on Instagram"
+  },
+  "actBreak": {
+    "kicker": "A new act",
+    "continue": "On to the next clue"
   }
 }
