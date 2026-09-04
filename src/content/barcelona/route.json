@@ -146,14 +146,19 @@
       "id": "fossar-de-les-moreres",
       "era": "bourbon",
       "name": "Fossar de les Moreres",
-      "answer": "honor",
+      "answer": "1714",
       "accept": {
         "any": [
-          "l'honor",
-          "de l'honor"
+          "september 1714",
+          "11 september 1714",
+          "11 de setembre de 1714",
+          "11 setembre 1714",
+          "11/9/1714",
+          "11.9.1714"
         ],
         "en": [
-          "honour"
+          "september 11 1714",
+          "september 11th 1714"
         ]
       }
     },
@@ -162,14 +167,24 @@
       "id": "el-born-ccm",
       "era": "bourbon",
       "name": "El Born CCM",
-      "answer": "1714",
+      "answer": "ribera",
       "accept": {
         "any": [
-          "1716"
+          "la ribera",
+          "barri de la ribera",
+          "el barri de la ribera",
+          "carrer de la ribera",
+          "c/ de la ribera"
+        ],
+        "en": [
+          "ribera quarter",
+          "the ribera quarter",
+          "ribera neighbourhood",
+          "ribera neighborhood"
         ]
       },
       "verifyOnSite": true,
-      "note": "NEEDS A DECISION. Two problems. (1) The answer is not written anywhere a player can read: nothing on the excavation says \"1714\". It is inferable only because stop 8 just taught it, which makes this a memory puzzle rather than the read-it-off-the-stone kind the rest of the tour uses. (2) El Born CCM has opening hours and closes Mondays, so seeing through the glass at all is not guaranteed. Proposed fix, from docs/clues.md: use the year cast into the old market ironwork instead — outdoors, permanent, legible at any hour. The 1714 material stays in the payoff either way. Need the cast year from on site."
+      "note": "PARKED — not settled. Current draft: the street name along the old Born market (Carrer de la Ribera), the one street that still carries the flattened neighbourhood's name. Emre is not convinced the puzzle adds up; revisit before raising releasedThrough past 8. The excavation-year version was dropped because it needed opening hours and the year is not written anywhere."
     },
     {
       "n": 10,

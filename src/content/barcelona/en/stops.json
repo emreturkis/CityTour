@@ -361,10 +361,10 @@
       "title": "Fossar de les Moreres",
       "where": "1 min · around the apse of the church",
       "visitor": {
-        "clue": "<p>Walk to the bar around the corner that still carries their name — then turn your back on it.</p><p>What you are facing is a graveyard.</p><p><strong>There is an inscription here. It ends by saying that even if the flags are lost, this ground will be the urn of something. Type that last word.</strong></p>"
+        "clue": "<p>Walk to the bar around the corner that still carries their name — then turn your back on it. What you're seeing right now is an old cemetery.</p><p><strong>At the end of the Spanish War of Succession, Barcelona lost the city against Bourbon forces. This sculpture and the inscription commemorates the loss. Which year was it?</strong></p>"
       },
       "local": {
-        "clue": "<p>Their name is on the bar. Go to it, then turn around.</p><p>You know what this is and you know what date it is.</p><p><strong>Last word of the inscription.</strong></p>"
+        "clue": "<p>Their name is on the bar. Go to it, then turn around.</p><p>You know what this is. The <strong>inscription</strong> has the date on it.</p><p><strong>Type the year.</strong></p>"
       },
       "hints": [
         {
@@ -373,24 +373,24 @@
         },
         {
           "l": "What to look at",
-          "t": "The open brick-red square, and the red steel sculpture with the flame burning at the top of it. The inscription is on the sculpture itself. Read it to the end — you want the very last word.",
+          "t": "The open brick-red square, and the red steel sculpture with the flame burning at the top of it. The inscription is on the sculpture itself, and the year is written in it.",
           "map": "Fossar de les Moreres, Barcelona"
         },
         {
           "l": "The answer",
-          "t": "Honor."
+          "t": "1714."
         }
       ],
-      "payoff": "<p><strong>Honor.</strong> The words are Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even losing our flags, it will be the urn of honour.</p><p>In September 1714, after thirteen months of siege, Barcelona fell to the Bourbon army. The city had been told for a year that it could not win, and went on anyway. When the walls came down the defenders were buried here, under the mulberry trees, in a mass grave. The date was the eleventh.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered and the laws, the institutions and the language began to be dismantled. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p>"
+      "payoff": "<p><strong>1714.</strong> Catalans fought against Bourbons even after being abandoned by their allies. They did not give in. After fourteen months of siege, Barcelona fell to the Bourbon army on 11 September 1714. Catalans lost their sovereignty but not their heritage and pride.</p><p>The inscription you see on the small red wall is Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even if we lose our flags, it will be the urn of honour.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered, after which its own laws and institutions were abolished and Catalan was removed from government and the courts. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p>"
     },
     "el-born-ccm": {
-      "title": "El Born CCM",
-      "where": "3 min · answerable from outside · closed Mondays",
+      "title": "The old Born market",
+      "where": "3 min · read from the street",
       "visitor": {
-        "clue": "<p>Walk to the big hall of iron and glass at the top of the Passeig.</p><p><strong>Look through the glass. You are looking at a street plan that stops dead in a single year. Which year?</strong></p>"
+        "clue": "<p>Walk up the Passeig del Born towards the big building of iron and glass at the end. That is El Born CCM, the Centre de Cultura i Memòria. It was built as a market and turned out to be far too big for the job. When they dug into its floor to turn it into a library, they found the streets of the 1700s city underneath.</p><p>The neighbourhood they flattened for the fortress had a name. Walk around the hall: one of the streets along its sides still carries it.</p><p><strong>Type the name of that neighbourhood.</strong></p>"
       },
       "local": {
-        "clue": "<p>They lived two hundred metres away, under the market floor.</p><p><strong>The year the streets under the glass stop. Type it.</strong></p>"
+        "clue": "<p>The barri that came down for the Ciutadella still has its name on one street sign along the old market.</p><p><strong>Type it.</strong></p>"
       },
       "hints": [
         {
@@ -399,15 +399,15 @@
         },
         {
           "l": "What to look at",
-          "t": "You do not need to go inside. Through the glass, below floor level, is an excavated neighbourhood — doorsteps, drains, house walls — and all of it stops at once. You were standing on the answer twenty minutes ago, in the graveyard.",
+          "t": "The street signs on the corners of the hall. One street is named for trade, one for a timber yard, and one for the shore — which is what the whole district was called, because that is where it was.",
           "map": "El Born Centre de Cultura i Memòria, Barcelona"
         },
         {
           "l": "The answer",
-          "t": "1714, the year of the siege — though 1716, when the demolitions started, will do just as well."
+          "t": "Ribera — the sign on the side of the market says Carrer de la Ribera."
         }
       ],
-      "payoff": "<p>It was built as a market in the 1870s, and when they dug it out to make a library they found the neighbourhood underneath — the streets, the doorsteps, the drains, the houses, all of it preserved because it was buried rather than rebuilt.</p><p>It was buried because the winners flattened it. A thousand houses came down so the new fortress would have a clear field of fire, and the people who lived in them were given nothing. The siege ended in 1714; the demolitions ran from 1716.</p>",
+      "payoff": "<p><strong>Ribera.</strong> The shore. From Santa Maria del Mar down to the water was the Ribera, the quarter of the merchants and the trades that had built the church, and a street sign on the side of a market hall is one of the last places the name is still written down.</p><p>Under the floor of the hall is what they found: the streets, the doorsteps, the drains, the houses, all of it preserved because it was buried rather than rebuilt. When the hall is open you can walk in and look down at it.</p><p>It was buried because the winners flattened it. A thousand houses came down so the new fortress would have a clear field of fire, and the people who lived in them were given nothing. The siege ended in 1714; the demolitions ran from 1716.</p>",
       "nearby": [
         {
           "name": "Puertecillo Born",
