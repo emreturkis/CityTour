@@ -265,8 +265,12 @@ async function testScoring(bundle, route) {
     const r = await perfect.submit(s.answer);
     if (!r.ok || r.finished || r.truncated) break;
   }
-  check("a flawless walk scores 100", perfect.score.outOf100 === 100,
-    `got ${perfect.score.outOf100}`);
+  // With a release cap only part of the route is sealed, so a flawless walk of
+  // what exists scores (sealed / total) of 100. It is 100 only once it all ships.
+  const sealedCount = new Set(bundle.sealed.map((b) => b.n)).size;
+  const expectPerfect = Math.round((sealedCount / route.stops.length) * 100);
+  check(`a flawless walk of every sealed stop scores ${expectPerfect}`,
+    perfect.score.outOf100 === expectPerfect, `got ${perfect.score.outOf100}`);
 
   check("counters reset between stops", perfect.score.perStop[2] === 5);
 
@@ -274,7 +278,7 @@ async function testScoring(bundle, route) {
   const carried = load(bundle);
   carried.setScores(perfect.score.perStop);
   check("a restored score is reinstated, not recomputed",
-    carried.score.outOf100 === 100, `got ${carried.score.outOf100}`);
+    carried.score.outOf100 === expectPerfect, `got ${carried.score.outOf100}`);
 }
 
 // --- language resolution --------------------------------------------------

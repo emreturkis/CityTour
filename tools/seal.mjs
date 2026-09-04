@@ -339,6 +339,20 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
   }
   if (!sealable.length) throw new Error(`${lang}: no stop has both prose and an answer`);
 
+  // Release cap. The tour is public before it is finished, so stops past
+  // city.releasedThrough are left out of the bundle entirely — not hidden,
+  // absent — and the player gets the "that's as far as it goes" screen after
+  // the last released stop. Everything is still resolved and spoiler-checked
+  // above, so problems in unreleased stops surface now, not at release.
+  const cap = Number(city.releasedThrough);
+  if (cap >= 1 && !process.env.CITYTOUR_RELEASE_ALL) {
+    const before = sealable.length;
+    sealable.splice(sealable.findIndex((e) => e.stop.n > cap) === -1 ? before : sealable.findIndex((e) => e.stop.n > cap));
+    if (sealable.length < before) {
+      console.log(`    released through stop ${cap}: ${before - sealable.length} finished stop(s) held back (CITYTOUR_RELEASE_ALL=1 to build them)`);
+    }
+  }
+
   const sealed = [];
   let sealedThrough = sealable[0].stop.n;
 

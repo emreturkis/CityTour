@@ -75,5 +75,12 @@
   "author": {
     "instagram": "https://www.instagram.com/emreturkis/",
     "handle": "@emreturkis"
-  }
+  },
+  "_releaseNote": [
+    "The tour is public but only finished this far. Stops after releasedThrough are",
+    "not sealed into the bundle at all — not hidden, absent — so nobody can reach",
+    "them or read them. Raise the number as stops are finished. Set",
+    "CITYTOUR_RELEASE_ALL=1 when building locally to review everything."
+  ],
+  "releasedThrough": 8
 }

@@ -147,8 +147,8 @@
     "earnedOne": "+1 point"
   },
   "truncated": {
-    "title": "That's as far as the tour goes for now.",
-    "body": "Stops {from}–{to} are still being written. Everything up to here works, and your progress is saved."
+    "title": "Thanks for playing up until here.",
+    "body": "The rest of the adventure is not yet ready."
   },
   "feedback": {
     "title": "Was it any good?",
