@@ -41,3 +41,8 @@
 # not be matched by the rule above, hence the separate directory.
 /tours/index.json
   Cache-Control: public, max-age=60, must-revalidate
+
+# The end-of-tour film. Not content-hashed, so a day is as long as it may be
+# cached; it is only fetched once, by someone who has just finished.
+/media/*
+  Cache-Control: public, max-age=86400

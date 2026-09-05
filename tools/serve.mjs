@@ -22,6 +22,7 @@ const TYPES = {
   ".json": "application/json; charset=utf-8",
   ".webp": "image/webp",
   ".png": "image/png",
+  ".mp4": "video/mp4",
   ".jpg": "image/jpeg",
   ".svg": "image/svg+xml",
   ".webmanifest": "application/manifest+json",

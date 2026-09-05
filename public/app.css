@@ -613,3 +613,13 @@ figure.plate .caption { margin: .5rem 0 0; }
 }
 
 .act-break .prose { margin-bottom: 2rem; }
+
+/* --- the end-of-tour film ----------------------------------------------- */
+
+figure.plate.film video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background: #1e1e1e;
+}

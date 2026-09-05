@@ -118,7 +118,14 @@
     "feedback": "Tell me what worked and what didn't",
     "feedbackHint": "Completely optional, and it's the only way this gets better.",
     "contact": "Find me",
-    "again": "Walk it again"
+    "again": "Walk it again",
+    "film": {
+      "src": "media/barcelona-growth.mp4",
+      "title": "Two thousand years in thirty seconds",
+      "caption": "The city you just walked through, redrawn at twenty-nine moments between 150 BC and 2010. The small red block is the Roman town. Everything else grew out of it.",
+      "credit": "Map: Carta Històrica de Barcelona, Museu d’Història de Barcelona (MUHBA), CC BY-NC-SA 4.0",
+      "creditUrl": "https://www.barcelona.cat/museuhistoria/cartahistorica/index.html?lang=en"
+    }
   },
   "offline": {
     "ready": "Ready to walk. You can turn your data off.",
