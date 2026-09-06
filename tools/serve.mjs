@@ -47,10 +47,30 @@ createServer(async (req, res) => {
 
   try {
     const body = await readFile(file);
-    res.writeHead(200, {
+    const headers = {
       "content-type": TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream",
       "cache-control": "no-store",
-    }).end(body);
+      "accept-ranges": "bytes",
+    };
+    // Byte ranges, so <video> can seek and loop here the way it does on
+    // Cloudflare. Without them the browser restarts the file on every seek.
+    const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range ?? "");
+    if (range && body.length) {
+      let start = range[1] === "" ? Math.max(0, body.length - Number(range[2])) : Number(range[1]);
+      let end = range[1] !== "" && range[2] !== "" ? Number(range[2]) : body.length - 1;
+      if (Number.isNaN(start) || Number.isNaN(end) || start > end || start >= body.length) {
+        res.writeHead(416, { "content-range": `bytes */${body.length}` }).end();
+        return;
+      }
+      end = Math.min(end, body.length - 1);
+      res.writeHead(206, {
+        ...headers,
+        "content-range": `bytes ${start}-${end}/${body.length}`,
+        "content-length": end - start + 1,
+      }).end(body.subarray(start, end + 1));
+      return;
+    }
+    res.writeHead(200, { ...headers, "content-length": body.length }).end(body);
   } catch {
     res.writeHead(404, { "content-type": "text/plain" }).end("not found");
   }

@@ -85,8 +85,18 @@ function filmFigure(film) {
   video.autoplay = true;
   video.playsInline = true;
   video.setAttribute("playsinline", "");
-  video.preload = "metadata";
+  video.preload = "auto";                 // fetch the whole file once; then it loops from cache
+  video.disablePictureInPicture = true;
+  video.setAttribute("disableremoteplayback", "");
   if (film.title) video.setAttribute("aria-label", film.title);
+  // Phones pause muted autoplay for all sorts of reasons — low-power mode, a
+  // tab put in the background, autoplay refused until the first touch. Every
+  // one of those is answered the same way: try to play again.
+  const resume = () => { if (video.paused) video.play().catch(() => {}); };
+  video.addEventListener("pause", () => { if (!video.ended) setTimeout(resume, 250); });
+  video.addEventListener("click", resume);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); });
+  document.addEventListener("touchstart", resume, { once: true, passive: true });
   figure.append(video);
   const cap = el("figcaption", "caption", film.caption ?? "");
   let href = null;
