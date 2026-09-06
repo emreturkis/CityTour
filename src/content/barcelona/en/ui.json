@@ -14,6 +14,13 @@
   "welcome": {
     "title": "Barcelona on foot, one clue at a time",
     "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
+    "film": {
+      "src": "media/barcelona-growth.mp4",
+      "title": "Two thousand years in thirty seconds",
+      "caption": "The city this walk goes through, redrawn at twenty-nine moments between 150 BC and 2010. The small red block is the Roman town, which is where you start. Everything else grew out of it.",
+      "credit": "Map: Carta Històrica de Barcelona, Museu d’Història de Barcelona (MUHBA), CC BY-NC-SA 4.0",
+      "creditUrl": "https://www.barcelona.cat/museuhistoria/cartahistorica/index.html?lang=en"
+    },
     "body": [
       "<p>Most people come to this city for a few days, photograph six things, and leave knowing roughly what they knew when they arrived. Not because they don't care. Because nothing tells them. The history is under their feet and nobody points at it.</p>",
       "<p>So this walk points at it. Seventeen places where something actually happened, in the order it happened — from a Roman town of a few thousand people to the anti-aircraft guns on the hill above the city. Real events, real people, and the streets they happened in, most of which you would otherwise walk straight past.</p>",
@@ -118,14 +125,7 @@
     "feedback": "Tell me what worked and what didn't",
     "feedbackHint": "Completely optional, and it's the only way this gets better.",
     "contact": "Find me",
-    "again": "Walk it again",
-    "film": {
-      "src": "media/barcelona-growth.mp4",
-      "title": "Two thousand years in thirty seconds",
-      "caption": "The city you just walked through, redrawn at twenty-nine moments between 150 BC and 2010. The small red block is the Roman town. Everything else grew out of it.",
-      "credit": "Map: Carta Històrica de Barcelona, Museu d’Història de Barcelona (MUHBA), CC BY-NC-SA 4.0",
-      "creditUrl": "https://www.barcelona.cat/museuhistoria/cartahistorica/index.html?lang=en"
-    }
+    "again": "Walk it again"
   },
   "offline": {
     "ready": "Ready to walk. You can turn your data off.",

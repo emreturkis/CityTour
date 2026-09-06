@@ -72,12 +72,46 @@ function paintRail() {
 
 // --- welcome --------------------------------------------------------------
 
+// The film: the whole city as a map growing, 150 BC to now. It is not in the
+// sealed bundle — it is a plain file fetched where it is shown — so with no
+// signal it simply does not play, and nothing else depends on it.
+function filmFigure(film) {
+  const figure = el("figure", "plate film");
+  if (film.title) figure.append(el("span", "plate-label", film.title));
+  const video = el("video");
+  video.src = film.src;
+  video.muted = true;
+  video.loop = true;
+  video.autoplay = true;
+  video.playsInline = true;
+  video.setAttribute("playsinline", "");
+  video.preload = "metadata";
+  if (film.title) video.setAttribute("aria-label", film.title);
+  figure.append(video);
+  const cap = el("figcaption", "caption", film.caption ?? "");
+  let href = null;
+  try {
+    const u = new URL(String(film.creditUrl ?? ""));
+    if (u.protocol === "http:" || u.protocol === "https:") href = u.href;
+  } catch { /* no link */ }
+  if (film.credit) {
+    const credit = href ? el("a", "caption-link", film.credit) : el("span", "credit", film.credit);
+    if (href) { credit.href = href; credit.target = "_blank"; credit.rel = "noopener noreferrer"; }
+    cap.append(text(" "), credit);
+  }
+  figure.append(cap);
+  return figure;
+}
+
 function welcomeScreen(resumeToken) {
   const w = tour.ui.welcome;
   const nodes = [];
 
   nodes.push(el("h1", null, w.title));
   if (w.subtitle) nodes.push(el("p", "subtitle", w.subtitle));
+
+  // The film sits above the first paragraph: the whole idea, before a word of it.
+  if (w.film?.src) nodes.push(filmFigure(w.film));
 
   const body = el("div", "prose");
   for (const para of w.body ?? []) body.insertAdjacentHTML("beforeend", para);
@@ -540,37 +574,7 @@ function endNodes() {
   const nodes = [el("h2", null, end.title ?? "You're standing on the guns.")];
   if (end.body) nodes.push(el("p", "subtitle", end.body));
 
-  // The film: the whole walk again, as a map growing. It is not in the sealed
-  // bundle — it is fetched only here, once, by someone who has finished — so
-  // with no signal it simply does not play, and nothing else depends on it.
-  const film = end.film;
-  if (film?.src) {
-    const figure = el("figure", "plate film");
-    if (film.title) figure.append(el("span", "plate-label", film.title));
-    const video = el("video");
-    video.src = film.src;
-    video.muted = true;
-    video.loop = true;
-    video.autoplay = true;
-    video.playsInline = true;
-    video.setAttribute("playsinline", "");
-    video.preload = "metadata";
-    if (film.title) video.setAttribute("aria-label", film.title);
-    figure.append(video);
-    const cap = el("figcaption", "caption", film.caption ?? "");
-    let href = null;
-    try {
-      const u = new URL(String(film.creditUrl ?? ""));
-      if (u.protocol === "http:" || u.protocol === "https:") href = u.href;
-    } catch { /* no link */ }
-    if (film.credit) {
-      const credit = href ? el("a", "caption-link", film.credit) : el("span", "credit", film.credit);
-      if (href) { credit.href = href; credit.target = "_blank"; credit.rel = "noopener noreferrer"; }
-      cap.append(text(" "), credit);
-    }
-    figure.append(cap);
-    nodes.push(figure);
-  }
+  if (end.film?.src) nodes.push(filmFigure(end.film));
 
   // The score, and enough detail that it means something: a bare number tells
   // you nothing about whether you did well.
