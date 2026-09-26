@@ -21,7 +21,7 @@
     "file": "payoff.placa-nova.mp3",
     "hash": "61618583f4da",
     "seconds": 87,
-    "bytes": 606717
+    "bytes": 608901
   },
   "clue.temple-august.visitor": {
     "file": "clue.temple-august.visitor.mp3",
@@ -39,7 +39,7 @@
     "file": "payoff.temple-august.mp3",
     "hash": "15f50aea92a2",
     "seconds": 73,
-    "bytes": 512133
+    "bytes": 512637
   },
   "clue.placa-del-rei.visitor": {
     "file": "clue.placa-del-rei.visitor.mp3",
@@ -57,13 +57,13 @@
     "file": "payoff.placa-del-rei.mp3",
     "hash": "ac55c9462b00",
     "seconds": 107,
-    "bytes": 747501
+    "bytes": 747333
   },
   "clue.ramon-berenguer.visitor": {
     "file": "clue.ramon-berenguer.visitor.mp3",
     "hash": "41cfa69072df",
-    "seconds": 27,
-    "bytes": 186213
+    "seconds": 21,
+    "bytes": 148245
   },
   "clue.ramon-berenguer.local": {
     "file": "clue.ramon-berenguer.local.mp3",
@@ -315,6 +315,6 @@
     "file": "era.medieval.mp3",
     "hash": "fa41c3b20c5d",
     "seconds": 35,
-    "bytes": 243333
+    "bytes": 244509
   }
 }
