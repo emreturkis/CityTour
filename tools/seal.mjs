@@ -234,6 +234,13 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
     const m = audioManifest[key];
     if (!m) return null;
     if (audioRefs.has(key)) return audioRefs.get(key);
+    // A listed recording that is not on disk (mid re-render, or a partial
+    // commit) costs that screen its narrator, not the build.
+    if (!existsSync(path.join(audioDir, m.file))) {
+      warn(`${lang}: recording ${m.file} is in the audio manifest but not on disk — no narrator for ${key}`);
+      audioRefs.set(key, null);
+      return null;
+    }
     const bytes = await readFile(path.join(audioDir, m.file));
     await mkdir(path.join(OUT, "audio", lang), { recursive: true });
     const common = { type: "audio/mpeg", seconds: m.seconds, bytes: m.bytes };
