@@ -35,7 +35,7 @@ import { fileURLToPath } from "node:url";
 import { normalize } from "../src/lib/normalize.js";
 import { acceptVariants } from "./variants.mjs";
 import {
-  sealJSON, sealWithKey, randomContentKey, exportKey, toB64,
+  sealJSON, sealWithKey, randomContentKey, exportKey, toB64, fromB64,
   PBKDF2_ITERATIONS,
 } from "../src/lib/seal.js";
 
@@ -220,6 +220,45 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
   // per accepted answer variant, and it still cannot spoil its stop.
   const assets = {};
   const imageKeys = new Map();
+
+  // Recordings, from tools/tts.mjs. Sealed like the pictures — under a random
+  // key that rides inside the answer-keyed payload — but written as their own
+  // files and fetched only when the stop is unlocked. Half an hour of speech
+  // does not belong in a bundle that must download before the first clue.
+  // The welcome and the first clue ship in the clear, like their text.
+  const audioDir = path.join(cityDir, lang, "audio");
+  const audioManifest = existsSync(path.join(audioDir, "manifest.json"))
+    ? await readJSON(path.join(audioDir, "manifest.json")) : {};
+  const audioRefs = new Map();
+  const audioRef = async (key, sealed) => {
+    const m = audioManifest[key];
+    if (!m) return null;
+    if (audioRefs.has(key)) return audioRefs.get(key);
+    const bytes = await readFile(path.join(audioDir, m.file));
+    await mkdir(path.join(OUT, "audio", lang), { recursive: true });
+    const common = { type: "audio/mpeg", seconds: m.seconds, bytes: m.bytes };
+    let ref;
+    if (sealed) {
+      const k = await randomContentKey();
+      const blob = await sealWithKey(k, bytes);
+      const file = `audio/${lang}/${key}.${m.hash}.bin`;
+      // Raw: 12-byte IV, then the ciphertext. No JSON, no base64 — it is fetched
+      // as bytes and decrypted as bytes.
+      await writeFile(path.join(OUT, file), Buffer.concat([Buffer.from(fromB64(blob.iv)), Buffer.from(fromB64(blob.data))]));
+      ref = { url: `/tours/${file}`, key: await exportKey(k), ...common };
+    } else {
+      const file = `audio/${lang}/${key}.${m.hash}.mp3`;
+      await writeFile(path.join(OUT, file), bytes);
+      ref = { url: `/tours/${file}`, ...common };
+    }
+    audioRefs.set(key, ref);
+    return ref;
+  };
+  const audioForRegisters = async (prefix, sealed) => {
+    const out = {};
+    for (const r of registers) out[r] = await audioRef(`${prefix}.${r}`, sealed);
+    return Object.values(out).some(Boolean) ? out : null;
+  };
   const sealImage = async (stop, image) => {
     const plate = plates[image.file];
     if (!plate) {
@@ -296,6 +335,13 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       ...(next ? await sealImages(next, "clue") : []),
     ],
     next: next ? cluePanel(next) : null,
+    // What can be listened to from this screen onwards: this stop's history,
+    // the next clue, and the act break if one sits between them.
+    audio: {
+      payoff: await audioRef(`payoff.${entry.stop.id}`, true),
+      next: next ? await audioForRegisters(`clue.${next.stop.id}`, true) : null,
+      era: next && next.stop.era !== entry.stop.era ? await audioRef(`era.${next.stop.era}`, true) : null,
+    },
     final: entry.stop.n === lastStopNumber,
     truncated: !next && entry.stop.n !== lastStopNumber,
   });
@@ -417,6 +463,10 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       total: route.stops.length,
       ui,
       stop1: cluePanel(resolved[0]),
+      audio: {
+        welcome: await audioRef("welcome", false),
+        stop1: await audioForRegisters(`clue.${resolved[0].stop.id}`, false),
+      },
       sealed,
       assets,
     },

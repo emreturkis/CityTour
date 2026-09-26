@@ -1,0 +1,320 @@
+{
+  "welcome": {
+    "file": "welcome.mp3",
+    "hash": "a5b5d71e6b43",
+    "seconds": 162,
+    "bytes": 1136085
+  },
+  "clue.placa-nova.visitor": {
+    "file": "clue.placa-nova.visitor.mp3",
+    "hash": "8fbc42b54b18",
+    "seconds": 23,
+    "bytes": 164373
+  },
+  "clue.placa-nova.local": {
+    "file": "clue.placa-nova.local.mp3",
+    "hash": "77c27ffbb300",
+    "seconds": 22,
+    "bytes": 154461
+  },
+  "payoff.placa-nova": {
+    "file": "payoff.placa-nova.mp3",
+    "hash": "61618583f4da",
+    "seconds": 87,
+    "bytes": 606717
+  },
+  "clue.temple-august.visitor": {
+    "file": "clue.temple-august.visitor.mp3",
+    "hash": "82739feeb75c",
+    "seconds": 64,
+    "bytes": 451653
+  },
+  "clue.temple-august.local": {
+    "file": "clue.temple-august.local.mp3",
+    "hash": "2ac8f6f5f3fb",
+    "seconds": 20,
+    "bytes": 143709
+  },
+  "payoff.temple-august": {
+    "file": "payoff.temple-august.mp3",
+    "hash": "15f50aea92a2",
+    "seconds": 73,
+    "bytes": 512133
+  },
+  "clue.placa-del-rei.visitor": {
+    "file": "clue.placa-del-rei.visitor.mp3",
+    "hash": "aec1cb532a41",
+    "seconds": 36,
+    "bytes": 251229
+  },
+  "clue.placa-del-rei.local": {
+    "file": "clue.placa-del-rei.local.mp3",
+    "hash": "68ce0158d4b2",
+    "seconds": 12,
+    "bytes": 85749
+  },
+  "payoff.placa-del-rei": {
+    "file": "payoff.placa-del-rei.mp3",
+    "hash": "ac55c9462b00",
+    "seconds": 107,
+    "bytes": 747501
+  },
+  "clue.ramon-berenguer.visitor": {
+    "file": "clue.ramon-berenguer.visitor.mp3",
+    "hash": "41cfa69072df",
+    "seconds": 27,
+    "bytes": 186213
+  },
+  "clue.ramon-berenguer.local": {
+    "file": "clue.ramon-berenguer.local.mp3",
+    "hash": "aadb7d61b6c5",
+    "seconds": 15,
+    "bytes": 108765
+  },
+  "payoff.ramon-berenguer": {
+    "file": "payoff.ramon-berenguer.mp3",
+    "hash": "2c518565b13c",
+    "seconds": 59,
+    "bytes": 414189
+  },
+  "clue.carrer-montcada.visitor": {
+    "file": "clue.carrer-montcada.visitor.mp3",
+    "hash": "011e1adf5ea2",
+    "seconds": 35,
+    "bytes": 245013
+  },
+  "clue.carrer-montcada.local": {
+    "file": "clue.carrer-montcada.local.mp3",
+    "hash": "e5203ea89870",
+    "seconds": 20,
+    "bytes": 137157
+  },
+  "payoff.carrer-montcada": {
+    "file": "payoff.carrer-montcada.mp3",
+    "hash": "5ad1bfc09d53",
+    "seconds": 85,
+    "bytes": 595797
+  },
+  "clue.passeig-del-born.visitor": {
+    "file": "clue.passeig-del-born.visitor.mp3",
+    "hash": "01ecda3a1bd6",
+    "seconds": 36,
+    "bytes": 250221
+  },
+  "clue.passeig-del-born.local": {
+    "file": "clue.passeig-del-born.local.mp3",
+    "hash": "700409cdcca0",
+    "seconds": 15,
+    "bytes": 102381
+  },
+  "payoff.passeig-del-born": {
+    "file": "payoff.passeig-del-born.mp3",
+    "hash": "a2f46f2f11ba",
+    "seconds": 33,
+    "bytes": 230901
+  },
+  "clue.santa-maria-del-mar.visitor": {
+    "file": "clue.santa-maria-del-mar.visitor.mp3",
+    "hash": "94551da6d4ee",
+    "seconds": 19,
+    "bytes": 130605
+  },
+  "clue.santa-maria-del-mar.local": {
+    "file": "clue.santa-maria-del-mar.local.mp3",
+    "hash": "d74d14a47770",
+    "seconds": 12,
+    "bytes": 84237
+  },
+  "payoff.santa-maria-del-mar": {
+    "file": "payoff.santa-maria-del-mar.mp3",
+    "hash": "35ddde97a19a",
+    "seconds": 56,
+    "bytes": 392685
+  },
+  "clue.fossar-de-les-moreres.visitor": {
+    "file": "clue.fossar-de-les-moreres.visitor.mp3",
+    "hash": "43b849e6245b",
+    "seconds": 27,
+    "bytes": 192093
+  },
+  "clue.fossar-de-les-moreres.local": {
+    "file": "clue.fossar-de-les-moreres.local.mp3",
+    "hash": "2c0a8e209b44",
+    "seconds": 18,
+    "bytes": 127077
+  },
+  "payoff.fossar-de-les-moreres": {
+    "file": "payoff.fossar-de-les-moreres.mp3",
+    "hash": "7b6931a8172c",
+    "seconds": 88,
+    "bytes": 618477
+  },
+  "clue.el-born-ccm.visitor": {
+    "file": "clue.el-born-ccm.visitor.mp3",
+    "hash": "3db6ceedf9f9",
+    "seconds": 39,
+    "bytes": 271557
+  },
+  "clue.el-born-ccm.local": {
+    "file": "clue.el-born-ccm.local.mp3",
+    "hash": "18e6e36ebf7f",
+    "seconds": 12,
+    "bytes": 87093
+  },
+  "payoff.el-born-ccm": {
+    "file": "payoff.el-born-ccm.mp3",
+    "hash": "30d22ee9d378",
+    "seconds": 49,
+    "bytes": 344469
+  },
+  "clue.parc-de-la-ciutadella.visitor": {
+    "file": "clue.parc-de-la-ciutadella.visitor.mp3",
+    "hash": "e9b52c5dd472",
+    "seconds": 27,
+    "bytes": 186213
+  },
+  "clue.parc-de-la-ciutadella.local": {
+    "file": "clue.parc-de-la-ciutadella.local.mp3",
+    "hash": "31c721f2b186",
+    "seconds": 15,
+    "bytes": 107925
+  },
+  "payoff.parc-de-la-ciutadella": {
+    "file": "payoff.parc-de-la-ciutadella.mp3",
+    "hash": "244d8a9f8b7e",
+    "seconds": 87,
+    "bytes": 607893
+  },
+  "clue.arc-de-triomf.visitor": {
+    "file": "clue.arc-de-triomf.visitor.mp3",
+    "hash": "1d1a8931b8b1",
+    "seconds": 25,
+    "bytes": 175293
+  },
+  "clue.arc-de-triomf.local": {
+    "file": "clue.arc-de-triomf.local.mp3",
+    "hash": "1c88eb1d450a",
+    "seconds": 14,
+    "bytes": 96501
+  },
+  "payoff.arc-de-triomf": {
+    "file": "payoff.arc-de-triomf.mp3",
+    "hash": "5d94bb5d0995",
+    "seconds": 78,
+    "bytes": 548253
+  },
+  "clue.hotel-continental.visitor": {
+    "file": "clue.hotel-continental.visitor.mp3",
+    "hash": "f9b0022f6a22",
+    "seconds": 41,
+    "bytes": 289365
+  },
+  "clue.hotel-continental.local": {
+    "file": "clue.hotel-continental.local.mp3",
+    "hash": "4b4c8a468973",
+    "seconds": 28,
+    "bytes": 198309
+  },
+  "payoff.hotel-continental": {
+    "file": "payoff.hotel-continental.mp3",
+    "hash": "6b4cd470fb09",
+    "seconds": 46,
+    "bytes": 322965
+  },
+  "clue.teatre-poliorama.visitor": {
+    "file": "clue.teatre-poliorama.visitor.mp3",
+    "hash": "0628102aeb3f",
+    "seconds": 35,
+    "bytes": 245853
+  },
+  "clue.teatre-poliorama.local": {
+    "file": "clue.teatre-poliorama.local.mp3",
+    "hash": "02eb02091852",
+    "seconds": 18,
+    "bytes": 129765
+  },
+  "payoff.teatre-poliorama": {
+    "file": "payoff.teatre-poliorama.mp3",
+    "hash": "9cb810c4e764",
+    "seconds": 41,
+    "bytes": 284661
+  },
+  "clue.placa-george-orwell.visitor": {
+    "file": "clue.placa-george-orwell.visitor.mp3",
+    "hash": "c2f046abd4cc",
+    "seconds": 17,
+    "bytes": 116325
+  },
+  "clue.placa-george-orwell.local": {
+    "file": "clue.placa-george-orwell.local.mp3",
+    "hash": "f43d5b6f9250",
+    "seconds": 14,
+    "bytes": 99357
+  },
+  "payoff.placa-george-orwell": {
+    "file": "payoff.placa-george-orwell.mp3",
+    "hash": "47a4c95b5c14",
+    "seconds": 25,
+    "bytes": 178821
+  },
+  "clue.placa-sant-felip-neri.visitor": {
+    "file": "clue.placa-sant-felip-neri.visitor.mp3",
+    "hash": "69819b9d5262",
+    "seconds": 30,
+    "bytes": 207213
+  },
+  "clue.placa-sant-felip-neri.local": {
+    "file": "clue.placa-sant-felip-neri.local.mp3",
+    "hash": "130b2d8d74a5",
+    "seconds": 13,
+    "bytes": 89613
+  },
+  "payoff.placa-sant-felip-neri": {
+    "file": "payoff.placa-sant-felip-neri.mp3",
+    "hash": "dcd4ec2c9f47",
+    "seconds": 49,
+    "bytes": 340437
+  },
+  "clue.sagrada-familia.visitor": {
+    "file": "clue.sagrada-familia.visitor.mp3",
+    "hash": "c7dbf517b2a1",
+    "seconds": 31,
+    "bytes": 220149
+  },
+  "clue.sagrada-familia.local": {
+    "file": "clue.sagrada-familia.local.mp3",
+    "hash": "d9ef2d4fdb71",
+    "seconds": 14,
+    "bytes": 99357
+  },
+  "payoff.sagrada-familia": {
+    "file": "payoff.sagrada-familia.mp3",
+    "hash": "f6c803faa27e",
+    "seconds": 57,
+    "bytes": 399573
+  },
+  "clue.bunkers-del-carmel.visitor": {
+    "file": "clue.bunkers-del-carmel.visitor.mp3",
+    "hash": "382bc16c1e33",
+    "seconds": 43,
+    "bytes": 299613
+  },
+  "clue.bunkers-del-carmel.local": {
+    "file": "clue.bunkers-del-carmel.local.mp3",
+    "hash": "2a76c8c6f9d7",
+    "seconds": 25,
+    "bytes": 178989
+  },
+  "payoff.bunkers-del-carmel": {
+    "file": "payoff.bunkers-del-carmel.mp3",
+    "hash": "1cd478bbbc93",
+    "seconds": 99,
+    "bytes": 691725
+  },
+  "era.medieval": {
+    "file": "era.medieval.mp3",
+    "hash": "fa41c3b20c5d",
+    "seconds": 35,
+    "bytes": 243333
+  }
+}

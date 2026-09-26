@@ -7,7 +7,7 @@
 // playable with the radio off.
 
 import { normalize } from "../lib/normalize.js";
-import { unsealJSON, unsealBytesWithKey, toB64, fromB64 } from "../lib/seal.js";
+import { unsealJSON, unsealBytesWithKey, unsealBinaryWithKey, toB64, fromB64 } from "../lib/seal.js";
 
 const LANG_KEY = "citytour.lang";
 const REGISTER_KEY = "citytour.register";
@@ -419,6 +419,37 @@ export class Tour {
       replayed,
       reachedStop: this.stopNumber ?? this.#unlocked?.n ?? this.total,
     };
+  }
+
+  // The recording for what is on screen, if the author rendered one.
+  // "clue" is the first clue while the player is on stop 1 (shipped in the
+  // clear, like its text) and the next clue from the last unlock after that.
+  audioFor(kind) {
+    const top = this.bundle.audio ?? {};
+    switch (kind) {
+      case "welcome": return top.welcome ?? null;
+      case "clue":
+        if (this.#panel && this.#panel.n === this.bundle.stop1?.n) return top.stop1?.[this.register] ?? null;
+        return this.#unlocked?.audio?.next?.[this.register] ?? null;
+      case "payoff": return this.#unlocked?.audio?.payoff ?? null;
+      case "era": return this.#unlocked?.audio?.era ?? null;
+      default: return null;
+    }
+  }
+
+  // Fetch a recording and, if it is sealed, decrypt it; hand back something an
+  // <audio> element can play. Fetched once per session, then reused.
+  #audioUrls = new Map();
+  async audioObjectUrl(ref) {
+    if (!ref?.url) return null;
+    if (this.#audioUrls.has(ref.url)) return this.#audioUrls.get(ref.url);
+    const res = await fetch(ref.url);
+    if (!res.ok) throw new Error(`audio ${res.status}`);
+    let bytes = new Uint8Array(await res.arrayBuffer());
+    if (ref.key) bytes = await unsealBinaryWithKey(ref.key, bytes);
+    const url = URL.createObjectURL(new Blob([bytes], { type: ref.type ?? "audio/mpeg" }));
+    this.#audioUrls.set(ref.url, url);
+    return url;
   }
 
   // Decrypt the images for the stop just unlocked, in the order the author

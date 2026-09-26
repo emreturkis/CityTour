@@ -12,6 +12,7 @@
     "test": "node tools/selftest.mjs",
     "start": "node tools/serve.mjs",
     "dev": "node tools/seal.mjs && node tools/serve.mjs",
-    "check-links": "node tools/checklinks.mjs"
+    "check-links": "node tools/checklinks.mjs",
+    "tts": "node tools/tts.mjs"
   }
 }

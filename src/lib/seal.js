@@ -96,6 +96,16 @@ export async function unsealJSON(answer, blob) {
   }
 }
 
+// A sealed file on disk: the IV first, the ciphertext after it. Used for the
+// recordings, which are fetched as bytes rather than carried in the bundle.
+export async function unsealBinaryWithKey(b64key, bytes) {
+  const key = await importKey(b64key);
+  const plain = await subtle.decrypt(
+    { name: "AES-GCM", iv: bytes.subarray(0, IV_BYTES) }, key, bytes.subarray(IV_BYTES)
+  );
+  return new Uint8Array(plain);
+}
+
 export async function unsealBytesWithKey(b64key, blob) {
   const key = await importKey(b64key);
   const plain = await subtle.decrypt(

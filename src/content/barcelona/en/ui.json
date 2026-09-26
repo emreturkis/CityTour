@@ -187,7 +187,10 @@
   },
   "audio": {
     "listen": "Listen",
-    "stop": "Stop reading",
-    "_note": "Read aloud with the phone's own voices (Web Speech). Nothing is downloaded and nothing leaves the device."
+    "loading": "Loading…",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "_note": "A recording made at build time (npm run tts) plays when there is one; otherwise the phone's own voice reads the screen. Either way nothing leaves the device."
   }
 }

@@ -46,3 +46,8 @@
 # cached; it is only fetched once, by someone who has just finished.
 /media/*
   Cache-Control: public, max-age=86400
+
+# Recordings carry a content hash in the filename, like the bundles, so they
+# too can be cached forever. Their own directory, for the same reason as above.
+/tours/audio/*
+  Cache-Control: public, max-age=31536000, immutable

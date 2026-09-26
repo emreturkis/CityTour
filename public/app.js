@@ -41,57 +41,126 @@ const text = (s) => document.createTextNode(s);
 
 // --- read aloud -----------------------------------------------------------
 //
-// The phone's own voices, through the Web Speech API. Nothing is downloaded
-// and nothing leaves the device, which keeps the welcome screen's promise
-// intact; where no voice exists the button simply does not appear.
+// A recording made at build time plays when there is one (tools/tts.mjs): the
+// same narrator on every phone. Where there is none, or it cannot be fetched,
+// the phone's own voice reads the screen through the Web Speech API. Either
+// way nothing leaves the device, which keeps the welcome screen's promise.
 
 const speech = globalThis.speechSynthesis ?? null;
+let player = null;                        // the <audio> currently playing, if any
 
 function stopSpeaking() {
   if (speech && (speech.speaking || speech.pending)) speech.cancel();
+  if (player) { player.pause(); player.onended = null; player = null; }
 }
 
 // What gets read: the headings and the running text, in page order. Not the
 // captions, the buttons, or the recommendations — those are for the eyes.
 function readableText(root) {
   const picks = root.querySelectorAll(
-    "h1, h2, .subtitle, .where, .act-kicker, .act-number, .prose > p, .prose > ul > li, .correct, .notice, .rules li, .bullets li, .privacy",
+    "h1, h2, h3, .subtitle, .where, .act-kicker, .act-number, .prose > p, .prose > ul > li, .correct, .notice, .rules li, .start-place, .start-note, .bullets li, .privacy",
   );
-  return [...picks].map((n) => n.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+  // A rule's number is a visual marker, not something to say ("1 You get…").
+  const spoken = (n) => [...n.childNodes].filter((c) => !c.classList?.contains("n")).map((c) => c.textContent).join(" ");
+  return [...picks].map((n) => spoken(n).replace(/\s+/g, " ").trim()).filter(Boolean);
 }
 
 const SPEAKER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
 const STOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
 
-function listenButton() {
-  if (!speech || typeof SpeechSynthesisUtterance === "undefined") return null;
+// Read the screen with the phone's voice. One utterance per paragraph: long
+// single utterances get cut off in some browsers, and Stop lands between
+// sentences. Returns false when there is no voice to do it with.
+function speakScreen(root, onDone) {
+  if (!speech || typeof SpeechSynthesisUtterance === "undefined") return false;
+  const parts = readableText(root);
+  if (!parts.length) return false;
+  let remaining = parts.length;
+  for (const part of parts) {
+    const u = new SpeechSynthesisUtterance(part);
+    u.lang = tour.lang;
+    u.rate = 0.95;
+    u.onend = u.onerror = () => { if (--remaining === 0) onDone(); };
+    speech.speak(u);
+  }
+  return true;
+}
+
+const PAUSE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14"/><path d="M16 5v14"/></svg>';
+const PLAY_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5l12 7-12 7z"/></svg>';
+
+// Listen / Pause / Resume on one button, and a Stop beside it while anything
+// is playing or paused. Returns a group of both, or null with nothing to play.
+function listenButton(kind) {
+  const recording = tour.audioFor?.(kind) ?? null;
+  const canSpeak = !!speech && typeof SpeechSynthesisUtterance !== "undefined";
+  if (!recording && !canSpeak) return null;
   const ui = tour.ui.audio ?? {};
+  const group = el("span", "listen-group");
   const btn = el("button", "listen");
   btn.type = "button";
-  const paint = (on) => {
+  const stop = el("button", "listen listen-stop");
+  stop.type = "button";
+  stop.innerHTML = `${STOP_ICON}<span>${ui.stop ?? "Stop"}</span>`;
+  stop.hidden = true;
+  group.append(btn, stop);
+
+  let state = "off";                      // off | loading | playing | paused
+  let usingSpeech = false;
+  const paint = (next) => {
+    state = next;
+    const on = state !== "off";
     btn.classList.toggle("is-on", on);
     btn.setAttribute("aria-pressed", String(on));
-    btn.innerHTML = `${on ? STOP_ICON : SPEAKER_ICON}<span>${on ? (ui.stop ?? "Stop") : (ui.listen ?? "Listen")}</span>`;
+    const label = state === "loading" ? (ui.loading ?? "Loading…")
+      : state === "playing" ? (ui.pause ?? "Pause")
+      : state === "paused" ? (ui.resume ?? "Resume")
+      : (ui.listen ?? "Listen");
+    const icon = state === "playing" ? PAUSE_ICON : state === "paused" ? PLAY_ICON : SPEAKER_ICON;
+    btn.innerHTML = `${icon}<span>${label}</span>`;
+    stop.hidden = state !== "playing";      // only while there is something to stop
   };
-  paint(false);
-  btn.addEventListener("click", () => {
-    if (btn.classList.contains("is-on")) { stopSpeaking(); paint(false); return; }
-    stopSpeaking();
-    const parts = readableText(btn.closest(".screen") ?? app);
-    if (!parts.length) return;
-    // One utterance per paragraph: long single utterances get cut off in some
-    // browsers, and this also lets Stop land between sentences.
-    let remaining = parts.length;
-    for (const part of parts) {
-      const u = new SpeechSynthesisUtterance(part);
-      u.lang = tour.lang;
-      u.rate = 0.95;
-      u.onend = u.onerror = () => { if (--remaining === 0) paint(false); };
-      speech.speak(u);
+  paint("off");
+
+  const finish = () => { player = null; usingSpeech = false; paint("off"); };
+
+  stop.addEventListener("click", () => { stopSpeaking(); finish(); });
+
+  btn.addEventListener("click", async () => {
+    if (state === "playing") {
+      if (usingSpeech) speech.pause(); else player?.pause();
+      paint("paused");
+      return;
     }
-    paint(true);
+    if (state === "paused") {
+      if (usingSpeech) speech.resume(); else player?.play().catch(() => {});
+      paint("playing");
+      return;
+    }
+    if (state === "loading") return;
+
+    stopSpeaking();
+    const root = btn.closest(".screen") ?? app;
+    if (recording) {
+      paint("loading");
+      try {
+        const url = await tour.audioObjectUrl(recording);
+        if (!btn.isConnected || state !== "loading") return;   // stopped, or screen gone
+        const audio = new Audio(url);
+        audio.onended = () => { if (player === audio) finish(); };
+        player = audio;
+        await audio.play();
+        paint("playing");
+        return;
+      } catch {
+        // No signal, or a blocked fetch: fall through to the phone's voice.
+        player = null;
+      }
+    }
+    if (speakScreen(root, finish)) { usingSpeech = true; paint("playing"); }
+    else finish();
   });
-  return btn;
+  return group;
 }
 
 // A map value is either a link the author pasted in, used exactly as given, or
@@ -175,7 +244,7 @@ function welcomeScreen(resumeToken) {
 
   nodes.push(el("h1", null, w.title));
   if (w.subtitle) nodes.push(el("p", "subtitle", w.subtitle));
-  const listen = listenButton();
+  const listen = listenButton("welcome");
   if (listen) nodes.push(listen);
 
   // The film sits above the first paragraph: the whole idea, before a word of it.
@@ -372,7 +441,7 @@ function actBreakScreen(era) {
   nodes.push(el("p", "act-kicker", ui.kicker ?? "A new act"));
   if (era.act) nodes.push(el("p", "act-number", era.act));
   nodes.push(el("h2", "act-title", era.title ?? ""));
-  const listen = listenButton();
+  const listen = listenButton("era");
   if (listen) nodes.push(listen);
   nodes.push(el("div", "prose", era.intro));
 
@@ -444,7 +513,7 @@ async function clueScreen() {
 
   nodes.push(...stopHeader(clue.n, clue.era, clue.title));
   if (clue.where) nodes.push(el("p", "where", clue.where));
-  const listen = listenButton();
+  const listen = listenButton("clue");
   if (listen) nodes.push(listen);
   const prose = el("div", "prose", clue.clue);
   // A street name the author linked to a map: leave the tour in a new tab,
@@ -578,7 +647,7 @@ async function unlockScreen(result) {
     head.append(el("span", "earned", label));
   }
   nodes.push(head);
-  const listen = listenButton();
+  const listen = listenButton("payoff");
   if (listen) nodes.push(listen);
   // Pictures: then-and-now pairs, and the old city drawn onto today's plan.
   // An image can sit after a particular paragraph of the history ("after": 2)
