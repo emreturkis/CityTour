@@ -17,9 +17,10 @@
   # rather than merely claimed. See the non-negotiables in /CLAUDE.md.
   Permissions-Policy: geolocation=(), camera=(), microphone=(), interest-cohort=()
 
-  # data: is for the plates, which arrive as decrypted data URLs.
+  # data: is for the plates, which arrive as decrypted data URLs; blob: is for
+  # the narrator, which is decrypted in memory and handed to <audio> the same way.
   # connect-src will need the telemetry endpoint added when Phase 5 lands.
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
 
 # The shell is not content-hashed, so it must be revalidated every load.
 /index.html
