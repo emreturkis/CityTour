@@ -28,6 +28,7 @@ const el = (tag, cls, html) => {
 };
 
 const show = (...nodes) => {
+  stopSpeaking();                         // a new screen, so the old one falls silent
   app.replaceChildren();
   const screen = el("div", "screen");
   screen.append(...nodes);
@@ -37,6 +38,61 @@ const show = (...nodes) => {
 };
 
 const text = (s) => document.createTextNode(s);
+
+// --- read aloud -----------------------------------------------------------
+//
+// The phone's own voices, through the Web Speech API. Nothing is downloaded
+// and nothing leaves the device, which keeps the welcome screen's promise
+// intact; where no voice exists the button simply does not appear.
+
+const speech = globalThis.speechSynthesis ?? null;
+
+function stopSpeaking() {
+  if (speech && (speech.speaking || speech.pending)) speech.cancel();
+}
+
+// What gets read: the headings and the running text, in page order. Not the
+// captions, the buttons, or the recommendations — those are for the eyes.
+function readableText(root) {
+  const picks = root.querySelectorAll(
+    "h1, h2, .subtitle, .where, .act-kicker, .act-number, .prose > p, .prose > ul > li, .correct, .notice, .rules li, .bullets li, .privacy",
+  );
+  return [...picks].map((n) => n.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+}
+
+const SPEAKER_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const STOP_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>';
+
+function listenButton() {
+  if (!speech || typeof SpeechSynthesisUtterance === "undefined") return null;
+  const ui = tour.ui.audio ?? {};
+  const btn = el("button", "listen");
+  btn.type = "button";
+  const paint = (on) => {
+    btn.classList.toggle("is-on", on);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.innerHTML = `${on ? STOP_ICON : SPEAKER_ICON}<span>${on ? (ui.stop ?? "Stop") : (ui.listen ?? "Listen")}</span>`;
+  };
+  paint(false);
+  btn.addEventListener("click", () => {
+    if (btn.classList.contains("is-on")) { stopSpeaking(); paint(false); return; }
+    stopSpeaking();
+    const parts = readableText(btn.closest(".screen") ?? app);
+    if (!parts.length) return;
+    // One utterance per paragraph: long single utterances get cut off in some
+    // browsers, and this also lets Stop land between sentences.
+    let remaining = parts.length;
+    for (const part of parts) {
+      const u = new SpeechSynthesisUtterance(part);
+      u.lang = tour.lang;
+      u.rate = 0.95;
+      u.onend = u.onerror = () => { if (--remaining === 0) paint(false); };
+      speech.speak(u);
+    }
+    paint(true);
+  });
+  return btn;
+}
 
 // A map value is either a link the author pasted in, used exactly as given, or
 // a plain place name we turn into a Maps search. Anything that is not http(s)
@@ -119,6 +175,8 @@ function welcomeScreen(resumeToken) {
 
   nodes.push(el("h1", null, w.title));
   if (w.subtitle) nodes.push(el("p", "subtitle", w.subtitle));
+  const listen = listenButton();
+  if (listen) nodes.push(listen);
 
   // The film sits above the first paragraph: the whole idea, before a word of it.
   if (w.film?.src) nodes.push(filmFigure(w.film));
@@ -314,6 +372,8 @@ function actBreakScreen(era) {
   nodes.push(el("p", "act-kicker", ui.kicker ?? "A new act"));
   if (era.act) nodes.push(el("p", "act-number", era.act));
   nodes.push(el("h2", "act-title", era.title ?? ""));
+  const listen = listenButton();
+  if (listen) nodes.push(listen);
   nodes.push(el("div", "prose", era.intro));
 
   const go = el("button", "btn", ui.continue ?? "Continue");
@@ -330,7 +390,51 @@ function actBreakScreen(era) {
 
 // --- clue -----------------------------------------------------------------
 
-function clueScreen() {
+// A picture with its label, caption and source link. Used on the payoff and,
+// for a landmark on the way, on the clue.
+function plateFigure(image) {
+  const figure = el("figure", "plate");
+  if (image.label) figure.append(el("span", "plate-label", image.label));
+  const img = el("img");
+  img.src = image.url;
+  img.alt = image.caption ?? image.label ?? "";
+  img.loading = "lazy";
+  figure.append(img);
+  if (image.caption || image.link) {
+    const cap = el("figcaption", "caption", image.caption ?? "");
+    // A real URL only — never a bare name turned into a Maps search.
+    let href = null;
+    try {
+      const u = new URL(String(image.link ?? ""));
+      if (u.protocol === "http:" || u.protocol === "https:") href = u.href;
+    } catch { /* no link */ }
+    if (href) {
+      const a = el("a", "caption-link", tour.ui.images?.moreInfo ?? "For more info");
+      a.href = href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      cap.append(text(" "), a);
+    }
+    figure.append(cap);
+  }
+  return figure;
+}
+
+// Put each picture after the paragraph it belongs to ("after": 2), inside the
+// prose; return the ones with no paragraph, to go after the whole text.
+// Stacked, never side by side — at phone width a pair side by side is two
+// postage stamps.
+function placePlates(prose, images) {
+  const paras = prose ? [...prose.children] : [];
+  // Walk backwards so earlier insertions do not shift later indices.
+  for (const image of [...images].reverse()) {
+    const at = Number(image.after);
+    if (at >= 1 && at <= paras.length) paras[at - 1].after(plateFigure(image));
+  }
+  return images.filter((image) => !(Number(image.after) >= 1 && Number(image.after) <= paras.length)).map(plateFigure);
+}
+
+async function clueScreen() {
   wrongCount = 0;
   hintsShown = 0;
 
@@ -340,7 +444,19 @@ function clueScreen() {
 
   nodes.push(...stopHeader(clue.n, clue.era, clue.title));
   if (clue.where) nodes.push(el("p", "where", clue.where));
-  nodes.push(el("div", "prose", clue.clue));
+  const listen = listenButton();
+  if (listen) nodes.push(listen);
+  const prose = el("div", "prose", clue.clue);
+  // A street name the author linked to a map: leave the tour in a new tab,
+  // like every other outbound link, so the clue is still there on return.
+  for (const a of prose.querySelectorAll("a[href]")) {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
+  // A landmark on the way, when the author gave one: sealed with the previous
+  // stop, so it is already on the device. Never the answer.
+  const plates = (await tour.plateUrls()).filter((i) => i.in === "clue");
+  nodes.push(prose, ...placePlates(prose, plates));
 
   // --- answer
   const form = el("form", "answer");
@@ -462,39 +578,14 @@ async function unlockScreen(result) {
     head.append(el("span", "earned", label));
   }
   nodes.push(head);
+  const listen = listenButton();
+  if (listen) nodes.push(listen);
   // Pictures: then-and-now pairs, and the old city drawn onto today's plan.
   // An image can sit after a particular paragraph of the history ("after": 2)
   // so it lands beside the sentence it illustrates; otherwise it follows the
   // whole text. Stacked, never side by side — at phone width a pair side by
   // side is two postage stamps.
-  const images = await tour.plateUrls();
-  const figureFor = (image) => {
-    const figure = el("figure", "plate");
-    if (image.label) figure.append(el("span", "plate-label", image.label));
-    const img = el("img");
-    img.src = image.url;
-    img.alt = image.caption ?? image.label ?? "";
-    img.loading = "lazy";
-    figure.append(img);
-    if (image.caption || image.link) {
-      const cap = el("figcaption", "caption", image.caption ?? "");
-      // A real URL only — never a bare name turned into a Maps search.
-      let href = null;
-      try {
-        const u = new URL(String(image.link ?? ""));
-        if (u.protocol === "http:" || u.protocol === "https:") href = u.href;
-      } catch { /* no link */ }
-      if (href) {
-        const a = el("a", "caption-link", tour.ui.images?.moreInfo ?? "For more info");
-        a.href = href;
-        a.target = "_blank";
-        a.rel = "noopener noreferrer";
-        cap.append(text(" "), a);
-      }
-      figure.append(cap);
-    }
-    return figure;
-  };
+  const images = (await tour.plateUrls()).filter((i) => i.in !== "clue");
 
   if (payload.payoff) {
     const prose = el("div", "prose", payload.payoff);
@@ -504,25 +595,27 @@ async function unlockScreen(result) {
       a.target = "_blank";
       a.rel = "noopener noreferrer";
     }
-    const paras = [...prose.children];
-    // Walk backwards so earlier insertions do not shift later indices.
-    for (const image of [...images].reverse()) {
-      const at = Number(image.after);
-      if (at >= 1 && at <= paras.length) paras[at - 1].after(figureFor(image));
-    }
-    nodes.push(prose);
-  }
-  for (const image of images) {
-    const at = Number(image.after);
-    if (!(at >= 1)) nodes.push(figureFor(image));
+    nodes.push(prose, ...placePlates(prose, images));
+  } else {
+    nodes.push(...placePlates(null, images));
   }
 
   // Recommendations sit between the history and the next clue: read while
   // standing still, and still above the button that sends them walking.
+  //
+  // Collapsed by default. The list can be as long as it likes without pushing
+  // the next clue off the screen; a tap opens it. A native <details> does the
+  // toggling, so it works with no script, with a keyboard, and offline.
   if (payload.nearby?.length) {
     const nb = ui.nearby ?? {};
-    nodes.push(el("h3", null, nb.title ?? "While you're here"));
-    const card = el("div", "card");
+    const box = el("details", "card nearby");
+    const summary = el("summary", "nearby-summary");
+    summary.append(el("span", "nearby-title", nb.title ?? "While you're here"));
+    const n = payload.nearby.length;
+    const count = n === 1 ? (nb.countOne ?? "1 place") : (nb.count ?? "{n} places").replace("{n}", n);
+    summary.append(el("span", "nearby-count", count));
+    box.append(summary);
+    const card = el("div", "nearby-body");
     for (const place of payload.nearby) {
       const item = el("div", "place");
       item.append(el("p", "place-name", place.name));
@@ -539,7 +632,8 @@ async function unlockScreen(result) {
       card.append(item);
     }
     if (nb.note) card.append(el("p", "place-disclaimer", nb.note));
-    nodes.push(card);
+    box.append(card);
+    nodes.push(box);
   }
 
   if (result.finished) {

@@ -114,7 +114,7 @@
           "t": "Barcino."
         }
       ],
-      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 15 BC, under the first emperor, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. The first veterans built something modest. This is the rebuild, around the fourth century, when the empire was fortifying its cities and Barcino thickened its walls to eight metres in places. Those walls are why anything survived.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
+      "payoff": "<p><strong>Barcino.</strong> The Romans founded it in 15 BC, under the first emperor, as a place to settle soldiers who had finished their service: a colony of a few thousand people, a little over two thousand years ago. The name is probably not Latin at all: they most likely took it from the Iberians who were already here, and dressed it up as <em>Colonia Iulia Augusta Faventia Paterna Barcino</em>, which is a great deal of name for a town that size.</p><p>The whole city was about three hundred metres across. You could walk out of it in four minutes, and over the next few hours you're going to walk out of it about six times without noticing.</p><p>Now look where the letters are pointing. The two round towers they lead towards, with the gap between them, were the front door — the gate you would have walked through to enter the city, if the city still existed. They are not the original ones. The first veterans built something modest. This is the rebuild, around the fourth century, when the empire was fortifying its cities and Barcino thickened its walls to eight metres in places. Those walls are why anything survived. The street that runs in through the gate today is Carrer del Bisbe, and it is where you go next.</p><p class=\"more\">For more on Roman Barcelona, the city has a good page of its own: <a href=\"https://www.barcelona.cat/en/discoverbcn/history/roman-barcino\">Roman Barcino, at barcelona.cat</a>.</p>",
       "nearby": [
         {
           "name": "L'Àtic",
@@ -137,7 +137,7 @@
       "title": "The top of the hill",
       "where": "3 min · outdoors · free",
       "visitor": {
-        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Go down Carrer del Bisbe until it opens into the square where the two government palaces stand facing each other. Do not cross it. Turn left the moment you arrive, and look for a very short lane. It is easy to miss and easy to walk past twice.</p><p><strong>At number 10, on the very top of the hill, a <span class=\"key\">temple</span> was built for one man: an <span class=\"key\">emperor</span> the city believed had gone to <span class=\"key\">paradise</span>, and was worth worshipping on the summit. His name is on the wall by the door. Type it.</strong></p>"
+        "clue": "<p>Romans put their temples on the high ground. The high ground here is a hill called Mont Tàber, sixteen metres above the sea, and you are about to walk over the top of it without feeling a thing.</p><p>Walk in between the two towers and down Carrer del Bisbe. As you walk, you will pass the Monument to the Heroes of 1809 on your right-hand side, a sculpture of five men. It is not what you are looking for, only something on the way. Keep going until the street opens into the square where the two government palaces stand facing each other. Do not cross it. Turn left the moment you arrive, and look for a very short lane. It is easy to miss and easy to walk past twice.</p><p><strong>At number 10, on the very top of the hill, a <span class=\"key\">temple</span> was built for one man: an <span class=\"key\">emperor</span> the city believed had gone to <span class=\"key\">paradise</span>, and was worth worshipping on the summit. His name is on the wall by the door. Type it.</strong></p>"
       },
       "local": {
         "clue": "<p>Down Bisbe to Sant Jaume, left as you arrive, then the little lane you have walked past a hundred times.</p><p><strong>Number 10. The <span class=\"key\">temple</span> on the summit was for an <span class=\"key\">emperor</span> who had gone to <span class=\"key\">paradise</span>. Name on the wall. Type it.</strong></p>"
@@ -164,6 +164,15 @@
           "kind": "Live music",
           "note": "An old, literally underground hall where they play live music almost every day.",
           "map": "https://maps.app.goo.gl/3ifoTDZDJyCVEKi27"
+        }
+      ],
+      "images": [
+        {
+          "file": "02-heroes-of-1809.webp",
+          "in": "clue",
+          "after": 2,
+          "label": "On the way, not the target",
+          "caption": "The Monument to the Heroes of 1809, on your right-hand side as you walk down Carrer del Bisbe. Walk past it."
         }
       ]
     },
@@ -225,10 +234,10 @@
       "title": "The wall with the chapel on it",
       "where": "3 min · outdoors",
       "visitor": {
-        "clue": "<p>Walk around the Capella de Santa Àgata — the chapel on the right of the courtyard you were just standing in — and look at what she is standing on.</p><p><strong>In the square below the wall, a man sits on a horse. He is the reason this square has the name it has. Give me his name.</strong></p>"
+        "clue": "<p>Go to the other side of the Capella de Santa Àgata — the chapel on the right of the courtyard you were just standing in. Seen from there, she is standing on something. Look at what.</p><p><strong>In the square below the wall, a man sits on a horse. He is the reason this square has the name it has. Give me his name.</strong></p>"
       },
       "local": {
-        "clue": "<p>Round the Capella de Santa Àgata, and there she is on top of eight metres of fourth-century wall.</p><p><strong>The man on the horse. Name.</strong></p>"
+        "clue": "<p>Go round to the other side of the Capella de Santa Àgata, and there she is on top of eight metres of fourth-century wall.</p><p><strong>The man on the horse. Name.</strong></p>"
       },
       "hints": [
         {
@@ -251,10 +260,10 @@
       "title": "Carrer de Montcada",
       "where": "7 min · a street to walk down rather than stand in",
       "visitor": {
-        "clue": "<p>Cross the avenue. On the far side the streets stop being Roman and start being medieval, which means they are named after whatever was made in them: silversmiths, blanket-makers, hatters.</p><p>Walk down Carrer de Montcada. The palaces on both sides belonged to merchants who made their fortunes at sea. Keep going until the street ends.</p><p><strong>Down there, find the street named for the men who made hats. Type its name.</strong></p>"
+        "clue": "<p>Cross the avenue. On the far side the streets stop being Roman and start being medieval, which means they are named after whatever was made in them: silversmiths, blanket-makers, hatters.</p><p>Walk down <a href=\"https://maps.app.goo.gl/1kLPpd7xXCCtKqN47\">Carrer de Montcada</a>. The palaces on both sides belonged to merchants who made their fortunes at sea. Keep going until the street ends.</p><p><strong>Down there, find the street named for the men who made hats. Type its name.</strong></p>"
       },
       "local": {
-        "clue": "<p>Cross Laietana — the 1908 scar. Remember it, it comes back.</p><p>Down Montcada, past the palaces, out at the bottom.</p><p><strong>The street named for the hatters. Type it.</strong></p>"
+        "clue": "<p>Cross Laietana — the 1908 scar. Remember it, it comes back.</p><p>Down <a href=\"https://maps.app.goo.gl/1kLPpd7xXCCtKqN47\">Montcada</a>, past the palaces, out at the bottom.</p><p><strong>The street named for the hatters. Type it.</strong></p>"
       },
       "hints": [
         {
@@ -361,10 +370,10 @@
       "title": "Fossar de les Moreres",
       "where": "1 min · around the apse of the church",
       "visitor": {
-        "clue": "<p>Walk to the bar around the corner that still carries their name — then turn your back on it. What you're seeing right now is an old cemetery.</p><p><strong>At the end of the Spanish War of Succession, Barcelona lost the city against Bourbon forces. This sculpture and the inscription commemorates the loss. Which year was it?</strong></p>"
+        "clue": "<p>Walk to the bar around the corner called Bastaix — the porters’ name, still on a sign — then turn your back on it. What you're seeing right now is an old cemetery.</p><p><strong>At the end of the Spanish War of Succession, Barcelona lost the city against Bourbon forces. This sculpture and the inscription commemorates the loss. Which year was it?</strong></p>"
       },
       "local": {
-        "clue": "<p>Their name is on the bar. Go to it, then turn around.</p><p>You know what this is. The <strong>inscription</strong> has the date on it.</p><p><strong>Type the year.</strong></p>"
+        "clue": "<p>Their name is on the bar: Bastaix. Go to it, then turn around.</p><p>You know what this is. The <strong>inscription</strong> has the date on it.</p><p><strong>Type the year.</strong></p>"
       },
       "hints": [
         {

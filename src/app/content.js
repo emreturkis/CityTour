@@ -437,6 +437,7 @@ export class Tour {
           caption: ref.caption ?? null,
           after: ref.after ?? null,
           link: ref.link ?? null,
+          in: ref.in === "clue" ? "clue" : "payoff",
         });
       } catch {
         // A single bad asset must not take the payoff down with it.

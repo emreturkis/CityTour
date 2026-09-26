@@ -132,3 +132,10 @@ Four events, no identifiers: `start`, `attempt {stop, input, ok}`, `hint {stop, 
 - Content is `src/content/<city>/`: `route.json` (the chain, language-independent)
   and `<lang>/stops.json` + `<lang>/ui.json` (prose). A new language is those two
   files and no code change; gaps fall back to `defaultLanguage` at build time.
+- **Editing prose: never patch a sentence in isolation.** Before changing any part of
+  a paragraph, read the whole paragraph, then read the result as a whole. Pronouns and
+  references ("they", "it", "this") bind to the sentence before them, so a sentence
+  dropped into the middle of a paragraph silently rewires what the next one refers
+  to. If a new sentence has to go somewhere, put it where its neighbours still make
+  sense — usually the end of the paragraph — and print the finished paragraph back
+  to check it before building.

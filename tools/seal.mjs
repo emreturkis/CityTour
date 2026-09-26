@@ -244,11 +244,15 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       // Somewhere to read more — a source, ideally. Rendered as a link under
       // the caption, opening in a new tab like every other outbound link.
       link: image.link ?? null,
+      // "clue": shown on the stop's clue screen, before it is answered — a
+      // landmark to walk past, never the answer. Anything else: on the payoff.
+      in: image.in === "clue" ? "clue" : "payoff",
     };
   };
-  const sealImages = async (entry) => {
+  const sealImages = async (entry, where) => {
     const refs = [];
     for (const image of entry.prose.images ?? []) {
+      if ((image.in === "clue" ? "clue" : "payoff") !== where) continue;
       const ref = await sealImage(entry.stop, image);
       if (ref) refs.push(ref);
     }
@@ -285,7 +289,12 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
     era: entry.stop.era,
     payoff: entry.prose.payoff,
     nearby: entry.prose.nearby ?? [],
-    images: await sealImages(entry),
+    // The next stop's clue is shown on this screen, so its pictures are sealed
+    // here too, under this stop's answer — the same door the clue text is behind.
+    images: [
+      ...await sealImages(entry, "payoff"),
+      ...(next ? await sealImages(next, "clue") : []),
+    ],
     next: next ? cluePanel(next) : null,
     final: entry.stop.n === lastStopNumber,
     truncated: !next && entry.stop.n !== lastStopNumber,
@@ -312,6 +321,18 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
       : [];
     checkSpoilers(entry.stop, entry.prose, entry.keys, registers,
       prose.eras?.[entry.stop.era], alsoVisible);
+
+    // A picture on the clue is seen before the stop is answered, so its words
+    // are checked like the clue's own. And the first clue ships in the clear,
+    // with no earlier stop to seal a picture under, so it cannot have one.
+    for (const image of entry.prose.images ?? []) {
+      if (image.in !== "clue") continue;
+      if (i === 0) { warn(`stop ${entry.stop.n}: a clue picture cannot be sealed on the first stop — skipped`); continue; }
+      const text = [image.label, image.caption].filter(Boolean).join(" ");
+      for (const key of entry.keys) {
+        if (containsKey(text, key)) warn(`stop ${entry.stop.n}: clue picture "${image.file}" gives away the answer "${key}"`);
+      }
+    }
 
     // Stop n's unlock screen shows its recommendations AND stop n+1's clue, at
     // the same moment, before n+1 has been answered. So a recommendation must

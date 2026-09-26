@@ -57,7 +57,7 @@
     "practical": [
       "About three and a half hours of walking. It splits neatly into two halves if you would rather do it over two days.",
       "Everything is already downloaded. It works with no signal at all, which matters in the Gothic Quarter.",
-      "Stuck is fine. Every stop has hints, and the last one just tells you the answer."
+      "Stuck is fine. Every stop has hints, and the last one just tells you the answer. Improvising is fine too: a search engine, a map app, a reverse image search — anything you would use anyway."
     ],
     "privacy": "It's free. Nothing to buy, no ads, nobody to sign up to. No account, no location tracking, no cookies — nothing you do here is recorded against you, because nothing here knows who you are.",
     "start": "Start walking",
@@ -104,7 +104,9 @@
   "nearby": {
     "title": "While you're here",
     "note": "Places I actually like, within a couple of minutes of where you're standing. Nobody paid to be on this list.",
-    "map": "Google Maps"
+    "map": "Google Maps",
+    "count": "{n} places",
+    "countOne": "1 place"
   },
   "progress": {
     "stopOf": "Stop {n}",
@@ -182,5 +184,10 @@
   "actBreak": {
     "kicker": "A new act",
     "continue": "On to the next clue"
+  },
+  "audio": {
+    "listen": "Listen",
+    "stop": "Stop reading",
+    "_note": "Read aloud with the phone's own voices (Web Speech). Nothing is downloaded and nothing leaves the device."
   }
 }
