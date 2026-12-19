@@ -4,3 +4,6 @@ node_modules/
 # Never hand-edited, so never committed.
 public/tours/
 public/js/
+
+# Local wrangler dev state.
+.wrangler/
