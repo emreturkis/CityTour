@@ -647,14 +647,6 @@ async function unlockScreen(result) {
     head.append(el("span", "earned", label));
   }
   nodes.push(head);
-  // A stop that ends a day of walking says so straight under "Correct.", before
-  // the history, so nobody reads on expecting another clue.
-  if (payload.dayEnd?.title) {
-    const day = el("div", "notice day-end");
-    day.append(el("strong", null, payload.dayEnd.title));
-    if (payload.dayEnd.body) day.append(text(" " + payload.dayEnd.body));
-    nodes.push(day);
-  }
   const listen = listenButton("payoff");
   if (listen) nodes.push(listen);
   // Pictures: then-and-now pairs, and the old city drawn onto today's plan.
@@ -713,8 +705,20 @@ async function unlockScreen(result) {
     nodes.push(box);
   }
 
+  // A stop that ends a day of walking says so after its history, where the
+  // next clue would otherwise be. It stands in for the "not yet ready" notice
+  // too: one closing message on the page, not two that talk over each other.
+  if (payload.dayEnd?.title) {
+    const day = el("div", "notice day-end");
+    day.append(el("strong", null, payload.dayEnd.title));
+    if (payload.dayEnd.body) day.append(text(" " + payload.dayEnd.body));
+    nodes.push(day);
+  }
+
   if (result.finished) {
     nodes.push(...endNodes());
+  } else if (result.truncated && payload.dayEnd?.title) {
+    // Said above.
   } else if (result.truncated) {
     // The written stops ran out. This is not the end of the tour and must not
     // look like it. Copy lives in ui.json like everything else the player reads.
