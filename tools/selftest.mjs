@@ -50,7 +50,7 @@ function testNormalization() {
 
 // --- the chain ------------------------------------------------------------
 
-async function testChain(bundle, route) {
+async function testChain(bundle, route, stopsProse) {
   console.log("\nthe chain");
 
   const answerFor = (n) => route.stops.find((s) => s.n === n)?.answer;
@@ -81,6 +81,9 @@ async function testChain(bundle, route) {
     if (!result.ok) { bad(`stop ${n}: "${answer}" unlocks`); break; }
     ok(`stop ${n}: "${answer}" unlocks`);
     check(`stop ${n}: payoff arrives with the unlock`, !!result.unlocked.payoff);
+    if (stopsProse?.stops?.[route.stops[n - 1].id]?.dayEnd) {
+      check(`stop ${n}: end-of-day notice arrives with the unlock`, !!result.unlocked.dayEnd?.title);
+    }
     last = result;
     if (result.finished || result.truncated) break;
     check(`stop ${n}: next clue arrives with it`, !!result.unlocked.next);
@@ -310,7 +313,10 @@ async function main() {
   for (const lang of city.languages) {
     console.log(`\n--- bundle: ${lang.lang} (sealed through stop ${lang.sealedThrough}) ---`);
     const bundle = await readJSON(path.join(OUT, lang.file));
-    await testChain(bundle, route);
+    // Prose that defines a day's end, in this language or the fallback.
+    const prosePath = (l) => path.join(ROOT, "src", "content", city.id, l, "stops.json");
+    const stopsProse = await readJSON(prosePath(lang.lang)).catch(() => readJSON(prosePath("en")));
+    await testChain(bundle, route, stopsProse);
     await testVariants(bundle, route);
     await testResume(bundle, route);
     await testProgress(bundle, route);

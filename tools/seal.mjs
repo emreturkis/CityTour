@@ -115,6 +115,9 @@ function resolveProse(id, stop, lang, prose, fallback, registers) {
     // Recommendations fall back to the default language like everything else,
     // so a translation only has to restate them if it wants different ones.
     nearby: pick((s) => s?.nearby) ?? [],
+    // Where a day of walking ends, the notice that says so. Only the stop that
+    // ends a day has one.
+    dayEnd: pick((s) => s?.dayEnd) ?? null,
   };
 
   for (const r of registers) {
@@ -335,6 +338,7 @@ async function buildLanguage(city, route, lang, cityDir, plates, fallbackProse) 
     era: entry.stop.era,
     payoff: entry.prose.payoff,
     nearby: entry.prose.nearby ?? [],
+    dayEnd: entry.prose.dayEnd ?? null,
     // The next stop's clue is shown on this screen, so its pictures are sealed
     // here too, under this stop's answer — the same door the clue text is behind.
     images: [
