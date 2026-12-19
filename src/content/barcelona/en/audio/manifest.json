@@ -167,24 +167,6 @@
     "seconds": 14,
     "bytes": 96501
   },
-  "payoff.arc-de-triomf": {
-    "file": "payoff.arc-de-triomf.mp3",
-    "hash": "5d94bb5d0995",
-    "seconds": 78,
-    "bytes": 548253
-  },
-  "clue.hotel-continental.visitor": {
-    "file": "clue.hotel-continental.visitor.mp3",
-    "hash": "f9b0022f6a22",
-    "seconds": 41,
-    "bytes": 289365
-  },
-  "clue.hotel-continental.local": {
-    "file": "clue.hotel-continental.local.mp3",
-    "hash": "4b4c8a468973",
-    "seconds": 28,
-    "bytes": 198309
-  },
   "payoff.hotel-continental": {
     "file": "payoff.hotel-continental.mp3",
     "hash": "6b4cd470fb09",
@@ -238,48 +220,6 @@
     "hash": "130b2d8d74a5",
     "seconds": 13,
     "bytes": 89613
-  },
-  "payoff.placa-sant-felip-neri": {
-    "file": "payoff.placa-sant-felip-neri.mp3",
-    "hash": "dcd4ec2c9f47",
-    "seconds": 49,
-    "bytes": 340437
-  },
-  "clue.sagrada-familia.visitor": {
-    "file": "clue.sagrada-familia.visitor.mp3",
-    "hash": "c7dbf517b2a1",
-    "seconds": 31,
-    "bytes": 220149
-  },
-  "clue.sagrada-familia.local": {
-    "file": "clue.sagrada-familia.local.mp3",
-    "hash": "d9ef2d4fdb71",
-    "seconds": 14,
-    "bytes": 99357
-  },
-  "payoff.sagrada-familia": {
-    "file": "payoff.sagrada-familia.mp3",
-    "hash": "f6c803faa27e",
-    "seconds": 57,
-    "bytes": 399573
-  },
-  "clue.bunkers-del-carmel.visitor": {
-    "file": "clue.bunkers-del-carmel.visitor.mp3",
-    "hash": "382bc16c1e33",
-    "seconds": 43,
-    "bytes": 299613
-  },
-  "clue.bunkers-del-carmel.local": {
-    "file": "clue.bunkers-del-carmel.local.mp3",
-    "hash": "2a76c8c6f9d7",
-    "seconds": 25,
-    "bytes": 178989
-  },
-  "payoff.bunkers-del-carmel": {
-    "file": "payoff.bunkers-del-carmel.mp3",
-    "hash": "1cd478bbbc93",
-    "seconds": 99,
-    "bytes": 691725
   },
   "era.medieval": {
     "file": "era.medieval.mp3",

@@ -165,7 +165,7 @@ The tour must work with the radio off. Signal in the Gothic Quarter is poor and
 half the players will be roaming.
 
 - Service worker precaches the shell and the language bundle on first load.
-- Plates inline as base64 WebP inside the sealed payloads. ~100KB each; sixteen
+- Plates inline as base64 WebP inside the sealed payloads. ~100KB each; seventeen
   lands under 2MB, which is one photo's worth of a tourist's data plan.
 - Cache decrypted payloads locally so revisiting stop 4 doesn't re-derive. This
   only ever exposes what the player has already earned.
@@ -203,7 +203,7 @@ Each phase is playable. Nothing needs the phase after it.
 2. **Walk it.** Take the three sealed stops to Plaça Nova with someone who doesn't
    know the answers. Two clues will get rewritten before Plaça del Rei. Do this
    *before* writing the other fourteen.
-3. **Fill in the content.** Sixteen stops, both registers, restructured so the
+3. **Fill in the content.** Seventeen stops, both registers, restructured so the
    history sits on the previous stop's unlock screen. Confirm the four flagged
    answers on foot while you're out there.
 4. **Offline and resume.** Service worker, manifest, home-screen prompt, resume

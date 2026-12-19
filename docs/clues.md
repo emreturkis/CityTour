@@ -1,10 +1,24 @@
 # Clues
 
-Every clue text, both registers. Sixteen stops. This is the source the eventual
+Every clue text, both registers. Seventeen stops. This is the source the eventual
 `src/stops.json` is written from.
 
 Route reasoning is in `route.md`. Answers appear in full below — this file must
 never leave a private repo.
+
+
+> **Current order (2026-12-19) — supersedes the numbering below.** The tour is two
+> days. Day 1 is stops 01–08 as written, ending at the Fossar. El Born CCM was
+> removed (its 1716 fact now opens the Ciutadella clue). Day 2 is told around
+> Gaudí's death and runs in date order with no backtracking:
+> 09 Ciutadella → 10 Arc de Triomf → **11 Gran Via 665**, the centenary plaque where
+> the number 30 tram (Arc de Triomf–Plaça de Catalunya) hit Gaudí on 7 June 1926;
+> answer *Santa Creu*, the hospital he died in, verify wording on site →
+> 12 Sagrada Família (his tomb; Mallorca staircase now in its payoff) →
+> 13 Hotel Continental → 14 Poliorama → 15 Plaça George Orwell →
+> 16 Sant Felip Neri (the church Gaudí was walking to) → 17 Bunkers.
+> Casa Batlló is now only an optional detour in stop 13's hint.
+> `src/content/barcelona/en/stops.json` is the source of truth for the prose.
 
 ---
 

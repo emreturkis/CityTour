@@ -392,7 +392,7 @@
       ],
       "dayEnd": {
         "title": "That's the end of day one.",
-        "body": "Stop here for today. Day two starts at the Sagrada Família."
+        "body": "Stop here for today. Day two starts right here at the Fossar: the next clue walks you east from this square."
       },
       "payoff": "<p><strong>1714.</strong> Catalans fought against Bourbons even after being abandoned by their allies. They did not give in. After fourteen months of siege, Barcelona fell to the Bourbon army on 11 September 1714. Catalans lost their sovereignty but not their heritage and pride.</p><p>The inscription you see on the small red wall is Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even if we lose our flags, it will be the urn of honour.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered, after which its own laws and institutions were abolished and Catalan was removed from government and the courts. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p>"
     },
@@ -454,21 +454,47 @@
           "t": "1888."
         }
       ],
-      "payoff": "<p>Lluís Companys, whose name you just walked the length of, was the president of Catalonia. He was arrested in France, handed to Franco, and shot at Montjuïc castle in 1940.</p><p>The arch was the front door of the World's Fair: the moment this city stopped being a garrison town and started selling itself. The frieze shows Barcelona receiving the nations.</p><p>Everything the fair promised got built in the forty years after it, in the grid north of the old city — straight streets with their corners cut off at forty-five degrees, drawn by Cerdà in 1859 for a traffic that had not been invented yet. New money, new district, new architecture, and a bourgeoisie competing facade by facade.</p><p>Walk down Passeig de Gràcia and look right at number 43 as you pass. A house with almost no straight lines in it: the roof is the scaled back of a dragon and the turret is the lance driven into it, the balconies are masks or skulls depending who you ask, and everyone calls it the house of bones. Its neighbours hired rival architects to out-do it, which is why the block is called the block of discord. Don't stop. You'll meet the man who built it again at the end of the day.</p>"
+      "payoff": "<p>Lluís Companys, whose name you just walked the length of, was the president of Catalonia. He was arrested in France, handed to Franco, and shot at Montjuïc castle in 1940.</p><p>The arch was the front door of the World's Fair: the moment this city stopped being a garrison town and started selling itself. The frieze shows Barcelona receiving the nations.</p><p>Everything the fair promised got built in the forty years after it, in the grid north of the old city — straight streets with their corners cut off at forty-five degrees, drawn by Cerdà in 1859 for a traffic that had not been invented yet. New money, new district, new architecture, and a bourgeoisie competing facade by facade.</p><p>The most famous of the architects who built that new city was still at work nearly forty years after the fair: an old man in a shabby suit who lived in his workshop and walked across the grid to church every evening.</p>"
     },
-    "hotel-continental": {
-      "title": "A hotel on the Rambla",
-      "where": "La Rambla 138 · 15 min, metro then on foot",
+    "gaudi-plaque": {
+      "title": "Gran Via 665",
+      "where": "8 min · on the Gran Via · read from the street",
       "visitor": {
-        "clue": "<p>That house went up in 1906. Thirty years later the city that built it went to war with itself.</p><p>One of the most famous writers in the world came to support that revolution. He was shot through the throat at the front and survived, went home, and wrote two books — one of which is the reason we all have a word for a world where fascism has won and people are crushed under a vicious dictatorship. I wonder where he got the idea.</p><p><strong>Find his name. Then find the hotel on La Rambla where his wife stayed while he was at the front, and type its name.</strong></p>"
+        "clue": "<p>Walk up Passeig de Sant Joan to the Gran Via and turn left. Outside number 665, between Carrer de Bailèn and Carrer de Girona, the city put up a plaque in June 2026, a hundred years to the day after something happened on this spot.</p><p><strong>Read it. It names the hospital he died in three days later. Type the hospital's name.</strong></p>"
       },
       "local": {
-        "clue": "<p>1906 money. Thirty years later the same city was shooting at itself. An Englishman came for the revolution, took a bullet through the throat at Huesca that missed the carotid by a millimetre, went home and gave us the adjective.</p><p><strong>Not his square — not yet. The hotel on the Rambla where Eileen waited. Name it.</strong></p>"
+        "clue": "<p>Up Sant Joan, left on the Gran Via, outside 665: the plaque from June.</p><p><strong>Where did he die three days later? Name the hospital.</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "Metro to Plaça de Catalunya, then start down La Rambla. It is at number 138, near the top, on the right as you walk down towards the sea."
+          "t": "From the arch, walk up Passeig de Sant Joan to the Gran Via and turn left. Outside Gran Via de les Corts Catalanes 665, between Carrer de Bailèn and Carrer de Girona. About eight minutes."
+        },
+        {
+          "l": "What to look at",
+          "t": "The centenary plaque, put up on 7 June 2026. It says what happened at this spot in 1926 and where he was taken afterwards.",
+          "map": "Gran Via de les Corts Catalanes 665, Barcelona"
+        },
+        {
+          "l": "The answer",
+          "t": "Santa Creu: the old Hospital de la Santa Creu, in the Raval."
+        }
+      ],
+      "payoff": "<p><strong>Santa Creu.</strong> At about six in the evening on 7 June 1926, Antoni Gaudí, seventy-three, was crossing the Gran Via here on his way to church. He stepped back to avoid one tram and was hit by another: the number 30, the line that ran from the Arc de Triomf you just left to Plaça de Catalunya.</p><p>He carried no papers and was dressed so shabbily that nobody knew who he was. A civil guard and two passers-by tried to stop a taxi four times, and four times the driver refused to take what looked like a bleeding beggar. He ended up in the Santa Creu, the old hospital for the poor in the Raval, and was not found by his friends until around midnight. He died there on 10 June.</p><p>The city that had ignored him in the street turned out for his funeral in a crowd that followed the coffin from the hospital to the cathedral and on to the church he had spent forty-three years building. He is buried in its crypt. Go and see it.</p>"
+    },
+    "hotel-continental": {
+      "title": "A hotel on the Rambla",
+      "where": "La Rambla 138 · 20 min, metro then on foot",
+      "visitor": {
+        "clue": "<p>Go back to that July. The fire in the crypt was one of hundreds in the first days of a civil war, and within months people were coming from all over the world to fight in it.</p><p>One of the most famous writers in the world was among them. He was shot through the throat at the front and survived, went home, and wrote two books — one of which is the reason we all have a word for a world where fascism has won and people are crushed under a vicious dictatorship. I wonder where he got the idea.</p><p><strong>Find his name. Then find the hotel on La Rambla where his wife stayed while he was at the front, and type its name.</strong></p>"
+      },
+      "local": {
+        "clue": "<p>That July the city started shooting at itself. An Englishman came for the revolution, took a bullet through the throat at Huesca that missed the carotid by a millimetre, went home and gave us the adjective.</p><p><strong>Not his square — not yet. The hotel on the Rambla where Eileen waited. Name it.</strong></p>"
+      },
+      "hints": [
+        {
+          "l": "Where to stand",
+          "t": "L2 from Sagrada Família to Passeig de Gràcia, then walk down to Plaça de Catalunya and onto La Rambla. It is at number 138, near the top, on the right as you walk down towards the sea. With twenty minutes to spare, take the L5 to Diagonal instead and walk the length of Passeig de Gràcia: La Pedrera and Casa Batlló, at number 43, are both his."
         },
         {
           "l": "What to look at",
@@ -558,21 +584,21 @@
           "t": "Forty-two."
         }
       ],
-      "payoff": "<p>In January 1938 Italian aircraft flying for Franco bombed the city for three days. One bomb fell here. People ran out to help, and a second bomb fell on the people helping. Barcelona has been offered the chance to repair that wall many times and has refused every time.</p><p>Barcelona chose to leave that wall broken. Now go and look at the thing it has spent a hundred and forty-four years choosing to finish.</p><p><strong>Before you go on:</strong> the tour ends on a hilltop whose gates close at 19:30 in summer and 17:30 in winter. If you are anywhere near that, stop here and do the last two stops another day — the link at the bottom of this screen will bring you back to exactly this point.</p>"
+      "payoff": "<p>In January 1938 Italian aircraft flying for Franco bombed the city for three days. One bomb fell here. People ran out to help, and a second bomb fell on the people helping. Barcelona has been offered the chance to repair that wall many times and has refused every time.</p><p>This is also the church Gaudí was walking to on the evening the tram hit him. He came here to pray every day, all the way from the Sagrada Família on foot.</p><p><strong>Before you go on:</strong> the tour ends on a hilltop whose gates close at 19:30 in summer and 17:30 in winter. If you are anywhere near that, stop here and do the last stop another day — the link at the bottom of this screen will bring you back to exactly this point.</p>"
     },
     "sagrada-familia": {
       "title": "Sagrada Família",
-      "where": "20 min by metro · from the street · no ticket",
+      "where": "25 min on foot, or 2 stops on the L2 · from the street · no ticket",
       "visitor": {
-        "clue": "<p>Take the metro. You know the building; everybody does. It's by the same man whose dragon-backed house you walked past on Passeig de Gràcia this afternoon.</p><p><strong>Go round to the harsh, angular facade — the one that looks nothing like the other. Somewhere on it is a grid of sixteen numbers. Every row, every column and both diagonals add up to the same total. What is it?</strong></p>"
+        "clue": "<p>Walk up to it, about twenty-five minutes, or take the L2 two stops from Tetuan. You know the building; everybody does.</p><p><strong>Go round to the harsh, angular facade — the one that looks nothing like the other. Somewhere on it is a grid of sixteen numbers. Every row, every column and both diagonals add up to the same total. What is it?</strong></p>"
       },
       "local": {
-        "clue": "<p>The wall stays broken. This one gets finished.</p><p><strong>Subirachs' square, on the Passion facade. Sixteen numbers. Give me the total.</strong></p>"
+        "clue": "<p>Where they buried him.</p><p><strong>Subirachs' square, on the Passion facade. Sixteen numbers. Give me the total.</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "Metro from Jaume I or Urquinaona, about twenty minutes. Come out and walk around to the western side — the harsh, angular, bony facade, not the crowded organic one."
+          "t": "Up Carrer de Bailèn to Carrer de Mallorca, then right along Mallorca to the church, about twenty-five minutes. Or the L2 from Tetuan, two stops. Walk around to the western side, on Carrer de Sardenya — the harsh, angular, bony facade, not the crowded organic one."
         },
         {
           "l": "What to look at",
@@ -584,21 +610,21 @@
           "t": "33."
         }
       ],
-      "payoff": "<p>He took this job on in 1883, moved onto the site, and by the end was living in the workshop as a shabby recluse who had stopped taking other commissions. He was hit by a tram on the Gran Via in 1926 and not recognised for two days, because he was dressed like a beggar.</p><p>Ten years after that, in July 1936 — the same month, in the same wave of burnings that gutted the church you stood in front of earlier — a mob broke into the crypt here and destroyed his workshop. The models, the drawings, the plans, all of it. Every single stone laid since has been somebody's argument about what a dead man would have wanted.</p><p>In February this year the cross went up on the central tower: a hundred and seventy-two metres, the tallest church on earth, topped out in the centenary year of his death.</p><p>Thirty-three. The age they say he was.</p>"
+      "payoff": "<p><strong>Thirty-three:</strong> the age Christ is said to have been when he died.</p><p>Gaudí took this job on in 1883, moved onto the site, and by the end was living in the workshop as a recluse who had stopped taking other commissions. The crypt he is buried in was the first part of the church to be built.</p><p>Ten years after his death, in July 1936 — the same month, in the same wave of burnings that gutted Santa Maria del Mar — a mob broke into the crypt and destroyed his workshop. The models, the drawings, the plans, all of it. Every single stone laid since has been somebody's argument about what a dead man would have wanted.</p><p>In February this year the cross went up on the central tower: a hundred and seventy-two metres, the tallest church on earth, topped out in the centenary year of his death.</p><p>One piece is still unbuilt: a great staircase up to the main door, which Gaudí drew and nobody has ever built, because the ground it needs is currently a block of flats on Carrer de Mallorca. Building it means taking those homes, and the figures argued over run into the thousands.</p>"
     },
     "bunkers-del-carmel": {
       "title": "Bunkers del Carmel",
       "where": "35 min · Turó de la Rovira · gates close 19:30 summer, 17:30 winter",
       "visitor": {
-        "clue": "<p>One piece of this building is still unbuilt: a great staircase up to the main door, which Gaudí drew and nobody has ever built, because the ground it needs is currently a block of flats on Carrer de Mallorca.</p><p>Now go up. Metro L5 to El Coll–La Teixonera, then climb.</p><p><strong>On top of the hill are the concrete rings of an anti-aircraft battery, built in 1937 to shoot at the planes that bombed Sant Felip Neri. After the war people moved into the gun emplacements and lived there until 1990 — a whole neighbourhood on the summit, with a name. What was it called?</strong></p>"
+        "clue": "<p>Now go up. Metro from Jaume I to Verdaguer, change to the L5 for El Coll–La Teixonera, then climb.</p><p><strong>On top of the hill are the concrete rings of an anti-aircraft battery, built in 1937 to shoot at the planes that bombed Sant Felip Neri. After the war people moved into the gun emplacements and lived there until 1990 — a whole neighbourhood on the summit, with a name. What was it called?</strong></p>"
       },
       "local": {
-        "clue": "<p>The staircase is the last piece, and it needs the flats on Mallorca to come down. You've watched this twice today: 1716, and 1908.</p><p><strong>Up to Turó de la Rovira. The guns from 1937, then the barracas that lived in them until 1990. Name the neighbourhood.</strong></p>"
+        "clue": "<p>Up to Turó de la Rovira. The guns from 1937 that fired at those planes, then the barracas that lived in them until 1990.</p><p><strong>Name the neighbourhood.</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "Metro L5 to El Coll–La Teixonera, then the climb. Thirty-five minutes all in. Check the time: the gates close 19:30 in summer and 17:30 in winter."
+          "t": "From Jaume I take the L4 to Verdaguer and change to the L5 for El Coll–La Teixonera, then the climb. Thirty-five minutes all in. Check the time: the gates close 19:30 in summer and 17:30 in winter."
         },
         {
           "l": "What to look at",
@@ -610,7 +636,7 @@
           "t": "Els Canons."
         }
       ],
-      "payoff": "<p>Building that staircase means taking those homes. The figures argued over run into the thousands.</p><p>You have watched this happen twice already today. In 1716 they cleared a thousand houses in La Ribera to build a fortress. In 1908 they cut Via Laietana through the medieval city and took several hundred more. The argument doesn't change; only what's being built at the end of it.</p><p>You're standing on the guns. Everything you walked through today is in front of you, flattened into one view, so find it:</p><ul><li>The two square towers of Santa Maria del Mar, down and to your right, in the dense brown part with no straight streets. The stone in them came up from the hill on the far side of the port, on men's backs.</li><li>The green rectangle beside them. That was the fortress.</li><li>The grid — everything with cut corners. 1859, drawn for traffic that didn't exist.</li><li>The tower you were standing under an hour ago, with a cross on top of it since February.</li><li>The port. In 1985 there were no beaches there; the city had its back to the sea for a thousand years and turned round in seven.</li><li>And under all of it, three hundred metres across and sixteen metres up, the hill you couldn't feel yourself climbing at ten o'clock this morning.</li></ul><p>Two thousand years, and the argument is still the one you heard at the Fossar: who the city belongs to, and who has to move.</p>"
+      "payoff": "<p>You have watched this happen three times on this walk. In 1716 they cleared a thousand houses in La Ribera to build a fortress. In 1908 they cut Via Laietana through the medieval city and took several hundred more. And on Carrer de Mallorca a block of flats is waiting to make way for a staircase. The argument doesn't change; only what's being built at the end of it.</p><p>You're standing on the guns. Everything you walked through today is in front of you, flattened into one view, so find it:</p><ul><li>The two square towers of Santa Maria del Mar, down and to your right, in the dense brown part with no straight streets. The stone in them came up from the hill on the far side of the port, on men's backs.</li><li>The green rectangle beside them. That was the fortress.</li><li>The grid — everything with cut corners. 1859, drawn for traffic that didn't exist.</li><li>The tower you stood under this afternoon, with a cross on top of it since February.</li><li>The port. In 1985 there were no beaches there; the city had its back to the sea for a thousand years and turned round in seven.</li><li>And under all of it, three hundred metres across and sixteen metres up, the hill you couldn't feel yourself climbing on your first morning.</li></ul><p>Two thousand years, and the argument is still the one you heard at the Fossar: who the city belongs to, and who has to move.</p>"
     }
   }
 }

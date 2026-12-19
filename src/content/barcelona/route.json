@@ -204,6 +204,42 @@
     },
     {
       "n": 11,
+      "id": "gaudi-plaque",
+      "era": "modernisme",
+      "name": "Gaudí plaque, Gran Via 665",
+      "answer": "santa creu",
+      "accept": {
+        "_note": "The centenary plaque (unveiled 7 June 2026, Gran Via 665 between Bailèn and Girona) says he died three days later at the Santa Creu hospital. Added 2026-12-19 from press reports; wording not yet read on site.",
+        "any": [
+          "hospital de la santa creu",
+          "santa creu hospital",
+          "sta creu",
+          "hospital de la santa cruz",
+          "santa cruz"
+        ],
+        "en": [
+          "holy cross",
+          "holy cross hospital",
+          "hospital of the holy cross"
+        ]
+      },
+      "verifyOnSite": true,
+      "note": "Check the plaque's exact wording names the hospital as Santa Creu, and whether it is on a wall or set in the pavement (the hints say 'plaque' only)."
+    },
+    {
+      "n": 12,
+      "id": "sagrada-familia",
+      "era": "modernisme",
+      "name": "Sagrada Família",
+      "answer": "33",
+      "accept": {
+        "any": [
+          "trenta-tres"
+        ]
+      }
+    },
+    {
+      "n": 13,
       "id": "hotel-continental",
       "era": "modernisme",
       "name": "Hotel Continental",
@@ -216,7 +252,7 @@
       }
     },
     {
-      "n": 12,
+      "n": 14,
       "id": "teatre-poliorama",
       "era": "war",
       "name": "Teatre Poliorama",
@@ -232,7 +268,7 @@
       }
     },
     {
-      "n": 13,
+      "n": 15,
       "id": "placa-george-orwell",
       "era": "war",
       "name": "Plaça de George Orwell",
@@ -246,7 +282,7 @@
       }
     },
     {
-      "n": 14,
+      "n": 16,
       "id": "placa-sant-felip-neri",
       "era": "war",
       "name": "Plaça de Sant Felip Neri",
@@ -263,19 +299,7 @@
       "note": "Check the exact number and wording on the memorial marker before this is final."
     },
     {
-      "n": 15,
-      "id": "sagrada-familia",
-      "era": "now",
-      "name": "Sagrada Família",
-      "answer": "33",
-      "accept": {
-        "any": [
-          "trenta-tres"
-        ]
-      }
-    },
-    {
-      "n": 16,
+      "n": 17,
       "id": "bunkers-del-carmel",
       "era": "now",
       "name": "Bunkers del Carmel",

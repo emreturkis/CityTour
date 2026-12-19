@@ -4,7 +4,7 @@ A walking tour of a city as a chained-riddle web app. You read a short clue, wal
 to a place, find a word or number carved into it, and type what you found. The
 answer unlocks the history of what you're standing in front of — and the next clue.
 
-The first tour is **Barcino**: sixteen stops through Barcelona, Roman colony to
+The first tour is **Barcino**: seventeen stops through Barcelona, Roman colony to
 the Civil War bunkers on Turó de la Rovira, walked in chronological order.
 
 ---

@@ -13,7 +13,7 @@
   "_welcomeNote": "PLACEHOLDER COPY — written from docs/architecture.md and docs/route.md so the screen is real and testable. Rewrite freely; it is content, not code. Edit and re-run `npm run build`.",
   "welcome": {
     "title": "Barcelona on foot, one clue at a time",
-    "subtitle": "Two thousand years of the real city, in sixteen places, in the order they happened.",
+    "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
     "film": {
       "src": "media/barcelona-growth.mp4",
       "title": "Two thousand years in thirty seconds",
@@ -23,7 +23,7 @@
     },
     "body": [
       "<p>Most people come to this city for a few days, photograph six things, and leave knowing roughly what they knew when they arrived. Not because they don't care. Because nothing tells them. The history is under their feet and nobody points at it.</p>",
-      "<p>So this walk points at it. Sixteen places where something actually happened, in the order it happened — from a Roman town of a few thousand people to the anti-aircraft guns on the hill above the city. Real events, real people, and the streets they happened in, most of which you would otherwise walk straight past.</p>",
+      "<p>So this walk points at it. Seventeen places where something actually happened, in the order it happened — from a Roman town of a few thousand people to the anti-aircraft guns on the hill above the city. Real events, real people, and the streets they happened in, most of which you would otherwise walk straight past.</p>",
       "<p>Three years ago this city and the people in it accepted me. This is my way of saying thank you.</p>"
     ],
     "rulesTitle": "How it works",
