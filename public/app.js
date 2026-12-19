@@ -647,6 +647,14 @@ async function unlockScreen(result) {
     head.append(el("span", "earned", label));
   }
   nodes.push(head);
+  // A stop that ends a day of walking says so straight under "Correct.", before
+  // the history, so nobody reads on expecting another clue.
+  if (payload.dayEnd?.title) {
+    const day = el("div", "notice day-end");
+    day.append(el("strong", null, payload.dayEnd.title));
+    if (payload.dayEnd.body) day.append(text(" " + payload.dayEnd.body));
+    nodes.push(day);
+  }
   const listen = listenButton("payoff");
   if (listen) nodes.push(listen);
   // Pictures: then-and-now pairs, and the old city drawn onto today's plan.

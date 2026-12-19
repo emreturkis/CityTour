@@ -419,6 +419,13 @@ a.btn { text-decoration: none; }
 
 .notice strong { color: var(--ink); }
 
+/* End of a day's walking, straight under "Correct.": closer to it than a
+   bottom-of-page notice, and solid so it reads as news, not small print. */
+.notice.day-end {
+  margin: 1rem 0 1.5rem;
+  border-style: solid;
+}
+
 .resume-token {
   display: block;
   width: 100%;
