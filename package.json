@@ -13,6 +13,7 @@
     "start": "node tools/serve.mjs",
     "dev": "node tools/seal.mjs && node tools/serve.mjs",
     "check-links": "node tools/checklinks.mjs",
-    "tts": "node tools/tts.mjs"
+    "tts": "node tools/tts.mjs",
+    "qr-stats": "node tools/qr-stats.mjs"
   }
 }

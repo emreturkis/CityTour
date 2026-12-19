@@ -5,9 +5,11 @@
   // "build output directory" field in the dashboard any more — that setting
   // lives here, as assets.directory.
   //
-  // There is no Worker script. This is a purely static site: Cloudflare serves
-  // the files in public/ directly, and public/_headers still applies (Workers
-  // static assets parses it the same way Pages did).
+  // The site is static: Cloudflare serves the files in public/ directly, and
+  // public/_headers still applies (Workers static assets parses it the same
+  // way Pages did). The one exception is worker/index.js, which runs for "/"
+  // only, to count QR code scans (?src=qr1) anonymously and then redirect to
+  // the plain URL. Every other path never touches it.
   //
   // The build that fills public/ is `npm run build`, set as the build command
   // in the dashboard. public/tours/ and public/js/ are gitignored because they
@@ -16,7 +18,19 @@
   "name": "citytour",
   "compatibility_date": "2026-08-31",
 
+  "main": "./worker/index.js",
+
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    // Only the start page goes through the Worker; everything else is served
+    // as a static asset first, as it always was.
+    "run_worker_first": ["/"]
+  },
+
+  // One data point per QR scan: the src label, nothing else. The dataset is
+  // created on first write; there is nothing to set up in the dashboard.
+  "analytics_engine_datasets": [
+    { "binding": "QR_VISITS", "dataset": "citytour_qr_visits" }
+  ]
 }

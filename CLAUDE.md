@@ -80,7 +80,12 @@ Four events, no identifiers: `start`, `attempt {stop, input, ok}`, `hint {stop, 
 - Build command `npm run build`; Node pinned by `.nvmrc`. The output directory is
   **not** a dashboard setting — new Cloudflare projects are Workers rather than Pages,
   and it lives in `wrangler.jsonc` as `assets.directory`.
-- No Worker script. Purely static; Cloudflare serves `public/` directly.
+- Static, except `worker/index.js`, which runs for `/` only (`run_worker_first: ["/"]`).
+  It counts QR scans (`/?src=qr1`) in Workers Analytics Engine — the `src` label and
+  nothing else, no IP, no cookie — then 302s to the URL without `src`, so the app never
+  sees it and `resumeUrl()` (built from `location.href`) never carries it. Keep the label
+  allow-list (`[a-z0-9_-]{1,32}`); never add request fields to the data point.
+  `npm run qr-stats` reads the counts.
 - **No custom domain, deliberately.** The free `*.pages.dev` hostname is the address.
   Buying a domain later is a DNS change and every existing link keeps working.
 - **Never publish a bare IP address.** HTTPS is mandatory — `crypto.subtle` is unavailable
