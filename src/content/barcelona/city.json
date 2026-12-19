@@ -2,7 +2,7 @@
   "v": 1,
   "id": "barcelona",
   "title": "Barcelona on foot, one clue at a time",
-  "subtitle": "Two thousand years of the real city, in seventeen places, in the order they happened.",
+  "subtitle": "Two thousand years of the real city, in sixteen places, in the order they happened.",
   "_comment": [
     "Adding a language is two files and no code: create <lang>/stops.json and",
     "<lang>/ui.json, then add the code here. Anything a translation has not",

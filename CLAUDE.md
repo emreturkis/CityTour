@@ -1,7 +1,7 @@
 # Barcino — a walking tour of Barcelona as a chained-riddle web app
 
 A player reads a clue, walks to a place, finds a carved/cast/painted word or number,
-and types it. The typed answer decrypts the next stop. 17 stops, Roman Barcino to the
+and types it. The typed answer decrypts the next stop. 16 stops, Roman Barcino to the
 Civil War bunkers on Turó de la Rovira.
 
 ## Non-negotiables

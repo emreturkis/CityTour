@@ -149,36 +149,6 @@
     "seconds": 88,
     "bytes": 618477
   },
-  "clue.el-born-ccm.visitor": {
-    "file": "clue.el-born-ccm.visitor.mp3",
-    "hash": "3db6ceedf9f9",
-    "seconds": 39,
-    "bytes": 271557
-  },
-  "clue.el-born-ccm.local": {
-    "file": "clue.el-born-ccm.local.mp3",
-    "hash": "18e6e36ebf7f",
-    "seconds": 12,
-    "bytes": 87093
-  },
-  "payoff.el-born-ccm": {
-    "file": "payoff.el-born-ccm.mp3",
-    "hash": "30d22ee9d378",
-    "seconds": 49,
-    "bytes": 344469
-  },
-  "clue.parc-de-la-ciutadella.visitor": {
-    "file": "clue.parc-de-la-ciutadella.visitor.mp3",
-    "hash": "e9b52c5dd472",
-    "seconds": 27,
-    "bytes": 186213
-  },
-  "clue.parc-de-la-ciutadella.local": {
-    "file": "clue.parc-de-la-ciutadella.local.mp3",
-    "hash": "31c721f2b186",
-    "seconds": 15,
-    "bytes": 107925
-  },
   "payoff.parc-de-la-ciutadella": {
     "file": "payoff.parc-de-la-ciutadella.mp3",
     "hash": "244d8a9f8b7e",

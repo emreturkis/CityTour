@@ -1,6 +1,6 @@
 # Route
 
-Why the tour is shaped the way it is. Seventeen stops, six acts, roughly 3h20
+Why the tour is shaped the way it is. Sixteen stops, six acts, roughly 3h20
 plus however long you sit on the hill at the end.
 
 The player-facing text is in `clues.md`. How it runs is in `architecture.md`.
@@ -27,7 +27,7 @@ Which is the fight the player has been walking through all afternoon:
 | **2026** | A block on Carrer de Mallorca, for a staircase to a church door |
 
 Three centuries, one argument: who gets cleared out so the city can have the
-thing it wants. Plant it at stop 09, cross it at stop 04, land it at stop 16.
+thing it wants. Plant it at stop 09, cross it at stop 04, land it at stop 15.
 
 ---
 
@@ -95,7 +95,7 @@ vats. Trim this if tight — stop 04 makes the same argument outdoors and free.
 ### Act II · The city outgrows its walls — 11th to 15th c.
 
 Crossing Via Laietana is the act break, and the avenue is itself a wound — cut
-through the medieval city in 1908. Plant that fact here. It pays off at stop 16.
+through the medieval city in 1908. Plant that fact here. It pays off at stop 15.
 
 **04 · Plaça de Ramon Berenguer el Gran** — Roman wall with a Gothic chapel on top.
 Santa Àgata sits bodily on the rampart. Medieval Barcelona didn't clear the Roman
@@ -123,20 +123,17 @@ the hinge into Act VI and stronger as a memory.
 
 ### Act III · 1714 and what came after — 1714 to 1888
 
-Three stops, four hundred metres, one argument: the siege, the punishment, and
+Two stops, five hundred metres, one argument: the siege, the punishment, and
 what the punishment eventually turned into.
 
 **08 · Fossar de les Moreres** — the eternal flame, the inscription, La Diada.
 Original clue 3, split in half. Keep the 1714 material here; the Orwell riddle
 moves to the Act IV walk, where it has somewhere to land.
-*↓ 3 min · Carrer del Rec → Plaça Comercial*
+*↓ 8 min · Carrer del Rec → Carrer de la Ribera → Passeig de Picasso*
 
-**09 · El Born CCM** — solvable from outside, closed Mondays.
-The streets of 1700 under a market floor; a thousand houses flattened after the
-siege. The people mourned at the Fossar lived *here*. First term in the rhyme.
-*↓ 6 min · Carrer de la Ribera → Passeig de Picasso*
-
-**10 · Parc de la Ciutadella** — the fortress those houses were cleared for.
+**09 · Parc de la Ciutadella** — the fortress a thousand houses in La Ribera were
+cleared for in 1716. That fact opens the clue; it used to be a stop of its own at
+the El Born CCM, removed 2026-12-19.
 The framing that matters: it was a fortress *facing the wrong way*. Verboom's
 design, the largest in Europe when it went up, barracks for eight thousand troops
 in a city of about thirty-five thousand, guns laid on the streets rather than the
@@ -159,7 +156,7 @@ One stop and a walk. This act fixes the geography: instead of doubling back west
 through the Born — the retrace in the earlier draft — the player goes north into
 Cerdà's grid and comes down Passeig de Gràcia straight into the Civil War.
 
-**11 · Arc de Triomf** — *gate*. The main entrance to the 1888 World's Fair.
+**10 · Arc de Triomf** — *gate*. The main entrance to the 1888 World's Fair.
 Not Roman, not about a battle: a welcome mat in red brick for the fair that
 announced Barcelona to the world. The avenue leading to it is Passeig de Lluís
 Companys, which plants the name of the president Franco shot in 1940 an act before
@@ -175,7 +172,7 @@ built this again at the end of the day.*
 
 **The Orwell riddle rides on the end of this walk.** Change only the destination:
 not his plaça, but the hotel on La Rambla where his wife waited. Keeps the player
-moving south and saves the square for stop 14, where it lands harder.
+moving south and saves the square for stop 13, where it lands harder.
 *↓ 8 min · down Passeig de Gràcia to Plaça de Catalunya*
 
 ### Act V · The city at war — 1936 to 1939
@@ -183,24 +180,24 @@ moving south and saves the square for stop 14, where it lands harder.
 Runs north to south down the Rambla and into the Gothic Quarter, which is both
 chronological and downhill. Ends eighty metres from stop 01.
 
-**12 · Hotel Continental** — La Rambla 138, and the Telefónica on the corner.
+**11 · Hotel Continental** — La Rambla 138, and the Telefónica on the corner.
 Eileen Blair's hotel. Orwell arrived December 1936 into a city where the militias
 held the street. Across the square, the exchange whose seizure started the May
 fighting five months later.
 *↓ 3 min · down La Rambla to no. 115*
 
-**13 · Teatre Poliorama** — La Rambla 115, plaque in the RACAB lobby.
+**12 · Teatre Poliorama** — La Rambla 115, plaque in the RACAB lobby.
 The stop the original draft was missing. Orwell spent three nights of the May Days
 of 1937 on this roof, at the observatory, guarding the POUM building across the
 street. The plaque records it in one quotable sentence. Permanent and free.
 *↓ 6 min · Rambla → Carrer dels Escudellers*
 
-**14 · Plaça de George Orwell** — the surveillance irony. Original clue 4.
+**13 · Plaça de George Orwell** — the surveillance irony. Original clue 4.
 No longer the end of the line: now the legacy beat, which is what it always was.
 Arriving at the square named for him lands harder than being sent to find it cold.
 *↓ 7 min · back up through the Gothic Quarter*
 
-**15 · Plaça de Sant Felip Neri** — the shrapnel-scarred church, January 1938.
+**14 · Plaça de Sant Felip Neri** — the shrapnel-scarred church, January 1938.
 Two bombs, forty-two dead, most of them children sheltering in the basement. The
 scars are still in the wall and the city has deliberately never repaired them.
 The closing move on Ciutat Vella: the player is eighty metres from stop 01. They
@@ -209,7 +206,7 @@ walked two thousand years and came back to the same square kilometre, cratered.
 
 ### Act VI · Now — 2026
 
-**16 · Sagrada Família** — Passion facade from the street, no ticket.
+**15 · Sagrada Família** — Passion facade from the street, no ticket.
 Begun 1882. Gaudí took over in 1883, lived on site, was hit by a tram in 1926 and
 buried in the crypt. Ten years later, in the same July that gutted the church at
 stop 07, a mob burned that crypt and destroyed his workshop — models, drawings,
@@ -220,7 +217,7 @@ diagonal. Carved, free, on the street, numeric — the best puzzle object on the
 route. Pace the act so it's the last thing they solve.
 *↓ 35 min · Metro L5 to El Coll–La Teixonera, then the climb*
 
-**17 · Bunkers del Carmel** — Turó de la Rovira. Gates close 19:30 summer, 17:30 winter.
+**16 · Bunkers del Carmel** — Turó de la Rovira. Gates close 19:30 summer, 17:30 winter.
 An anti-aircraft battery built in 1937 to shoot at the planes that hit Sant Felip
 Neri. After the war the emplacements became a shanty town, Els Canons, lived in
 until 1990.
@@ -230,7 +227,7 @@ the green of the Ciutadella, the tower they stood under an hour ago, the Olympic
 port that didn't exist in 1985, the cruise ships. Every era they walked through,
 flat and at once, still being added to.
 
-**Put the closing-time warning in the clue at stop 15, not at the bunker.**
+**Put the closing-time warning in the clue at stop 14, not at the bunker.**
 By the time they're up there it's too late.
 
 ---
@@ -270,7 +267,7 @@ because the clue can say so.
 "hit during the Civil War." It wasn't bombed. It was set alight in July 1936, in
 the anticlerical burnings of the war's first days, and burned for eleven days. That
 fire took the Baroque additions and left the bare Gothic bones everyone now admires.
-Better story, and it's the exact hinge into stop 16.
+Better story, and it's the exact hinge into stop 15.
 
 **Verify — the Inquisition hanging people in the Born.** The Born hosted public
 executions and festivals, but the tribunal sat at the Palau Reial on Plaça del Rei,
@@ -292,7 +289,7 @@ happened yet.
 ## Settled
 
 1. Build the whole thing first, split later if it runs long. Split points marked above.
-2. Casa Batlló is a waypoint, not a stop — mentioned in passing, called back at stop 16.
+2. Casa Batlló is a waypoint, not a stop — mentioned in passing, called back at stop 15.
 3. No QR codes. Typed answers only, all readable off something permanent in the street.
 4. Two registers, visitor and local, written for every stop.
 
@@ -303,7 +300,7 @@ happened yet.
 Felip Neri memorial; whether the bunker signage names Els Canons in a form a player
 can type; and a source for the Inquisition claim.
 
-**Stop 14 needs a second question.** The Orwell square's answer is its nickname,
+**Stop 13 needs a second question.** The Orwell square's answer is its nickname,
 which nobody has written down anywhere — fine for a local, unwinnable for a visitor.
 Either accept the sculpture in the square as an alternative, or give the visitor
 register a different question entirely.

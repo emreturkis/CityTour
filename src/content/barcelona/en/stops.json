@@ -51,7 +51,7 @@
     "Sealed with the stop, once per file. Keep each under ~150 KB (phone width,",
     "WebP q75) — everything downloads on first load. SVG is welcome for maps.",
     "",
-    "HINTS FOR STOPS 04-17 ARE DRAFTS. They were written from docs/route.md",
+    "HINTS FOR STOPS 04-16 ARE DRAFTS. They were written from docs/route.md",
     "walking directions, not from standing in the places. Directions, timings",
     "and above all the \"what to look at\" rung need checking on foot — that rung",
     "is the one that fails silently if a sign has moved or never existed."
@@ -396,53 +396,19 @@
       },
       "payoff": "<p><strong>1714.</strong> Catalans fought against Bourbons even after being abandoned by their allies. They did not give in. After fourteen months of siege, Barcelona fell to the Bourbon army on 11 September 1714. Catalans lost their sovereignty but not their heritage and pride.</p><p>The inscription you see on the small red wall is Frederic Soler's, and the whole verse runs: <em>Al fossar de les moreres no s'hi enterra cap traïdor; fins perdent nostres banderes serà l'urna de l'honor.</em> In the graveyard of the mulberry trees no traitor is buried; even if we lose our flags, it will be the urn of honour.</p><p>Catalonia's national day is the anniversary of losing. La Diada, every 11 September — the day the city surrendered, after which its own laws and institutions were abolished and Catalan was removed from government and the courts. Most countries celebrate a victory. This one turns out every year for the day it was beaten, because of how it was beaten.</p><p>Nothing in this square is decorative. The ground is paved that colour for the blood that went into it. The memorial is red oxide steel, and the torch on top was lit in 2001 and has not gone out since — it burns day and night, for people who lost, and who are remembered here precisely because they would not stop.</p>"
     },
-    "el-born-ccm": {
-      "title": "The old Born market",
-      "where": "3 min · read from the street",
-      "visitor": {
-        "clue": "<p>Walk up the Passeig del Born towards the big building of iron and glass at the end. That is El Born CCM, the Centre de Cultura i Memòria. It was built as a market and turned out to be far too big for the job. When they dug into its floor to turn it into a library, they found the streets of the 1700s city underneath.</p><p>The neighbourhood they flattened for the fortress had a name. Walk around the hall: one of the streets along its sides still carries it.</p><p><strong>Type the name of that neighbourhood.</strong></p>"
-      },
-      "local": {
-        "clue": "<p>The barri that came down for the Ciutadella still has its name on one street sign along the old market.</p><p><strong>Type it.</strong></p>"
-      },
-      "hints": [
-        {
-          "l": "Where to stand",
-          "t": "Three minutes up Carrer del Rec to Plaça Comercial. The huge nineteenth-century hall of iron and glass."
-        },
-        {
-          "l": "What to look at",
-          "t": "The street signs on the corners of the hall. One street is named for trade, one for a timber yard, and one for the shore — which is what the whole district was called, because that is where it was.",
-          "map": "El Born Centre de Cultura i Memòria, Barcelona"
-        },
-        {
-          "l": "The answer",
-          "t": "Ribera — the sign on the side of the market says Carrer de la Ribera."
-        }
-      ],
-      "payoff": "<p><strong>Ribera.</strong> The shore. From Santa Maria del Mar down to the water was the Ribera, the quarter of the merchants and the trades that had built the church, and a street sign on the side of a market hall is one of the last places the name is still written down.</p><p>Under the floor of the hall is what they found: the streets, the doorsteps, the drains, the houses, all of it preserved because it was buried rather than rebuilt. When the hall is open you can walk in and look down at it.</p><p>It was buried because the winners flattened it. A thousand houses came down so the new fortress would have a clear field of fire, and the people who lived in them were given nothing. The siege ended in 1714; the demolitions ran from 1716.</p>",
-      "nearby": [
-        {
-          "name": "Puertecillo Born",
-          "kind": "Seafood restaurant",
-          "note": "One of my favourite seafood places. They don't take reservations, so you can just walk in whenever they are open. Great seafood, and a cosy room to eat it in.",
-          "map": "https://maps.app.goo.gl/DzaFJ2oatGZ1Pu9Q8"
-        }
-      ]
-    },
     "parc-de-la-ciutadella": {
       "title": "Parc de la Ciutadella",
-      "where": "6 min · in the park",
+      "where": "8 min · in the park",
       "visitor": {
-        "clue": "<p>Walk east. Everything green around you is the footprint of what they built on the rubble.</p><p>Three buildings survived the demolition. One of them was where the garrison kept its weapons.</p><p><strong>The Parliament of Catalonia sits inside that building today. What was it called when it belonged to the fortress?</strong></p>"
+        "clue": "<p>Walk east, past the big hall of iron and glass at the top of the Passeig. After the siege the winners flattened a thousand houses of the neighbourhood around it, La Ribera, and gave the people who lived in them nothing. Everything green ahead of you is the footprint of the fortress they built on the rubble.</p><p>Three of its buildings survived when the city finally pulled it down. One of them was where the garrison kept its weapons.</p><p><strong>The Parliament of Catalonia sits inside that building today. What was it called when it belonged to the fortress?</strong></p>"
       },
       "local": {
-        "clue": "<p>The green is the footprint. Three buildings survived 1869.</p><p><strong>Parliament sits in one. What was it originally?</strong></p>"
+        "clue": "<p>La Ribera came down in 1716 to clear the ground for a fortress. The green is its footprint. Three of its buildings survived 1869.</p><p><strong>Parliament sits in one. What was it originally?</strong></p>"
       },
       "hints": [
         {
           "l": "Where to stand",
-          "t": "Six minutes east along Carrer de la Ribera and Passeig de Picasso, into the park."
+          "t": "About eight minutes east of the Fossar: up Carrer del Rec to the iron-and-glass market hall, along Carrer de la Ribera beside it, then across Passeig de Picasso into the park."
         },
         {
           "l": "What to look at",
@@ -454,7 +420,15 @@
           "t": "The Arsenal."
         }
       ],
-      "payoff": "<p>The important thing about it is not that it was a fortress. It is that it was a fortress <em>facing the wrong way</em>.</p><p>Philip V handed the job to a military engineer called Verboom, and what went up between 1714 and the 1720s was, at the time, the largest fortress in Europe: a five-pointed star with barracks for eight thousand soldiers. Eight thousand. Barcelona had about thirty-five thousand people. One armed man for every four civilians, quartered permanently inside the city, in a building designed so that its guns covered the streets rather than the sea.</p><p>And they cleared the ground in front of it — the <em>glacis</em>, a bare killing field where nothing was allowed to be built — so that the fort would be visible from everywhere in the neighbourhood and there would be no approach to it under cover. That was the point. It was not there to repel an invasion. It was there to be looked at every single day by people who had just lost a war, from houses that had been taken from them, so that they would understand precisely what their situation was. It was architecture as a boot on a neck, and it worked for a hundred and fifty years.</p><p>The city was not allowed to touch it until 1869. It demolished it with enthusiasm, made the ground a park, and in 1888 threw a World's Fair on top of it.</p>"
+      "payoff": "<p>The important thing about it is not that it was a fortress. It is that it was a fortress <em>facing the wrong way</em>.</p><p>Philip V handed the job to a military engineer called Verboom, and what went up between 1714 and the 1720s was, at the time, the largest fortress in Europe: a five-pointed star with barracks for eight thousand soldiers. Eight thousand. Barcelona had about thirty-five thousand people. One armed man for every four civilians, quartered permanently inside the city, in a building designed so that its guns covered the streets rather than the sea.</p><p>And they cleared the ground in front of it — the <em>glacis</em>, a bare killing field where nothing was allowed to be built — so that the fort would be visible from everywhere in the neighbourhood and there would be no approach to it under cover. That was the point. It was not there to repel an invasion. It was there to be looked at every single day by people who had just lost a war, from houses that had been taken from them, so that they would understand precisely what their situation was. It was architecture as a boot on a neck, and it worked for a hundred and fifty years.</p><p>The city was not allowed to touch it until 1869. It demolished it with enthusiasm, made the ground a park, and in 1888 threw a World's Fair on top of it.</p>",
+      "nearby": [
+        {
+          "name": "Puertecillo Born",
+          "kind": "Seafood restaurant",
+          "note": "One of my favourite seafood places. They don't take reservations, so you can just walk in whenever they are open. Great seafood, and a cosy room to eat it in.",
+          "map": "https://maps.app.goo.gl/DzaFJ2oatGZ1Pu9Q8"
+        }
+      ]
     },
     "arc-de-triomf": {
       "title": "Arc de Triomf",

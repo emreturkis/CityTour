@@ -1,6 +1,6 @@
 # Clues
 
-Every clue text, both registers. Seventeen stops. This is the source the eventual
+Every clue text, both registers. Sixteen stops. This is the source the eventual
 `src/stops.json` is written from.
 
 Route reasoning is in `route.md`. Answers appear in full below — this file must
@@ -328,45 +328,15 @@ Four answers are marked **verify on site**.
 
 ---
 
-## 09 · El Born CCM
-*3 min · solvable from outside · closed Mondays*
-
-**Visitor**
-
-> Honour. The people under that paving lived two hundred metres from where you're standing,
-> in a neighbourhood that is not there any more.
->
-> Walk to the big hall of iron and glass at the top of the Passeig. It was built as a market
-> in the 1870s, and when they dug it out to make a library they found the neighbourhood
-> underneath — the streets, the doorsteps, the drains, the houses, all of it preserved
-> because it was buried rather than rebuilt.
->
-> It was buried because the winners flattened it. A thousand houses came down so the new
-> fortress would have a clear field of fire, and the people who lived in them were given
-> nothing.
->
-> **Look through the glass. You're looking at a street plan that stops dead in a single
-> year. Which year?**
-
-**Local**
-
-> They lived two hundred metres away, under the market floor.
->
-> **The year the streets under the glass stop. Type it.**
-
-**Answer:** `1714` — accept: `1716`
-
-> **Note.** Accept both: the siege ended in 1714, the demolitions ran from 1716. A player
-> who types either has understood it.
-
----
-
-## 10 · Parc de la Ciutadella
+## 09 · Parc de la Ciutadella
 *6 min · the fortress those houses were cleared for*
 
 **Visitor**
 
-> Walk east. Everything green around you is the footprint of what they built on the rubble —
+> Walk east, past the big hall of iron and glass at the top of the Passeig. After the siege the
+> winners flattened a thousand houses of the neighbourhood around it, La Ribera, and gave the
+> people who lived in them nothing. Everything green ahead of you is the footprint of the
+> fortress they built on the rubble —
 > and the important thing about it is not that it was a fortress. It's that it was a fortress
 > *facing the wrong way*.
 >
@@ -393,7 +363,7 @@ Four answers are marked **verify on site**.
 
 **Local**
 
-> The green is the footprint. Verboom, 1714, the largest fortress in Europe — barracks for
+> La Ribera came down in 1716 to clear the ground for it. The green is the footprint. Verboom, 1714, the largest fortress in Europe — barracks for
 > eight thousand men in a city of thirty-five thousand, guns laid on the streets, and a
 > cleared glacis in front so nobody could forget it was there.
 >
@@ -413,7 +383,7 @@ Four answers are marked **verify on site**.
 # Act IV · The city builds itself a new one
 *1888 — 1926*
 
-## 11 · Arc de Triomf
+## 10 · Arc de Triomf
 *5 min · gate stop · the whole Modernisme act, compressed*
 
 **Visitor**
@@ -439,7 +409,7 @@ Four answers are marked **verify on site**.
 
 ---
 
-## 12 · Hotel Continental
+## 11 · Hotel Continental
 *La Rambla 138 · narrated on the walk down Passeig de Gràcia · the Orwell riddle*
 
 **Visitor**
@@ -491,15 +461,15 @@ Four answers are marked **verify on site**.
 
 > **Note.** The original riddle, almost word for word; only the destination changed. Sending
 > them to the hotel instead of the square keeps the walk moving south and saves the square for
-> stop 14. Casa Batlló is a waypoint here rather than a stop — the player passes number 43 on
-> the only sensible route, so it costs nothing and sets up the callback at stop 16.
+> stop 13. Casa Batlló is a waypoint here rather than a stop — the player passes number 43 on
+> the only sensible route, so it costs nothing and sets up the callback at stop 15.
 
 ---
 
 # Act V · The city at war
 *1936 — 1939*
 
-## 13 · Teatre Poliorama
+## 12 · Teatre Poliorama
 *3 min · La Rambla 115 · plaque in the RACAB lobby*
 
 **Visitor**
@@ -531,7 +501,7 @@ Four answers are marked **verify on site**.
 
 ---
 
-## 14 · Plaça de George Orwell
+## 13 · Plaça de George Orwell
 *6 min · off Carrer dels Escudellers · original clue 4*
 
 **Visitor**
@@ -567,7 +537,7 @@ Four answers are marked **verify on site**.
 
 ---
 
-## 15 · Plaça de Sant Felip Neri
+## 14 · Plaça de Sant Felip Neri
 *7 min · back up through the Gothic Quarter*
 
 **Visitor**
@@ -604,7 +574,7 @@ Four answers are marked **verify on site**.
 # Act VI · Now
 *2026*
 
-## 16 · Sagrada Família
+## 15 · Sagrada Família
 *20 min by metro · Passion facade, from the street · no ticket*
 
 **Visitor**
@@ -644,7 +614,7 @@ Four answers are marked **verify on site**.
 
 ---
 
-## 17 · Bunkers del Carmel
+## 16 · Bunkers del Carmel
 *35 min · Turó de la Rovira · gates close 19:30 summer, 17:30 winter*
 
 **Visitor**
@@ -678,7 +648,7 @@ Four answers are marked **verify on site**.
 > ⚠️ **Verify on site.** There's interpretation signage up there from the city history museum;
 > check it names Els Canons in a form a player can actually read and type.
 
-> ⚠️ **Timing.** Put the closing-time warning in the clue at stop 15, not here. By the time they're
+> ⚠️ **Timing.** Put the closing-time warning in the clue at stop 14, not here. By the time they're
 > at the gate it's too late.
 
 ---

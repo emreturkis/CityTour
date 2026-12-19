@@ -177,30 +177,6 @@
     },
     {
       "n": 9,
-      "id": "el-born-ccm",
-      "era": "bourbon",
-      "name": "El Born CCM",
-      "answer": "ribera",
-      "accept": {
-        "any": [
-          "la ribera",
-          "barri de la ribera",
-          "el barri de la ribera",
-          "carrer de la ribera",
-          "c/ de la ribera"
-        ],
-        "en": [
-          "ribera quarter",
-          "the ribera quarter",
-          "ribera neighbourhood",
-          "ribera neighborhood"
-        ]
-      },
-      "verifyOnSite": true,
-      "note": "PARKED — not settled. Current draft: the street name along the old Born market (Carrer de la Ribera), the one street that still carries the flattened neighbourhood's name. Emre is not convinced the puzzle adds up; revisit before raising releasedThrough past 8. The excavation-year version was dropped because it needed opening hours and the year is not written anywhere."
-    },
-    {
-      "n": 10,
       "id": "parc-de-la-ciutadella",
       "era": "bourbon",
       "name": "Parc de la Ciutadella",
@@ -217,7 +193,7 @@
       }
     },
     {
-      "n": 11,
+      "n": 10,
       "id": "arc-de-triomf",
       "era": "modernisme",
       "name": "Arc de Triomf",
@@ -227,7 +203,7 @@
       }
     },
     {
-      "n": 12,
+      "n": 11,
       "id": "hotel-continental",
       "era": "modernisme",
       "name": "Hotel Continental",
@@ -240,7 +216,7 @@
       }
     },
     {
-      "n": 13,
+      "n": 12,
       "id": "teatre-poliorama",
       "era": "war",
       "name": "Teatre Poliorama",
@@ -256,7 +232,7 @@
       }
     },
     {
-      "n": 14,
+      "n": 13,
       "id": "placa-george-orwell",
       "era": "war",
       "name": "Plaça de George Orwell",
@@ -270,7 +246,7 @@
       }
     },
     {
-      "n": 15,
+      "n": 14,
       "id": "placa-sant-felip-neri",
       "era": "war",
       "name": "Plaça de Sant Felip Neri",
@@ -287,7 +263,7 @@
       "note": "Check the exact number and wording on the memorial marker before this is final."
     },
     {
-      "n": 16,
+      "n": 15,
       "id": "sagrada-familia",
       "era": "now",
       "name": "Sagrada Família",
@@ -299,7 +275,7 @@
       }
     },
     {
-      "n": 17,
+      "n": 16,
       "id": "bunkers-del-carmel",
       "era": "now",
       "name": "Bunkers del Carmel",
